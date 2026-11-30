@@ -25,7 +25,10 @@ Before writing anything it checks, by running them:
 - each concept explainer names a lesson that exists;
 - every cell of every workbook runs, in order, in one namespace (a cell's ``stand_in`` runs in
   its place: the cell that fetches a live challenge text, say), the workbook imports nothing
-  outside the standard library, and its hidden ``check`` passes after the last cell.
+  outside the standard library, and its hidden ``check`` passes after the last cell;
+- each "Your turn" task of a workbook (a ``try`` cell) is real: its ``solution`` passes its
+  ``test`` and its ``starter`` does not. The starter, not the solution, is what runs on, so no
+  later cell can lean on the student's answer.
 
 Usage::
 
@@ -255,7 +258,12 @@ def check_lesson(lesson: dict) -> list[str]:
 
 # --- the workbooks ------------------------------------------------------------------------------
 
-CELL_KINDS = ("md", "code", "play")
+CELL_KINDS = ("md", "code", "play", "try")
+# A "Your turn" task: `try` is the task in words, `starter` the code the student starts from, `test` the
+# check they run (asserts), `solution` one way to do it (shown folded), and an optional `hint` (folded too).
+TRY_KEYS = {"starter", "solution", "test", "hint"}
+TRY_CHECK = "# Run this cell to check your answer.\n"
+TRY_PASSED = 'print("Well done: that works.")'
 PLAY_HEADER = "# Playground: change anything here and run it again. Nothing you do here can break the notebook.\n"
 FOLD_TIP = (
     "**How to use it.** Run a cell with the ▶ button beside it, or Shift+Enter. Run the cells in order the "
@@ -269,8 +277,24 @@ _RUNNER = """
 import json, sys, traceback
 cells = json.loads(sys.stdin.read())
 ns = {"__name__": "__main__"}
+
+def passes(code, test, label):
+    scratch = dict(ns)   # a copy, so neither the answer nor the starter's attempt leaks into what follows
+    exec(compile(code, label, "exec"), scratch)
+    try:
+        exec(compile(test, label + " (its test)", "exec"), scratch)
+    except Exception:
+        return False
+    return True
+
 for label, code in cells:
     try:
+        if isinstance(code, dict):   # a "Your turn" task
+            if not passes(code["solution"], code["test"], label + " (its solution)"):
+                raise AssertionError("the solution does not pass the test")
+            if passes(code["starter"], code["test"], label + " (its starter)"):
+                raise AssertionError("the starter already passes the test, so there is nothing to do")
+            code = code["starter"]
         exec(compile(code, label, "exec"), ns)
     except BaseException:
         print(f"{label} raised:", file=sys.stderr)
@@ -312,13 +336,27 @@ def check_workbook(book: dict) -> list[str]:
     run = []
     for i, (n, title, cell) in enumerate(_cells(book)):
         kinds = [k for k in CELL_KINDS if k in cell]
-        unknown = set(cell) - set(CELL_KINDS) - {"stand_in"}
+        unknown = set(cell) - set(CELL_KINDS) - ({"stand_in"} | (TRY_KEYS if "try" in cell else set()))
         if unknown:  # a key written after a [[chapter.cell]] header lands in that cell: a misplaced `check`, say
             problems.append(f"{where}: chapter {n} ({title}), cell {i}: unknown keys {sorted(unknown)} (top-level keys go before the first table)")
         if len(kinds) != 1:
             problems.append(f"{where}: chapter {n} ({title}), cell {i}: needs exactly one of {CELL_KINDS}")
             continue
         if kinds[0] == "md":
+            continue
+        if kinds[0] == "try":
+            missing = {"solution", "test"} - set(cell)
+            if missing:
+                problems.append(f"{where}: chapter {n} ({title}), cell {i}: a try cell needs {sorted(missing)}")
+                continue
+            task = {"starter": cell.get("starter", ""), "solution": cell["solution"], "test": cell["test"]}
+            try:
+                imported = set().union(*(_imported(c) for c in task.values()))
+            except SyntaxError as e:
+                problems.append(f"{where}: chapter {n} ({title}), cell {i}: {e}")
+                continue
+            problems += [f"{where}: chapter {n} imports {m}, which is not in the standard library" for m in imported if m not in sys.stdlib_module_names]
+            run.append((f"{where}, chapter {n} ({title}), cell {i}", task))
             continue
         code = cell.get("stand_in", cell[kinds[0]])
         try:
@@ -364,6 +402,8 @@ def workbook_notebook(book: dict) -> dict:
         for cell in chapter.get("cell", []):
             if "md" in cell:
                 cells.append(_md(cell["md"].strip()))
+            elif "try" in cell:
+                cells += _try_cells(cell)
             elif "play" in cell:
                 cells.append(_code(PLAY_HEADER + cell["play"]))
             else:
@@ -380,6 +420,18 @@ def workbook_notebook(book: dict) -> dict:
         "nbformat": 4,
         "nbformat_minor": 5,
     }
+
+
+def _try_cells(cell: dict) -> list[dict]:
+    """A task as notebook cells: the task, the student's cell, a cell that checks it, and help, folded."""
+    folds = [f"<details><summary>A hint</summary>\n\n{cell['hint'].strip()}\n\n</details>"] if cell.get("hint") else []
+    folds.append(f"<details><summary>One way to do it</summary>\n\n{_fence(cell['solution'].strip())}\n\n</details>")
+    return [
+        _md(f"**Your turn.** {cell['try'].strip()}"),
+        _code(cell.get("starter", "").strip() + "\n" if cell.get("starter", "").strip() else "# Your code here\n"),
+        _code(TRY_CHECK + cell["test"].strip() + "\n" + TRY_PASSED),
+        _md("\n\n".join(folds)),
+    ]
 
 
 # --- the outputs --------------------------------------------------------------------------------
