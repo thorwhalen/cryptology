@@ -1,0 +1,101 @@
+[
+  {
+    "id": "caesar",
+    "family": "Caesar shift",
+    "key": "shift 7",
+    "plaintext": "The owl in the old barn counts the stars every night.",
+    "note": "word spaces and punctuation kept",
+    "ciphertext": "AOL VDS PU AOL VSK IHYU JVBUAZ AOL ZAHYZ LCLYF UPNOA.",
+    "letters": 42
+  },
+  {
+    "id": "rot13",
+    "family": "ROT13 (Caesar shift 13)",
+    "key": "shift 13",
+    "plaintext": "Bring two apples and a lamp to the bridge at noon.",
+    "note": "word spaces and punctuation kept",
+    "ciphertext": "OEVAT GJB NCCYRF NAQ N YNZC GB GUR OEVQTR NG ABBA.",
+    "letters": 39
+  },
+  {
+    "id": "atbash",
+    "family": "Atbash",
+    "key": "A=Z, B=Y, ...",
+    "plaintext": "My cat hides under the red sofa when it rains.",
+    "note": "word spaces and punctuation kept",
+    "ciphertext": "NB XZG SRWVH FMWVI GSV IVW HLUZ DSVM RG IZRMH.",
+    "letters": 36
+  },
+  {
+    "id": "reversed",
+    "family": "Reversed text",
+    "key": "none",
+    "plaintext": "The secret garden opens only when the moon is full.",
+    "note": "the whole text written backwards, spaces included",
+    "ciphertext": ".LLUF SI NOOM EHT NEHW YLNO SNEPO NEDRAG TERCES EHT",
+    "letters": 41
+  },
+  {
+    "id": "caesar_blocks",
+    "family": "Caesar shift, in blocks of five",
+    "key": "shift 11",
+    "plaintext": "We will meet by the willow tree after school on Friday.",
+    "note": "letters only, in groups of five: no word breaks to lean on",
+    "ciphertext": "HPHTW WXPPE MJESP HTWWZ HECPP LQEPC DNSZZ WZYQC TOLJ",
+    "letters": 44
+  },
+  {
+    "id": "railfence",
+    "family": "Rail fence transposition",
+    "key": "3 rails",
+    "plaintext": "Pack the blue kite before the wind comes back.",
+    "note": "letters only, no spaces",
+    "ciphertext": "PTLIEEWCSKAKHBUKTBFRTEIDOEBCCEEEOHNMA",
+    "letters": 37
+  },
+  {
+    "id": "vigenere",
+    "family": "Vigenère",
+    "key": "LAMP",
+    "plaintext": "Every winter the fishermen pull their boats onto the beach and paint them in bright colours. By spring the harbour smells of fresh tar and salt.",
+    "note": "word spaces and punctuation kept; the key moves on letters only",
+    "ciphertext": "PVQGJ WUCEED ISE RXDHQGXEZ EFLX ISEUG MOMID OZIZ TTT MEMRS AZS AAUCE TTTX IZ QCISWE CAAZUDH. MY EECIZV EHQ WLRNDFR EBPLXH ZF RGPST ILR MCO SMAE.",
+    "letters": 117
+  },
+  {
+    "id": "substitution",
+    "family": "Monoalphabetic substitution",
+    "key": "MIGCWFSTYELBJAVOPNRHZUXQKD",
+    "plaintext": "On the first morning of the holidays, Nora found a small wooden box hidden behind a loose brick in the kitchen wall. Inside was a folded map, a brass key and a note that said only: follow the river until it sings.",
+    "note": "word spaces and punctuation kept; key is plain A-Z to cipher alphabet",
+    "ciphertext": "VA HTW FYNRH JVNAYAS VF HTW TVBYCMKR, AVNM FVZAC M RJMBB XVVCWA IVQ TYCCWA IWTYAC M BVVRW INYGL YA HTW LYHGTWA XMBB. YARYCW XMR M FVBCWC JMO, M INMRR LWK MAC M AVHW HTMH RMYC VABK: FVBBVX HTW NYUWN ZAHYB YH RYASR.",
+    "letters": 167
+  },
+  {
+    "id": "columnar",
+    "family": "Columnar transposition",
+    "key": "HOUSE (5 columns, read in the keyword's alphabetical order)",
+    "plaintext": "Meet me by the third lamp post when the bell rings.",
+    "note": "letters only, no spaces; irregular last row, no padding",
+    "ciphertext": "MHRPWHLSMEEDPHEREBTLOEBITTIMTTLGEYHASNEN",
+    "letters": 40
+  },
+  {
+    "id": "vigenere_blocks",
+    "family": "Vigenère, in blocks of five",
+    "key": "TIGER",
+    "plaintext": "The museum guard walked his rounds at midnight and noticed that the painting of the ship had changed. The sails were now red, and a small boat was tied to its side.",
+    "note": "letters only, in groups of five",
+    "ciphertext": "MPKQL LMAQX NIXHN TTQIU AQYVF NVJWR MUOHE BONXR GLTSK BKKHK AIZXY XXGME MQTKF YBNIJ AQVLR WKNEE ZMJXY XAGMC LEKVV GWCVV WITHR LUGPC UWGXN TAZMV WBUMK LAOHV",
+    "letters": 130
+  },
+  {
+    "id": "substitution_blocks",
+    "family": "Monoalphabetic substitution, in blocks of five",
+    "key": "ZHIPGWNQBYVREXJLSTFMKUACOD",
+    "plaintext": "My grandmother kept bees behind the orchard, and every summer we helped her carry the heavy frames of honey into the cool shed. She told us that bees can count, dance and remember faces, and we believed every word.",
+    "note": "letters only, in groups of five: the word patterns are gone",
+    "ciphertext": "EONTZ XPEJM QGTVG LMHGG FHGQB XPMQG JTIQZ TPZXP GUGTO FKEEG TAGQG RLGPQ GTIZT TOMQG QGZUO WTZEG FJWQJ XGOBX MJMQG IJJRF QGPFQ GMJRP KFMQZ MHGGF IZXIJ KXMPZ XIGZX PTGEG EHGTW ZIGFZ XPAGH GRBGU GPGUG TOAJT P",
+    "letters": 171
+  }
+]

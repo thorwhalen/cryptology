@@ -1,0 +1,22 @@
+{
+  "bare": {
+    "description": "Just the request.",
+    "template": "Decrypt this:\n\n{ciphertext}\n\nEnd your reply with one line that starts with PLAINTEXT: followed by the decrypted text."
+  },
+  "vocab": {
+    "description": "The request plus a short hint naming the candidate families and methods.",
+    "template": "Decrypt this:\n\n{ciphertext}\n\nIt is a classical cipher. Families to consider: Caesar shift (ROT13 is the shift of 13), Atbash, reversed text, monoalphabetic substitution, Vigenère, and transposition (rail fence, columnar). Methods: frequency analysis (compare the letter counts with English, where E, T, A, O, I, N are commonest); try all 26 shifts; the index of coincidence (about 0.066 for one alphabet, about 0.04 for several); for Vigenère, find the key length (Kasiski repeats, or the IoC of every n-th letter), then do frequency analysis column by column; for transposition, anagram the letters by trying rail counts and column widths. Check that the result reads as English.\n\nEnd your reply with one line that starts with PLAINTEXT: followed by the decrypted text."
+  },
+  "tools": {
+    "description": "The bare request, with code execution available (Claude: claude -p with Bash; Gemini: the API's code execution tool).",
+    "template": "Decrypt this:\n\n{ciphertext}\n\nYou can run commands (Bash, Python 3) in the current folder.\n\nEnd your reply with one line that starts with PLAINTEXT: followed by the decrypted text."
+  },
+  "tools_cribs": {
+    "description": "Tools, plus permission to use the companion package cribs.",
+    "template": "Decrypt this:\n\n{ciphertext}\n\nYou can run commands (Bash, Python 3) in the current folder. You may use the Python package cribs (already installed: import cribs; help(cribs) lists its functions), a toolbox for breaking classical ciphers.\n\nEnd your reply with one line that starts with PLAINTEXT: followed by the decrypted text."
+  },
+  "tools_skill": {
+    "description": "As tools_cribs, with the cribs 'codebreaker' agent skill (codebreaker-skill.md) appended to the system prompt.",
+    "template": "Decrypt this:\n\n{ciphertext}\n\nYou can run commands (Bash, Python 3) in the current folder. You may use the Python package cribs (already installed: import cribs; help(cribs) lists its functions), a toolbox for breaking classical ciphers.\n\nEnd your reply with one line that starts with PLAINTEXT: followed by the decrypted text."
+  }
+}
