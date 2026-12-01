@@ -1,0 +1,547 @@
+<section id="python-for-codebreakers" class="level1">
+<h1>Python for codebreakers</h1>
+<p><em>Just enough Python to hand the chores to a computer</em></p>
+<p><strong>By the end you can hold a ciphertext in Python, cut it up,
+count it, shift it, and crack a Caesar cipher in one line, using a
+handful of tools you understand completely.</strong></p>
+<p>If you are working with a pencil and squared paper, skip this
+chapter: nothing in the guides depends on it except their <strong>With
+Python</strong> sections. Come back when you want a computer to do the
+chores. This is not a course in Python. It teaches the few pieces of the
+language a codebreaker needs, each one when a codebreaking job calls for
+it, and it builds small tools you will reuse in every guide. The app’s
+Python lessons are the slow road to the same place: they build
+everything from scratch, one step at a time. This chapter is the fast
+road.</p>
+<section id="three-ways-to-run-it" class="level2">
+<h2>Three ways to run it</h2>
+<p>You can run every line of this book in one of three places.</p>
+<ul>
+<li><strong>In the app.</strong> Each <a
+href="https://apps.thorwhalen.com/cryptology/#/python">Python lesson</a>
+in the cryptology app has fiddles: boxes of code you can change and run
+right in the page, with nothing to install. They are the quickest way to
+try the plain Python of this chapter’s first three sections.</li>
+<li><strong>In Google Colab</strong>, a free notebook in your web
+browser. Each section of this book that uses Python has a Colab notebook
+with all its code, ready to run. A notebook’s first cell is
+<code>%pip install cribs</code>, which fetches this book’s package for
+you.</li>
+<li><strong>On your own computer</strong>, with Python installed. Type
+<code>pip install cribs</code> once in a terminal. Mind the final s: a
+different package, called <code>crib</code>, has nothing to do with this
+book.</li>
+</ul>
+<p><strong>cribs</strong> is the package that goes with this book. Every
+tool the book builds is in it, so you can use the tools without typing
+them in. A crib, in codebreaking, is a word you guess is in the message;
+a crib sheet is what you keep beside you. To use the package, start with
+the line <code>import cribs</code>.</p>
+<p>Here is your first Python. A text goes in quotes. A number does not.
+A name on the left of <code>=</code> is a <strong>variable</strong>: a
+label you stick on a value, so you can use it again. <code>print</code>
+shows values. Anything after a <code>#</code> is a
+<strong>comment</strong>, a note for people that Python ignores.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="st">&quot;WKH RZO IOLHV DW PLGQLJKW&quot;</span>   <span class="co"># a ciphertext, in quotes</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>key <span class="op">=</span> <span class="dv">3</span>                            <span class="co"># a whole number</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(t, key)                      <span class="co"># WKH RZO IOLHV DW PLGQLJKW 3</span></span></code></pre></div>
+<p>A ciphertext that runs over several lines goes between three quotes,
+<code>"""</code> at each end, so you can paste it exactly as it was
+printed. Numbers can be whole, like <code>3</code>, or decimal, like
+<code>0.066</code>.</p>
+<p>The code in this book comes in two kinds of block. A
+<strong>definition block</strong> spells a tool out: it starts with the
+import lines it needs, if any, then the tool itself, and it uses other
+tools by their bare names, like <code>chunks(t, 5)</code>. An
+<strong>example block</strong> uses the tools: it starts with
+<code>import cribs</code> and puts the package’s name in front of each
+tool, like <code>cribs.chunks(t, 5)</code>. Under an example block you
+see what the computer printed. Paste either kind into a fresh notebook,
+after <code>%pip install cribs</code>, and it runs as it is. Blocks of
+plain Python, like the one above, show what they print in a comment.</p>
+<p><strong>Try it:</strong> put a short ciphertext of your own in a
+variable and print it.</p>
+<div class="in-app">
+<p><strong>In the app:</strong> <a
+href="https://apps.thorwhalen.com/cryptology/#/python/hold">Hold the
+ciphertext</a>. <strong>In Colab:</strong> <a
+href="https://colab.research.google.com/github/thorwhalen/cryptology/blob/main/python/notebooks/book-00-python-for-codebreakers.ipynb">this
+chapter’s notebook</a>.</p>
+</div>
+</section>
+<section id="pieces-of-a-text" class="level2">
+<h2>Pieces of a text</h2>
+<p>A codebreaker is forever looking at parts of a text: the first
+letter, the last five, every other letter. Python counts positions from
+0, so in <code>t = "THEOWLFLIESATMIDNIGHT"</code>, <code>t[0]</code> is
+the first letter and <code>t[-1]</code> the last. <code>len(t)</code> is
+the length.</p>
+<p>A <strong>slice</strong> takes a piece. <code>t[3:6]</code> runs from
+position 3 up to, but not including, 6. <code>t[0::3]</code> starts at 0
+and takes every third letter: exactly what you need when a Vigenère key
+of length 3 shifts every third letter the same way (Guide 04) or a
+transposition writes a text in rows of 3 (Guide 07). With a step of
+<code>-1</code>, a slice runs backwards, which breaks the reversal
+cipher in one line:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="st">&quot;THGINDIMTASEILFLWOEHT&quot;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(t[::<span class="op">-</span><span class="dv">1</span>])               <span class="co"># THEOWLFLIESATMIDNIGHT</span></span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="st">&quot;THEOWLFLIESATMIDNIGHT&quot;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(t), t[<span class="dv">0</span>], t[<span class="op">-</span><span class="dv">1</span>])   <span class="co"># 21 T T</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(t[<span class="dv">3</span>:<span class="dv">6</span>])                <span class="co"># OWL</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(t[<span class="dv">0</span>::<span class="dv">3</span>])               <span class="co"># TOFETDG</span></span></code></pre></div>
+<p>Text also has <strong>methods</strong>: tools that belong to it,
+written after a dot. <code>.upper()</code> gives capitals and
+<code>.lower()</code> small letters (this book writes ciphertext in
+capitals and guesses in lower case). <code>.replace(" ", "")</code>
+swaps every space for nothing. <code>+</code> glues two texts together,
+<code>*</code> repeats one, and <code>in</code> asks whether a crib
+appears in a text:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>note <span class="op">=</span> <span class="st">&quot;The owl flies at midnight&quot;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(note.upper().replace(<span class="st">&quot; &quot;</span>, <span class="st">&quot;&quot;</span>))   <span class="co"># THEOWLFLIESATMIDNIGHT</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;AB&quot;</span> <span class="op">+</span> <span class="st">&quot;CD&quot;</span>, <span class="st">&quot;#&quot;</span> <span class="op">*</span> <span class="dv">5</span>)            <span class="co"># ABCD #####</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;OWL&quot;</span> <span class="kw">in</span> <span class="st">&quot;THEOWLFLIES&quot;</span>)          <span class="co"># True</span></span></code></pre></div>
+<p><strong>Try it:</strong> a word is hidden in every third letter of
+<code>"MQZIXVDKJNWPIRBGYGHFUTCL"</code>. Find it with one slice.</p>
+<div class="in-app">
+<p><strong>In the app:</strong> <a
+href="https://apps.thorwhalen.com/cryptology/#/python/clean">Clean
+it</a> and <a
+href="https://apps.thorwhalen.com/cryptology/#/python/slice">Look at
+parts of it</a>. <strong>In Colab:</strong> <a
+href="https://colab.research.google.com/github/thorwhalen/cryptology/blob/main/python/notebooks/book-00-python-for-codebreakers.ipynb">this
+chapter’s notebook</a>.</p>
+</div>
+</section>
+<section id="many-things-in-a-row" class="level2">
+<h2>Many things in a row</h2>
+<p>Codebreaking means trying many things: every key, every width, every
+word. Python keeps many things in a row in a <strong>list</strong>,
+written in square brackets: <code>["THE", "OWL"]</code>.
+<code>.split()</code> cuts a text into a list of words, and
+<code>"".join(...)</code> glues a list back into one text, with whatever
+is in the quotes between the pieces:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>words <span class="op">=</span> <span class="st">&quot;THE OWL FLIES AT MIDNIGHT&quot;</span>.split()</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(words)              <span class="co"># [&#39;THE&#39;, &#39;OWL&#39;, &#39;FLIES&#39;, &#39;AT&#39;, &#39;MIDNIGHT&#39;]</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;&quot;</span>.join(words))     <span class="co"># THEOWLFLIESATMIDNIGHT</span></span></code></pre></div>
+<p><code>range(3)</code> counts 0, 1, 2. <code>range(2, 8)</code> counts
+from 2 up to 7. To make a list of tries, you write a
+<strong>comprehension</strong>: a list of what you want,
+<code>for</code> each thing, <code>if</code> it passes a test. It reads
+almost like English, and it is the one way of looping this book uses
+most:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="st">&quot;THEOWLFLIESATMIDNIGHT&quot;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>words <span class="op">=</span> <span class="st">&quot;THE OWL FLIES AT MIDNIGHT&quot;</span>.split()</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([t[i::<span class="dv">3</span>] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>)])     <span class="co"># [&#39;TOFETDG&#39;, &#39;HWLSMNH&#39;, &#39;ELIAIIT&#39;]</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([w <span class="cf">for</span> w <span class="kw">in</span> words <span class="cf">if</span> <span class="bu">len</span>(w) <span class="op">&gt;</span> <span class="dv">2</span> <span class="kw">and</span> w <span class="op">!=</span> <span class="st">&quot;THE&quot;</span>])   <span class="co"># [&#39;OWL&#39;, &#39;FLIES&#39;, &#39;MIDNIGHT&#39;]</span></span></code></pre></div>
+<p>Tests compare: <code>==</code> means “is equal to” (one
+<code>=</code> is for naming things), <code>!=</code> “is not equal to”,
+and <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>,
+<code>&gt;=</code> mean what they do in math. <code>and</code> needs
+both tests to pass, <code>or</code> needs one of them.</p>
+<p>When you want to <em>do</em> something for each thing, such as print
+it, use the <code>for</code> statement. The lines it repeats are
+indented. <code>if</code> works the same way, and <code>+=</code> adds
+to what a variable already holds. A third number in <code>range</code>
+is the step, so <code>range(0, 21, 7)</code> counts 0, 7, 14:</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="st">&quot;THEOWLFLIESATMIDNIGHT&quot;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">0</span>, <span class="bu">len</span>(t), <span class="dv">7</span>):</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(t[i:i <span class="op">+</span> <span class="dv">7</span>])         <span class="co"># THEOWLF, then LIESATM, then IDNIGHT</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>vowels <span class="op">=</span> <span class="st">&quot;&quot;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ch <span class="kw">in</span> t:</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> ch <span class="kw">in</span> <span class="st">&quot;AEIOU&quot;</span>:</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>        vowels <span class="op">+=</span> ch</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(vowels)                 <span class="co"># EOIEAII</span></span></code></pre></div>
+<p><strong>Try it:</strong> with a comprehension, list the words of
+<code>"THE OWL FLIES AT MIDNIGHT"</code> that contain an I.</p>
+<div class="in-app">
+<p><strong>In the app:</strong> <a
+href="https://apps.thorwhalen.com/cryptology/#/python/grid">Print it in
+a grid</a> and <a
+href="https://apps.thorwhalen.com/cryptology/#/python/columns">Read a
+grid by columns</a>. <strong>In Colab:</strong> <a
+href="https://colab.research.google.com/github/thorwhalen/cryptology/blob/main/python/notebooks/book-00-python-for-codebreakers.ipynb">this
+chapter’s notebook</a>.</p>
+</div>
+</section>
+<section id="tools-with-names" class="level2">
+<h2>Tools with names</h2>
+<p>The loop that printed rows of 7 is something you will want again and
+again, with other texts and other widths. So give it a name.
+<code>def</code> makes a <strong>function</strong>: a named tool. The
+names in its brackets are its <strong>arguments</strong>, the things you
+hand it. The line in triple quotes under it is its docstring, a one-line
+note on what it does. <code>return</code> hands back the result.</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> chunks(text, n):</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;text cut into pieces of n letters (the last one may be shorter).&quot;&quot;&quot;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [text[i:i <span class="op">+</span> n] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">0</span>, <span class="bu">len</span>(text), n)]</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> grouped(text, n<span class="op">=</span><span class="dv">5</span>):</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;text in blocks of n, the way ciphertexts are printed.&quot;&quot;&quot;</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot; &quot;</span>.join(chunks(text, n))</span></code></pre></div>
+<p><code>chunks</code> cuts a text into pieces of <code>n</code> letters
+with a comprehension: <code>range(0, len(text), n)</code> gives the
+place where each piece starts. <code>grouped</code> is built from
+<code>chunks</code>: it glues the pieces back together with spaces, the
+way ciphertexts are printed in blocks of five. That is how the whole
+book works: each tool is a line or two, built from tools you already
+have. In <code>n=5</code>, the 5 is a <strong>default</strong>: if you
+say nothing, you get fives. To ask for something else, name the argument
+when you call it, <code>grouped(t, n=7)</code>.</p>
+<p>Three more tools for looking at a text:</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> chunks</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show_grid(text, width):</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Print text in rows of width letters.&quot;&quot;&quot;</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> row <span class="kw">in</span> chunks(text, width):</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&quot; &quot;</span>.join(row))</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> columns(text, n):</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The n columns of text written in rows of n: every n-th letter.&quot;&quot;&quot;</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [text[i::n] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n)]</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ngrams(text, n):</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Every run of n letters in a row: the windows of a sliding window.&quot;&quot;&quot;</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [text[i:i <span class="op">+</span> n] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(text) <span class="op">-</span> n <span class="op">+</span> <span class="dv">1</span>)]</span></code></pre></div>
+<p><code>show_grid</code> prints instead of returning: it writes the
+text in rows, a space between the letters, as you would on squared
+paper. <code>columns</code> gives the columns of that grid: column 0 is
+every <code>n</code>-th letter starting from position 0, column 1 every
+<code>n</code>-th letter starting from 1, and so on. Splitting a
+Vigenère text into columns (Guide 04) and reading a transposition down
+its columns (Guide 07) are both this one line. <code>ngrams</code>
+slides a window of <code>n</code> letters along the text, one step at a
+time: pairs for Guide 05, groups of four for Guide 08.</p>
+<p>Definition blocks bring in only the tools they need, by name, with
+<code>from cribs import chunks</code>; then <code>chunks</code> works on
+its own. Example blocks bring in the whole package with
+<code>import cribs</code>, and write <code>cribs.chunks</code>, so you
+always see where a tool came from:</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="st">&quot;THEOWLFLIESATMIDNIGHT&quot;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.grouped(t))</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.grouped(t, n<span class="op">=</span><span class="dv">7</span>))</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>cribs.show_grid(t, <span class="dv">7</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.columns(t, <span class="dv">7</span>))</span></code></pre></div>
+<pre class="text"><code>THEOW LFLIE SATMI DNIGH T
+THEOWLF LIESATM IDNIGHT
+T H E O W L F
+L I E S A T M
+I D N I G H T
+[&#39;TLI&#39;, &#39;HID&#39;, &#39;EEN&#39;, &#39;OSI&#39;, &#39;WAG&#39;, &#39;LTH&#39;, &#39;FMT&#39;]</code></pre>
+<p>Look at the grid and the columns together: the columns are the grid
+read downwards.</p>
+<p><strong>Try it:</strong> write a function <code>reverse(text)</code>
+that returns its text backwards, with the slice from <em>Pieces of a
+text</em>, and use it on <code>"THGINDIMTASEILFLWOEHT"</code>.</p>
+<div class="in-app">
+<p><strong>In the app:</strong> <a
+href="https://apps.thorwhalen.com/cryptology/#/python/functions">Keep a
+tool</a>. <strong>In Colab:</strong> <a
+href="https://colab.research.google.com/github/thorwhalen/cryptology/blob/main/python/notebooks/book-00-python-for-codebreakers.ipynb">this
+chapter’s notebook</a>, and the <a
+href="https://colab.research.google.com/github/thorwhalen/cryptology/blob/main/python/notebooks/strings.ipynb">strings
+workbook</a>.</p>
+</div>
+</section>
+<section id="conveyor-belts-iterables-and-iterators" class="level2">
+<h2>Conveyor belts: iterables and iterators</h2>
+<p>Anything you can walk through, one item at a time, with
+<code>for</code> is an <strong>iterable</strong>: a text (letter by
+letter), a list, a <code>range</code>. There are two kinds. A list is
+like a shelf: everything is on it at once, and you can look at it as
+often as you like. An <strong>iterator</strong> is like a conveyor belt:
+it hands you the next item only when you ask for it, and once an item
+has gone by, it is gone. A comprehension in round brackets instead of
+square ones makes a belt. <code>list(...)</code> empties a belt onto a
+shelf, so you can see what was on it:</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>belt <span class="op">=</span> (ch <span class="cf">for</span> ch <span class="kw">in</span> <span class="st">&quot;OWL&quot;</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(belt))     <span class="co"># [&#39;O&#39;, &#39;W&#39;, &#39;L&#39;]</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(belt))     <span class="co"># []  the belt is empty now</span></span></code></pre></div>
+<p><code>iter(...)</code> puts any iterable on a belt, and
+<code>next(...)</code> asks the belt for one more item. A
+<code>for</code> loop does exactly that for you, again and again, until
+the belt is empty:</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>belt <span class="op">=</span> <span class="bu">iter</span>(<span class="st">&quot;OWL&quot;</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">next</span>(belt), <span class="bu">next</span>(belt))   <span class="co"># O W</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(belt))               <span class="co"># [&#39;L&#39;]  only what was left</span></span></code></pre></div>
+<p>Why bother with belts? Because a belt never needs to hold everything
+at once, and the tools that add up, glue or compare (<code>sum</code>,
+<code>"".join</code>, <code>max</code>) take any iterable. So you can
+feed a belt straight into them, and you will see that in almost every
+tool from now on.</p>
+<p>Python has a few ready-made belt makers that do a codebreaker’s
+chores. <code>zip</code> pairs up two iterables, like the teeth of a
+zip, and stops when the shorter one runs out. <code>cycle</code>, from
+the standard library’s <code>itertools</code> module, is an endless belt
+that repeats its input forever. That sounds dangerous, but
+<code>zip</code> stops at the end of the message, so
+<code>zip(message, cycle(key))</code> writes a repeating key under a
+message, which is the whole of the Vigenère cipher’s set-up (Guide 04).
+Each pair can be split into two names as it arrives:
+<code>for ch, k in ...</code> gives the letter and its key letter.</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> itertools <span class="im">import</span> cycle</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(<span class="bu">zip</span>(<span class="st">&quot;OWL&quot;</span>, <span class="st">&quot;ABC&quot;</span>)))     <span class="co"># [(&#39;O&#39;, &#39;A&#39;), (&#39;W&#39;, &#39;B&#39;), (&#39;L&#39;, &#39;C&#39;)]</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;&quot;</span>.join(k <span class="cf">for</span> ch, k <span class="kw">in</span> <span class="bu">zip</span>(<span class="st">&quot;ATTACKATDAWN&quot;</span>, cycle(<span class="st">&quot;KEY&quot;</span>))))   <span class="co"># KEYKEYKEYKEY</span></span></code></pre></div>
+<p><code>filter</code> keeps the items that pass a test,
+<code>map</code> applies a function to every item, and
+<code>enumerate</code> numbers the items, which you need to say
+<em>where</em> a crib fits (Guide 06). In
+<code>filter(str.isalpha, ...)</code>, the test <code>str.isalpha</code>
+(is it a letter?) has no brackets after it: you are not using it, you
+are handing it to <code>filter</code> to use, as a value.</p>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;&quot;</span>.join(<span class="bu">filter</span>(<span class="bu">str</span>.isalpha, <span class="st">&quot;Owl, 9 pm!&quot;</span>)))   <span class="co"># Owlpm</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(<span class="bu">map</span>(<span class="bu">len</span>, [<span class="st">&quot;THE&quot;</span>, <span class="st">&quot;OWL&quot;</span>, <span class="st">&quot;FLIES&quot;</span>])))     <span class="co"># [3, 3, 5]</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(<span class="bu">enumerate</span>(<span class="st">&quot;OWL&quot;</span>)))                      <span class="co"># [(0, &#39;O&#39;), (1, &#39;W&#39;), (2, &#39;L&#39;)]</span></span></code></pre></div>
+<p>That gives the tool every codebreaker uses first, to clean a
+ciphertext:</p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> letters(text):</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Only the letters of text, in capitals.&quot;&quot;&quot;</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(<span class="bu">filter</span>(<span class="bu">str</span>.isalpha, text.upper()))</span></code></pre></div>
+<p>It makes the text capitals, <code>filter</code> keeps only the
+letters, and <code>join</code> glues the belt of letters back into one
+text. Clean a text once with <code>letters</code>. Every tool after this
+one expects capitals from A to Z and nothing else.</p>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.letters(<span class="st">&quot;The owl flies at midnight!&quot;</span>))</span></code></pre></div>
+<pre class="text"><code>THEOWLFLIESATMIDNIGHT</code></pre>
+<p><strong>Try it:</strong> with <code>enumerate</code> and a
+comprehension, list the positions of every E in
+<code>"THEOWLFLIESATMIDNIGHT"</code>.</p>
+<div class="in-app">
+<p><strong>In the app:</strong> <a
+href="https://apps.thorwhalen.com/cryptology/#/python/columns">Read a
+grid by columns</a>, <a
+href="https://apps.thorwhalen.com/cryptology/#/python/functions">Keep a
+tool</a> and <a
+href="https://apps.thorwhalen.com/cryptology/#/python/bonus">Three
+imports worth knowing</a>. <strong>In Colab:</strong> <a
+href="https://colab.research.google.com/github/thorwhalen/cryptology/blob/main/python/notebooks/book-00-python-for-codebreakers.ipynb">this
+chapter’s notebook</a>.</p>
+</div>
+</section>
+<section id="letters-as-numbers" class="level2">
+<h2>Letters as numbers</h2>
+<p>To shift a letter three places, the computer needs letters to be
+numbers: A is 0, B is 1, and so on up to Z, which is 25. Python does
+arithmetic with <code>+</code>, <code>-</code>, <code>*</code> and
+<code>/</code>, and has three more you will need: <code>//</code>
+divides and drops the remainder, <code>%</code> gives only the
+remainder, and <code>**</code> is “to the power of”.</p>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">7</span> <span class="op">+</span> <span class="dv">3</span>, <span class="dv">7</span> <span class="op">-</span> <span class="dv">3</span>, <span class="dv">7</span> <span class="op">*</span> <span class="dv">3</span>, <span class="dv">7</span> <span class="op">/</span> <span class="dv">2</span>)   <span class="co"># 10 4 21 3.5</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">7</span> <span class="op">//</span> <span class="dv">2</span>, <span class="dv">7</span> <span class="op">%</span> <span class="dv">2</span>, <span class="dv">2</span> <span class="op">**</span> <span class="dv">5</span>)        <span class="co"># 3 1 32</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((<span class="dv">25</span> <span class="op">+</span> <span class="dv">3</span>) <span class="op">%</span> <span class="dv">26</span>, <span class="op">-</span><span class="dv">1</span> <span class="op">%</span> <span class="dv">26</span>)       <span class="co"># 2 25</span></span></code></pre></div>
+<p>The last line is the important one. <code>%</code> with 26 is a clock
+with 26 hours: count three on from 25 (Z) and you go round to 2 (C);
+count one back from 0 (A) and you land on 25 (Z). Guide 03 calls this
+clock arithmetic, and writes it “mod 26”.</p>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The 26 capital letters, in order.</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>ALPHABET <span class="op">=</span> <span class="st">&quot;ABCDEFGHIJKLMNOPQRSTUVWXYZ&quot;</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> to_number(letter):</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;A=0, B=1, ..., Z=25.&quot;&quot;&quot;</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ALPHABET.index(letter)</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> to_letter(number):</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;0=A, 1=B, ..., wrapping round: 26 is A again, -1 is Z.&quot;&quot;&quot;</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ALPHABET[number <span class="op">%</span> <span class="dv">26</span>]</span></code></pre></div>
+<p><code>ALPHABET</code> is written in capitals because it is a
+<strong>constant</strong>: a value that never changes.
+<code>.index</code> finds where a letter sits in it.
+<code>to_letter</code> goes the other way, and <code>% 26</code> makes
+the clock wrap round, so <code>to_letter(29)</code> is D. With those
+two, a Caesar cipher takes two more lines:</p>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> to_letter, to_number</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> shift(letter, k):</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;letter moved k places along the alphabet.&quot;&quot;&quot;</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> to_letter(to_number(letter) <span class="op">+</span> k)</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> caesar(text, k):</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Every letter of text moved k places: k to encrypt, -k to decrypt.&quot;&quot;&quot;</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(shift(ch, k) <span class="cf">for</span> ch <span class="kw">in</span> text)</span></code></pre></div>
+<p><code>shift</code> turns a letter into a number, adds <code>k</code>,
+and turns it back into a letter. <code>caesar</code> sends every letter
+of the text through <code>shift</code>, on a belt, straight into
+<code>join</code>. A positive <code>k</code> encrypts; the same
+<code>k</code> made negative decrypts.</p>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.to_number(<span class="st">&quot;D&quot;</span>), cribs.to_letter(<span class="dv">29</span>), cribs.shift(<span class="st">&quot;Y&quot;</span>, <span class="dv">3</span>))</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.caesar(<span class="st">&quot;THEOWLFLIES&quot;</span>, <span class="dv">3</span>))</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.caesar(<span class="st">&quot;WKHRZOIOLHV&quot;</span>, <span class="op">-</span><span class="dv">3</span>))</span></code></pre></div>
+<pre class="text"><code>3 D B
+WKHRZOIOLHV
+THEOWLFLIES</code></pre>
+<p><strong>Try it:</strong> encrypt your name with key 13, then encrypt
+the result with key 13 again. Why do you get your name back?</p>
+<div class="in-app">
+<p><strong>In the app:</strong> <a
+href="https://apps.thorwhalen.com/cryptology/#/python/numbers">Letters
+as numbers</a>. <strong>In Colab:</strong> <a
+href="https://colab.research.google.com/github/thorwhalen/cryptology/blob/main/python/notebooks/book-00-python-for-codebreakers.ipynb">this
+chapter’s notebook</a>, and the <a
+href="https://colab.research.google.com/github/thorwhalen/cryptology/blob/main/python/notebooks/def-and-lambda.ipynb">functions
+workbook</a>.</p>
+</div>
+</section>
+<section id="counting" class="level2">
+<h2>Counting</h2>
+<p>Counting letters is the oldest move in codebreaking (Guide 02). To
+count, you need somewhere to write “E: 10, T: 6”, and Python’s place for
+that is a <strong>dictionary</strong>. Like a real dictionary, it has
+entries you look up by a word, called a key, to find what goes with it,
+called its value. A substitution key is a natural dictionary: each
+cipher letter, and the letter you guess it stands for.</p>
+<div class="sourceCode" id="cb24"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>guess <span class="op">=</span> {<span class="st">&quot;W&quot;</span>: <span class="st">&quot;t&quot;</span>, <span class="st">&quot;K&quot;</span>: <span class="st">&quot;h&quot;</span>, <span class="st">&quot;H&quot;</span>: <span class="st">&quot;e&quot;</span>}</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(guess[<span class="st">&quot;W&quot;</span>], guess.get(<span class="st">&quot;Q&quot;</span>, <span class="st">&quot;?&quot;</span>))   <span class="co"># t ?</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(guess.items()))               <span class="co"># [(&#39;W&#39;, &#39;t&#39;), (&#39;K&#39;, &#39;h&#39;), (&#39;H&#39;, &#39;e&#39;)]</span></span></code></pre></div>
+<p><code>guess["W"]</code> looks up W. Looking up a key that is not
+there is an error, so <code>.get("Q", "?")</code> says what to give back
+instead. <code>.items()</code> hands out the pairs, and
+<code>.values()</code> just the values.</p>
+<p>You could count letters into a dictionary yourself, one by one, and
+the counter workbook shows how. But the standard library’s
+<code>collections</code> module has a <strong>Counter</strong> that does
+it in one step. It is a dictionary of counts, it gives 0 for a letter
+that never appears, and <code>.most_common(n)</code> hands back the top
+<code>n</code>:</p>
+<div class="sourceCode" id="cb25"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> Counter</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> cribs.letters(<span class="st">&quot;Meet me at the gate when the bell rings at seven&quot;</span>)</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> Counter(t)</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(counts.most_common(<span class="dv">4</span>))</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(counts[<span class="st">&quot;E&quot;</span>], counts[<span class="st">&quot;Z&quot;</span>], <span class="bu">sum</span>(counts.values()), <span class="bu">len</span>(t))</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> letter, n <span class="kw">in</span> counts.most_common(<span class="dv">4</span>):</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(letter, <span class="st">&quot;#&quot;</span> <span class="op">*</span> n)</span></code></pre></div>
+<pre class="text"><code>[(&#39;E&#39;, 10), (&#39;T&#39;, 6), (&#39;A&#39;, 3), (&#39;H&#39;, 3)]
+10 0 38 38
+E ##########
+T ######
+A ###
+H ###</code></pre>
+<p><code>sum</code> adds up anything you can walk through, here the
+counts, which come to the length of the text. The last two lines draw a
+bar chart, one row of <code>#</code> per letter. One more trick: a test
+that comes out true counts as 1 and a false one as 0, so
+<code>sum</code> can count what passes a test. <code>round</code> keeps
+a number readable:</p>
+<div class="sourceCode" id="cb27"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> cribs.letters(<span class="st">&quot;Meet me at the gate when the bell rings at seven&quot;</span>)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">sum</span>(ch <span class="op">==</span> <span class="st">&quot;E&quot;</span> <span class="cf">for</span> ch <span class="kw">in</span> t))</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(<span class="bu">sum</span>(ch <span class="op">==</span> <span class="st">&quot;E&quot;</span> <span class="cf">for</span> ch <span class="kw">in</span> t) <span class="op">/</span> <span class="bu">len</span>(t), <span class="dv">2</span>))</span></code></pre></div>
+<pre class="text"><code>10
+0.26</code></pre>
+<p>The second line is the share of the text that is E. English is about
+0.13; this sentence, chosen to be full of E, has rather more.</p>
+<p><strong>Try it:</strong> count the letters of a paragraph copied from
+any book, and check whether E, T and A come out near the top.</p>
+<div class="in-app">
+<p><strong>In the app:</strong> <a
+href="https://apps.thorwhalen.com/cryptology/#/python/count">Count
+letters</a> and <a
+href="https://apps.thorwhalen.com/cryptology/#/python/rank">Rank
+them</a>. <strong>In Colab:</strong> <a
+href="https://colab.research.google.com/github/thorwhalen/cryptology/blob/main/python/notebooks/book-00-python-for-codebreakers.ipynb">this
+chapter’s notebook</a>, and the <a
+href="https://colab.research.google.com/github/thorwhalen/cryptology/blob/main/python/notebooks/counter.ipynb">counter
+workbook</a>.</p>
+</div>
+</section>
+<section id="the-best-of-many-your-first-codebreak" class="level2">
+<h2>The best of many: your first codebreak</h2>
+<p><code>max</code> picks the biggest item, <code>min</code> the
+smallest, and <code>sorted</code> puts them all in order. Each takes a
+<code>key=</code>: a function that says <em>what</em> to compare. With
+<code>key=len</code>, the longest word wins. <code>reverse=True</code>
+sorts from the top down.</p>
+<div class="sourceCode" id="cb29"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>words <span class="op">=</span> [<span class="st">&quot;OWL&quot;</span>, <span class="st">&quot;MIDNIGHT&quot;</span>, <span class="st">&quot;AT&quot;</span>, <span class="st">&quot;FLIES&quot;</span>]</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">max</span>(words, key<span class="op">=</span><span class="bu">len</span>), <span class="bu">min</span>(words, key<span class="op">=</span><span class="bu">len</span>))   <span class="co"># MIDNIGHT AT</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">sorted</span>(words, key<span class="op">=</span><span class="bu">len</span>, reverse<span class="op">=</span><span class="va">True</span>))       <span class="co"># [&#39;MIDNIGHT&#39;, &#39;FLIES&#39;, &#39;OWL&#39;, &#39;AT&#39;]</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">max</span>(words, key<span class="op">=</span><span class="kw">lambda</span> w: w.count(<span class="st">&quot;I&quot;</span>)))     <span class="co"># MIDNIGHT</span></span></code></pre></div>
+<p>The last line uses a <strong>lambda</strong>: a tiny function with no
+name, written right where it is needed.
+<code>lambda w: w.count("I")</code> means “given a word <code>w</code>,
+give back how many I’s it has”. <code>.count</code> counts how often one
+text appears in another.</p>
+<p>Now put it together. A Caesar cipher has only 26 keys. For each one,
+decrypt and count the E’s: English is full of them, so the right key
+should give the most. That is a crude <strong>score</strong>, and trying
+all 26 keys is a <strong>search</strong>. Here is a ciphertext made with
+<code>cribs.caesar</code> and a key we will not tell you:</p>
+<div class="sourceCode" id="cb30"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="st">&quot;XPPEXPLEESPRLEPHSPYESPMPWWCTYRDLEDPGPY&quot;</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>best <span class="op">=</span> <span class="bu">max</span>(<span class="bu">range</span>(<span class="dv">26</span>), key<span class="op">=</span><span class="kw">lambda</span> k: cribs.caesar(t, <span class="op">-</span>k).count(<span class="st">&quot;E&quot;</span>))</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(best, cribs.caesar(t, <span class="op">-</span>best))</span></code></pre></div>
+<pre class="text"><code>11 MEETMEATTHEGATEWHENTHEBELLRINGSATSEVEN</code></pre>
+<p>The line that starts <code>best =</code> is the whole codebreak: a
+Caesar cipher cracked in one line. A score can be fooled, though, by a
+short text or one with few E’s, so look at the runners-up too, and keep
+the judging for yourself: does it read as English?</p>
+<div class="sourceCode" id="cb32"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="st">&quot;XPPEXPLEESPRLEPHSPYESPMPWWCTYRDLEDPGPY&quot;</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">sorted</span>(<span class="bu">range</span>(<span class="dv">26</span>), key<span class="op">=</span><span class="kw">lambda</span> k: cribs.caesar(t, <span class="op">-</span>k).count(<span class="st">&quot;E&quot;</span>), reverse<span class="op">=</span><span class="va">True</span>)[:<span class="dv">3</span>])</span></code></pre></div>
+<pre class="text"><code>[11, 0, 7]</code></pre>
+<p>Every computer attack in this book has the same two parts. Guide 02
+makes the score much better than counting E’s, with chi-squared; Guide
+08 makes the search much better than trying every key, with hill
+climbing, for ciphers with more keys than any computer could try one by
+one. But the idea never changes: <strong>a score plus a search is a
+codebreaker.</strong></p>
+<p><strong>Try it:</strong> make a ciphertext of your own with
+<code>cribs.caesar</code>, crack it with the one line above, then find a
+short sentence the E count gets wrong.</p>
+<div class="in-app">
+<p><strong>In the app:</strong> <a
+href="https://apps.thorwhalen.com/cryptology/#/python/rank">Rank
+them</a>. <strong>In Colab:</strong> <a
+href="https://colab.research.google.com/github/thorwhalen/cryptology/blob/main/python/notebooks/book-00-python-for-codebreakers.ipynb">this
+chapter’s notebook</a>.</p>
+</div>
+</section>
+<section id="words-to-know" class="level2">
+<h2>Words to know</h2>
+<ul>
+<li><strong>Iterable</strong>: anything you can walk through one item at
+a time with <code>for</code>: a text, a list, a <code>range</code>, a
+belt.</li>
+<li><strong>Iterator</strong>: a conveyor belt; it hands out the next
+item only when asked, and each item only once.</li>
+<li><strong>Function</strong>: a named tool, made with <code>def</code>,
+that takes arguments and returns a result.</li>
+<li><strong>Argument</strong>: a value you hand to a function, inside
+its brackets.</li>
+<li><strong>Comprehension</strong>: a list (or a belt) written as “this,
+for each thing, if it passes a test”:
+<code>[w for w in words if len(w) &gt; 2]</code>.</li>
+<li><strong>Dictionary</strong>: a table of keys and their values, such
+as each letter and its count.</li>
+<li><strong>Lambda</strong>: a tiny function with no name, written where
+it is needed: <code>lambda w: w.count("E")</code>.</li>
+</ul>
+</section>
+</section>

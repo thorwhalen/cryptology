@@ -1,7 +1,7 @@
 {
  "title": "Cryptanalysis guides for young codebreakers",
- "subtitle": "How to break classical ciphers with a pencil, squared paper and your own head",
- "edition": "First edition, November 2026",
+ "subtitle": "How to break classical ciphers with your head, pencil and paper, and a computer",
+ "edition": "Second edition, December 2026",
  "book": "pdf/cryptanalysis-guides-for-young-codebreakers.pdf",
  "author": "Thor Whalen",
  "author_note": "(...but mostly his sleepless unpaid digital ghostwriters)",
@@ -16,12 +16,16 @@
    "id": "00-before-you-start",
    "number": 0,
    "title": "Before you start",
-   "subtitle": "How this book works, and how to use it",
+   "subtitle": "How this book works, and how to pick the parts you need",
    "pdf": null,
    "sections": [
     {
      "id": "who-it-is-for",
      "heading": "Who it is for"
+    },
+    {
+     "id": "do-not-read-it-from-cover-to-cover",
+     "heading": "Do not read it from cover to cover"
     },
     {
      "id": "how-the-book-is-built",
@@ -32,12 +36,8 @@
      "heading": "Brain, pencil or computer?"
     },
     {
-     "id": "which-order-to-read-them-in",
-     "heading": "Which order to read them in"
-    },
-    {
-     "id": "the-app-that-goes-with-it",
-     "heading": "The app that goes with it"
+     "id": "the-app-and-the-code",
+     "heading": "The app, and the code"
     },
     {
      "id": "for-the-adult-helping",
@@ -50,12 +50,16 @@
    "id": "00-brain-pencil-or-computer",
    "number": 0,
    "title": "Brain, pencil or computer?",
-   "subtitle": "Which parts of codebreaking to do by hand, which to hand over, and what each choice costs",
+   "subtitle": "What a tool gives you, what it takes away, and how to choose",
    "pdf": null,
    "sections": [
     {
      "id": "long-division",
      "heading": "Long division"
+    },
+    {
+     "id": "two-ends-of-a-line",
+     "heading": "Two ends of a line"
     },
     {
      "id": "every-old-way-was-once-a-new-technology",
@@ -66,12 +70,16 @@
      "heading": "Codebreakers have always used machines"
     },
     {
-     "id": "so-why-learn-any-of-it",
-     "heading": "So why learn any of it?"
+     "id": "what-a-tool-gives-and-what-it-takes",
+     "heading": "What a tool gives, and what it takes"
     },
     {
-     "id": "what-a-tool-costs",
-     "heading": "What a tool costs"
+     "id": "so-how-much-by-hand",
+     "heading": "So how much by hand?"
+    },
+    {
+     "id": "where-do-you-want-to-be",
+     "heading": "Where do you want to be?"
     },
     {
      "id": "how-this-book-helps-you-choose",
@@ -96,8 +104,24 @@
      "definition": "losing a skill because a tool now does that job for you."
     },
     {
-     "term": "Upskilling",
-     "definition": "learning a new skill, often in the time a tool has freed."
+     "term": "Cognitive offloading",
+     "definition": "handing part of your thinking or remembering to a tool, such as a calculator, a list or a GPS."
+    },
+    {
+     "term": "Automation bias",
+     "definition": "trusting a machine's answer too much, so you stop checking it."
+    },
+    {
+     "term": "Diminishing returns",
+     "definition": "each extra hour or repetition giving less than the one before."
+    },
+    {
+     "term": "Spaced practice",
+     "definition": "coming back to the same thing on different days, instead of repeating it many times in one go."
+    },
+    {
+     "term": "Worked example",
+     "definition": "a problem solved step by step for you to follow, before you try one yourself."
     },
     {
      "term": "Solver",
@@ -110,6 +134,81 @@
     {
      "term": "Colossus",
      "definition": "one of the first electronic computers, built by Tommy Flowers at Bletchley Park to break the Lorenz cipher."
+    }
+   ]
+  },
+  {
+   "id": "00-python-for-codebreakers",
+   "number": 0,
+   "title": "Python for codebreakers",
+   "subtitle": "Just enough Python to hand the chores to a computer",
+   "pdf": null,
+   "sections": [
+    {
+     "id": "three-ways-to-run-it",
+     "heading": "Three ways to run it"
+    },
+    {
+     "id": "pieces-of-a-text",
+     "heading": "Pieces of a text"
+    },
+    {
+     "id": "many-things-in-a-row",
+     "heading": "Many things in a row"
+    },
+    {
+     "id": "tools-with-names",
+     "heading": "Tools with names"
+    },
+    {
+     "id": "conveyor-belts-iterables-and-iterators",
+     "heading": "Conveyor belts: iterables and iterators"
+    },
+    {
+     "id": "letters-as-numbers",
+     "heading": "Letters as numbers"
+    },
+    {
+     "id": "counting",
+     "heading": "Counting"
+    },
+    {
+     "id": "the-best-of-many-your-first-codebreak",
+     "heading": "The best of many: your first codebreak"
+    },
+    {
+     "id": "words-to-know",
+     "heading": "Words to know"
+    }
+   ],
+   "words": [
+    {
+     "term": "Iterable",
+     "definition": "anything you can walk through one item at a time with `for`: a text, a list, a `range`, a belt."
+    },
+    {
+     "term": "Iterator",
+     "definition": "a conveyor belt; it hands out the next item only when asked, and each item only once."
+    },
+    {
+     "term": "Function",
+     "definition": "a named tool, made with `def`, that takes arguments and returns a result."
+    },
+    {
+     "term": "Argument",
+     "definition": "a value you hand to a function, inside its brackets."
+    },
+    {
+     "term": "Comprehension",
+     "definition": "a list (or a belt) written as \"this, for each thing, if it passes a test\": `[w for w in words if len(w) > 2]`."
+    },
+    {
+     "term": "Dictionary",
+     "definition": "a table of keys and their values, such as each letter and its count."
+    },
+    {
+     "term": "Lambda",
+     "definition": "a tiny function with no name, written where it is needed: `lambda w: w.count(\"E\")`."
     }
    ]
   },
@@ -159,6 +258,10 @@
     {
      "id": "by-hand-or-by-computer",
      "heading": "By hand or by computer"
+    },
+    {
+     "id": "with-python",
+     "heading": "With Python"
     },
     {
      "id": "try-it-yourself",
@@ -256,6 +359,10 @@
      "heading": "By hand or by computer"
     },
     {
+     "id": "with-python",
+     "heading": "With Python"
+    },
+    {
      "id": "try-it-yourself",
      "heading": "Try it yourself"
     },
@@ -341,6 +448,10 @@
     {
      "id": "by-hand-or-by-computer",
      "heading": "By hand or by computer"
+    },
+    {
+     "id": "with-python",
+     "heading": "With Python"
     },
     {
      "id": "try-it-yourself",
@@ -440,6 +551,10 @@
     {
      "id": "by-hand-or-by-computer",
      "heading": "By hand or by computer"
+    },
+    {
+     "id": "with-python",
+     "heading": "With Python"
     },
     {
      "id": "try-it-yourself",
@@ -543,6 +658,10 @@
     {
      "id": "by-hand-or-by-computer",
      "heading": "By hand or by computer"
+    },
+    {
+     "id": "with-python",
+     "heading": "With Python"
     },
     {
      "id": "try-it-yourself",
@@ -668,6 +787,10 @@
      "heading": "By hand or by computer"
     },
     {
+     "id": "with-python",
+     "heading": "With Python"
+    },
+    {
      "id": "try-it-yourself",
      "heading": "Try it yourself"
     },
@@ -761,6 +884,10 @@
     {
      "id": "by-hand-or-by-computer",
      "heading": "By hand or by computer"
+    },
+    {
+     "id": "with-python",
+     "heading": "With Python"
     },
     {
      "id": "try-it-yourself",
@@ -878,6 +1005,10 @@
      "heading": "By hand or by computer"
     },
     {
+     "id": "with-python",
+     "heading": "With Python"
+    },
+    {
      "id": "try-it-yourself",
      "heading": "Try it yourself"
     },
@@ -979,6 +1110,10 @@
     {
      "id": "by-hand-or-by-computer",
      "heading": "By hand or by computer"
+    },
+    {
+     "id": "with-python",
+     "heading": "With Python"
     },
     {
      "id": "try-it-yourself",

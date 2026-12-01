@@ -3,6 +3,9 @@
     python guides/scripts/build_book.py            # both
     python guides/scripts/build_book.py --only pdf  # pdf/cryptanalysis-guides-for-young-codebreakers.pdf
     python guides/scripts/build_book.py --only web  # html/*.html and html/index.json
+    python guides/scripts/build_book.py --only notebooks  # python/notebooks/book-*.ipynb
+    python guides/scripts/build_book.py --check     # check the book's Python, build nothing
+    python guides/scripts/build_book.py --expand guides/04-index-of-coincidence.md  # one chapter, expanded, to stdout
 
 The book is the nine guides (guides/NN-*.md) as chapters, between front matter (a cover from
 book/cover.jpg, a title page, a copyright page, the dedication in book/dedication.md, the contents, then the unnumbered chapters in FRONT_CHAPTERS: book/before-you-start.md and
@@ -14,6 +17,16 @@ it), with math as MathML, figures as relative `figures/...` paths, and "In the a
 <div class="in-app">; html/cover.jpg, the cover with its author; html/icon.png, the cover as a square favicon; plus html/index.json listing each guide's sections and words, which the
 app reads for its contents and search. Both use scripts/app_links.lua.
 
+Every build first expands the book's Python (scripts/book_python.py): each `<!-- cribs: ... -->`
+marker becomes the package's own source, each `<!-- cribs-elsewhere: ... -->` a Tools from
+elsewhere box, and each example block (```python starting with `import cribs`) is run and its
+output pasted under it. It fails, naming the file and line, if a function is used before its
+home, a box does not match what its section borrows, a marker names a function cribs lacks, a
+cribs function has no home, an example raises, or cribs code appears outside the primer and the
+With Python sections. The same step writes one Colab notebook per With Python section and one for
+the primer (python/notebooks/book-*.ipynb). `--check` runs it all (and a self-check on a tiny
+fixture book) without writing anything, and fails if those notebooks are out of date.
+
 Needs pandoc and, for the PDF, XeLaTeX with tcolorbox and pdfpages, and Pillow.
 """
 
@@ -23,6 +36,7 @@ import argparse
 import json
 import re
 import subprocess
+import sys
 import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -34,14 +48,18 @@ FILTER = GUIDES / "scripts" / "app_links.lua"
 HEADER = BOOK / "latex-header.tex"
 
 TITLE = "Cryptanalysis guides for young codebreakers"
-SUBTITLE = "How to break classical ciphers with a pencil, squared paper and your own head"
-EDITION = "First edition, November 2026"
+SUBTITLE = "How to break classical ciphers with your head, pencil and paper, and a computer"
+EDITION = "Second edition, December 2026"
 AUTHOR = "Thor Whalen"
 AUTHOR_NOTE = "(...but mostly his sleepless unpaid digital ghostwriters)"
 APP_URL = "https://apps.thorwhalen.com/cryptology/"
 REPO_URL = "https://github.com/thorwhalen/cryptology"
 BOOK_PDF = REPO / "pdf" / "cryptanalysis-guides-for-young-codebreakers.pdf"
 HTML_DIR = REPO / "html"
+NOTEBOOKS = REPO / "python" / "notebooks"
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import book_python  # noqa: E402  (this folder's sibling module: the markers, checks and notebooks)
 
 PANDOC_PDF = [
     "--pdf-engine=xelatex",
@@ -74,9 +92,9 @@ class Guide:
         return int(self.id[:2]) if self.id[:2].isdigit() else 0
 
 
-def read_guide(path: Path) -> Guide:
+def read_guide(path: Path, text: str | None = None) -> Guide:
     """Split the YAML block (title, subtitle) from the body, and collect its Words to know."""
-    text = path.read_text(encoding="utf-8")
+    text = path.read_text(encoding="utf-8") if text is None else text
     match = re.match(r"^---\n(.*?)\n---\n", text, re.S)
     meta = dict(re.findall(r'^(\w+):\s*"(.*)"\s*$', match.group(1), re.M)) if match else {}
     body = text[match.end():] if match else text
@@ -92,21 +110,81 @@ def read_guide(path: Path) -> Guide:
 
 
 # Unnumbered chapters before the guides, in order: (file in book/, id in the web edition).
-FRONT_CHAPTERS = [("before-you-start.md", "00-before-you-start"), ("brain-pencil-or-computer.md", "00-brain-pencil-or-computer")]
+FRONT_CHAPTERS = [
+    ("before-you-start.md", "00-before-you-start"),
+    ("brain-pencil-or-computer.md", "00-brain-pencil-or-computer"),
+    ("python-for-codebreakers.md", "00-python-for-codebreakers"),
+]
 
 
-def front_chapters() -> list[Guide]:
+def book_order() -> list[tuple[Path, str]]:
+    """Every chapter's markdown file and its web id, in book order (missing front chapters skipped)."""
+    front = [(BOOK / name, web_id) for name, web_id in FRONT_CHAPTERS if (BOOK / name).exists()]
+    return front + [(p, p.stem) for p in sorted(GUIDES.glob("[0-9][0-9]-*.md"))]
+
+
+def python_chapters() -> list[book_python.Chapter]:
+    """The chapters as the Python step sees them: id, file, text and title."""
+    out = []
+    for path, web_id in book_order():
+        text = path.read_text(encoding="utf-8")
+        out.append(book_python.Chapter(web_id, path, text, read_guide(path, text).title))
+    return out
+
+
+def expanded_texts() -> dict[str, str]:
+    """Every chapter's markdown with its Python expanded, by web id. Exits with the problems, if any."""
+    try:
+        return book_python.expand_book(python_chapters(), root=REPO)
+    except book_python.BookError as e:
+        sys.exit(f"The book's Python has {len(e.problems)} problem(s):\n" + "\n".join(e.problems))
+
+
+def front_chapters(texts: dict[str, str] | None = None) -> list[Guide]:
     """The front matter's chapters, each with its web id (00-..., numbered 0, so never "Guide N")."""
     out = []
     for name, web_id in FRONT_CHAPTERS:
-        g = read_guide(BOOK / name)
+        if not (BOOK / name).exists():
+            continue
+        g = read_guide(BOOK / name, (texts or {}).get(web_id))
         g.path = BOOK / f"{web_id}.md"
         out.append(g)
     return out
 
 
-def guides() -> list[Guide]:
-    return [read_guide(p) for p in sorted(GUIDES.glob("[0-9][0-9]-*.md"))]
+def guides(texts: dict[str, str] | None = None) -> list[Guide]:
+    return [read_guide(p, (texts or {}).get(p.stem)) for p in sorted(GUIDES.glob("[0-9][0-9]-*.md"))]
+
+
+def notebook_files(texts: dict[str, str]) -> dict[Path, str]:
+    """The book's Colab notebooks: one per With Python section, and one for the primer."""
+    return {NOTEBOOKS / name: nb for name, nb in book_python.notebooks(python_chapters(), texts).items()}
+
+
+def write_notebooks(texts: dict[str, str]) -> Path:
+    files = notebook_files(texts)
+    NOTEBOOKS.mkdir(parents=True, exist_ok=True)
+    for p in NOTEBOOKS.glob(f"{book_python.NOTEBOOK_PREFIX}*.ipynb"):
+        if p not in files:
+            p.unlink()  # a section that no longer exists
+    for p, text in files.items():
+        p.write_text(text, encoding="utf-8")
+    for warning in book_python.missing_notebook_links(python_chapters(), {p.name: t for p, t in files.items()}):
+        print("warning:", warning)
+    return NOTEBOOKS
+
+
+def check(texts: dict[str, str]) -> int:
+    """The self-check on the fixture book, then whether the notebooks on disk are up to date."""
+    problems = book_python.self_check()
+    files = notebook_files(texts)
+    stale = [p for p, t in files.items() if not p.exists() or p.read_text(encoding="utf-8") != t]
+    extra = [p for p in NOTEBOOKS.glob(f"{book_python.NOTEBOOK_PREFIX}*.ipynb") if p not in files]
+    if stale or extra:
+        names = ", ".join(str(p.relative_to(REPO)) for p in stale + extra)
+        problems.append(f"notebooks out of date (run build_book.py --only notebooks): {names}")
+    print("\n".join(problems) if problems else f"The book's Python checks out: {len(files)} notebooks up to date.")
+    return 1 if problems else 0
 
 
 def _run(args: list[str], **kwargs) -> subprocess.CompletedProcess:
@@ -300,13 +378,13 @@ def cover_pdf(work: Path) -> Path:
     return out
 
 
-def build_pdf(all_guides: list[Guide]) -> Path:
+def build_pdf(all_guides: list[Guide], texts: dict[str, str] | None = None) -> Path:
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         cover = cover_pdf(work)
         (work / "copyright.tex").write_text(copyright_page() + dedication_page(), encoding="utf-8")
         (work / "titlepage.tex").write_text(title_page(cover), encoding="utf-8")
-        parts = [re.sub(r"^# (.+)$", r"# \1 {.unnumbered}", as_chapter(f), count=1, flags=re.M) for f in front_chapters()]
+        parts = [re.sub(r"^# (.+)$", r"# \1 {.unnumbered}", as_chapter(f), count=1, flags=re.M) for f in front_chapters(texts)]
         parts += [as_chapter(g) for g in all_guides]
         parts.append("\\backmatter\n" + back_matter(all_guides))
         source = work / "book.md"
@@ -365,12 +443,12 @@ def cover_icon(size: int = 256) -> Path:
     return out
 
 
-def build_web(all_guides: list[Guide]) -> Path:
+def build_web(all_guides: list[Guide], texts: dict[str, str] | None = None) -> Path:
     HTML_DIR.mkdir(exist_ok=True)
     cover_icon()
     cover_with_author().save(HTML_DIR / "cover.jpg", quality=88, optimize=True, progressive=True)
     entries = []
-    for g in [*front_chapters(), *all_guides]:
+    for g in [*front_chapters(texts), *all_guides]:
         html = _run(
             ["pandoc", "-f", "markdown", "-t", "html5", "--mathml", "--section-divs", f"--lua-filter={FILTER}"],
             input=as_chapter(g),
@@ -390,13 +468,24 @@ def build_web(all_guides: list[Guide]) -> Path:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--only", choices=["pdf", "web"])
+    parser.add_argument("--only", choices=["pdf", "web", "notebooks"])
+    parser.add_argument("--check", action="store_true", help="check the book's Python and the notebooks; build nothing")
+    parser.add_argument("--expand", type=Path, metavar="FILE", help="print one chapter with its Python expanded (for build_pdfs.sh)")
     args = parser.parse_args()
-    all_guides = guides()
+    texts = expanded_texts()
+    if args.check:
+        sys.exit(check(texts))
+    if args.expand:
+        web_id = dict(book_order())[args.expand.resolve()]
+        sys.stdout.write(texts[web_id])
+        return
+    all_guides = guides(texts)
+    if args.only in (None, "notebooks"):
+        print("built", write_notebooks(texts))
     if args.only in (None, "web"):
-        print("built", build_web(all_guides))
+        print("built", build_web(all_guides, texts))
     if args.only in (None, "pdf"):
-        print("built", build_pdf(all_guides))
+        print("built", build_pdf(all_guides, texts))
 
 
 if __name__ == "__main__":

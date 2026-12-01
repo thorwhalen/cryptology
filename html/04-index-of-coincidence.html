@@ -572,11 +572,13 @@ decimal place.</li>
 <section id="by-hand-or-by-computer" class="level2">
 <h2>By hand or by computer</h2>
 <p>The IoC is arithmetic on counts: a calculator’s job, and a computer’s
-when there are many of them. Do each job by hand once, on a short text,
-so you know what it involves; then hand it over (the chapter <em>Brain,
-pencil or computer?</em> explains why<a href="#fn1" class="footnote-ref"
-id="fnref1" role="doc-noteref"><sup>1</sup></a>). Times are rough, for a
-practiced reader and a ciphertext of about 300 letters.</p>
+when there are many of them. Do each job by hand two or three times, on
+short texts and on different days, so you know what it involves; then
+hand the chore over and keep the judging (the chapter <em>Brain, pencil
+or computer?</em> explains why, and what each choice gains and costs<a
+href="#fn1" class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a>). Times are rough, for a practiced
+reader and a ciphertext of about 300 letters.</p>
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -624,6 +626,124 @@ role="doc-noteref"><sup>9</sup></a></td>
 </tr>
 </tbody>
 </table>
+<p>Each job in this table is a line or two of Python: see With Python,
+below.</p>
+</section>
+<section id="with-python" class="level2">
+<h2>With Python</h2>
+<div class="in-app elsewhere">
+<p><strong>Tools from elsewhere</strong></p>
+<ul>
+<li><code>ioc</code>: The index of coincidence: the chance two letters
+picked at random match. <a
+href="https://apps.thorwhalen.com/cryptology/#/guides/01-reading-the-clues">Guide
+01, With Python</a></li>
+<li>Everything else comes from <a
+href="https://apps.thorwhalen.com/cryptology/#/guides/00-python-for-codebreakers">Python
+for codebreakers</a>, the primer.</li>
+</ul>
+</div>
+<p>If you are working with a pencil, skip this section. The IoC itself
+is Guide 01’s <code>ioc</code>. This guide adds the Vigenère cipher, so
+you can make and undo one, and the two key-length tests: the column test
+and Friedman’s estimate.</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> itertools <span class="im">import</span> cycle</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> shift, to_number</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> vigenere(text, key):</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Shift each letter by the key letter under it; the key repeats.&quot;&quot;&quot;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(shift(ch, to_number(k)) <span class="cf">for</span> ch, k <span class="kw">in</span> <span class="bu">zip</span>(text, cycle(key)))</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> vigenere_decrypt(text, key):</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Undo vigenere(text, key): shift back by each key letter.&quot;&quot;&quot;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(shift(ch, <span class="op">-</span>to_number(k)) <span class="cf">for</span> ch, k <span class="kw">in</span> <span class="bu">zip</span>(text, cycle(key)))</span></code></pre></div>
+<p><code>cycle(key)</code> is an endless belt: it hands out S, T, O, R,
+M, S, T, O, … for as long as anyone asks. That is safe because
+<code>zip</code> stops as soon as the text runs out. So <code>zip</code>
+pairs each letter with the key letter above it, and <code>shift</code>
+moves the letter by that key letter’s number
+(<code>to_number("S")</code> is 18). Decrypting is the same, with the
+shift turned backwards.</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statistics <span class="im">import</span> mean</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> columns, ioc</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> average_ioc(text, n):</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The average IoC of the n columns: near 0.066 when n is the key length.&quot;&quot;&quot;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> mean(ioc(col) <span class="cf">for</span> col <span class="kw">in</span> columns(text, n))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> friedman(text, english<span class="op">=</span><span class="fl">0.066</span>, flat<span class="op">=</span><span class="dv">1</span> <span class="op">/</span> <span class="dv">26</span>):</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Friedman&#39;s rough estimate of a Vigenère key&#39;s length.&quot;&quot;&quot;</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (english <span class="op">-</span> flat) <span class="op">/</span> (ioc(text) <span class="op">-</span> flat)</span></code></pre></div>
+<p><code>mean</code> comes from the <code>statistics</code> module and
+gives the average: <code>mean([1, 2, 3, 4])</code> is 2.5.
+<code>average_ioc</code> is the column test of Step 2:
+<code>columns(text, n)</code> cuts the text into <code>n</code> columns
+(every <code>n</code>-th letter), and <code>mean</code> averages their
+IoCs. <code>friedman</code> is Friedman’s formula. Its two kappas have
+default values, 0.066 and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>26</mn></mrow><annotation encoding="application/x-tex">1/26</annotation></semantics></math>,
+so you can leave them out, or give others, such as
+<code>english=0.067</code>.</p>
+<p>The whole worked example, by computer:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> cribs.letters(<span class="st">&quot;&quot;&quot;LASCU YAHYA MLSBQ WISIT SWBFF KICBQ FMCRZ QHBVR GKHYD WXKVQ</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="st">CLKYQ FMVVN GTHWU FTZCK UTAVU LUFFG YAHWX GNFFU DTGKM UDCWX</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="st">WMHVD KTBUM KFOCX OHCUQ FUCOI AMVEA FTAVA FBHZZ KBRVF ZXPFJ</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="st">OTGRN JTGJW WROEP SGCKQ LAOKE SBRFZ DRHYU KMVVX AZVKU KGCKI</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="st">ZTHZF KXSDE DHCBG FWSIF ZXGVH WGHYE LXDRF EBREU YAHRZ VMSCX</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="st">FHCEQ OAOKK GNTZZ VMVVD W&quot;&quot;&quot;</span>)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(cribs.ioc(t), <span class="dv">4</span>), <span class="bu">round</span>(cribs.friedman(t), <span class="dv">1</span>))</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">16</span>):</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(n, <span class="bu">round</span>(cribs.average_ioc(t, n), <span class="dv">3</span>))</span></code></pre></div>
+<pre class="text"><code>0.0419 8.1
+1 0.042
+2 0.043
+3 0.045
+4 0.045
+5 0.072
+6 0.048
+7 0.04
+8 0.044
+9 0.05
+10 0.07
+11 0.041
+12 0.048
+13 0.04
+14 0.043
+15 0.08</code></pre>
+<p>The first line is Step 1 and Friedman’s estimate: an IoC of 0.0419,
+and a key length of about 8. The table is Step 3, row for row: 5, 10 and
+15 stand out, and the smallest of them, 5, is the key length. The
+program measures; you still choose.</p>
+<p><strong>Cryptography corner.</strong> With the key,
+<code>vigenere_decrypt</code> reads the message. Encrypt the same
+plaintext with a different key and the IoC drops again:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> cribs.vigenere_decrypt(t, <span class="st">&quot;STORM&quot;</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(p[:<span class="dv">60</span>])</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> cribs.vigenere(p, <span class="st">&quot;STORMY&quot;</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(cribs.ioc(p), <span class="dv">3</span>), <span class="bu">round</span>(cribs.ioc(c), <span class="dv">3</span>))</span></code></pre></div>
+<pre class="text"><code>THELIGHTHOUSEKEEPERHADNOTSPOKENTOANYONEFORTHREEWEEKSWHENTHEB
+0.07 0.043</code></pre>
+<p>The plaintext scores 0.070, as in Step 1. The new ciphertext, with a
+6-letter key, scores 0.043: flat again.</p>
+<p><strong>Your turn:</strong> run the column test and Friedman’s
+estimate on <code>c</code>. Which lengths stand out now, and which
+length do you choose?</p>
+<p>Run all of this in the <a
+href="https://colab.research.google.com/github/thorwhalen/cryptology/blob/main/python/notebooks/book-04-index-of-coincidence.ipynb">Guide
+04 notebook</a>. The app’s lessons <a
+href="https://apps.thorwhalen.com/cryptology/#/python/ioc">ioc</a> and
+<a
+href="https://apps.thorwhalen.com/cryptology/#/python/slice">slice</a>
+build the IoC and the every-<code>n</code>-th-letter slices the slow
+way.</p>
 </section>
 <section id="try-it-yourself" class="level2">
 <h2>Try it yourself</h2>
@@ -719,6 +839,11 @@ so “around 5”. The column test jumps at 6 and 12, and 12 is a multiple
 of 6. Choose <strong>6</strong>, the smallest length that jumps.
 (Friedman was close, but not exact, as usual.)</li>
 </ol>
+<p><strong>Your turn (With Python).</strong> Lengths 6 and 12 stand out,
+with averages of 0.076 and 0.078. Lengths 3 and 9 rise a little (0.057
+and 0.058), because a column of every third letter holds letters from
+only two of the six key letters. Friedman’s estimate is 6.2. Choose 6,
+the smallest length that jumps.</p>
 </section>
 </section>
 <section id="footnotes" class="footnotes footnotes-end-of-document"

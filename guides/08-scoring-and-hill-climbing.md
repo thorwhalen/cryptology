@@ -175,7 +175,7 @@ The beautiful part is that only two things change from cipher to cipher: **what 
 
 ## By hand or by computer
 
-This guide is about the methods computers use, so the honest answer is: do one or two steps by hand to see the idea, then let the program run thousands. Do each job by hand once, on a short text, so you know what it involves; then hand it over (the chapter *Brain, pencil or computer?* explains why[^g08-why]). Times are rough, for a practiced reader and a ciphertext of about 300 letters.
+This guide is about the methods computers use, so the honest answer is: do one or two steps by hand to see the idea, then let the program run thousands. Do each job by hand two or three times, on short texts and on different days, so you know what it involves; then hand the chore over and keep the judging (the chapter *Brain, pencil or computer?* explains why, and what each choice gains and costs[^g08-why]). Times are rough, for a practiced reader and a ciphertext of about 300 letters.
 
 | Job | By hand | Learn with | Just do it |
 |---|---|---|---|
@@ -183,12 +183,107 @@ This guide is about the methods computers use, so the honest answer is: do one o
 | One hill-climbing step: swap two letters and rescore | 5 to 10 minutes | Substitution[^g08-substitution], substitution sheet[^g08-sheet-substitution] | n/a |
 | A full hill climb or simulated annealing | thousands of steps: impossible by hand | n/a | quipqiup[^g08-quipqiup], Guballa[^g08-guballa-sub], CrypTool 2[^g08-cryptool2] |
 
+Each job in this table is a line or two of Python: see With Python, below.
+
 [^g08-why]: [Brain, pencil or computer?](https://apps.thorwhalen.com/cryptology/#/guides/00-brain-pencil-or-computer), the chapter before Guide 1.
 [^g08-cryptool2]: CrypTool 2, a free learning environment with real attacks (Windows): [cryptool.org/en/ct2](https://www.cryptool.org/en/ct2/).
 [^g08-substitution]: Substitution, in the cryptology app: [apps.thorwhalen.com/cryptology/#/workbench/substitution](https://apps.thorwhalen.com/cryptology/#/workbench/substitution). You choose the letters; it fills in the text.
 [^g08-sheet-substitution]: Substitution key and partial decrypt, a spreadsheet: [apps.thorwhalen.com/cryptology/#/tools/sheet-substitution](https://apps.thorwhalen.com/cryptology/#/tools/sheet-substitution), to copy into Google Sheets or download for Excel.
 [^g08-quipqiup]: quipqiup, a substitution solver: [quipqiup.com](https://quipqiup.com/).
 [^g08-guballa-sub]: Guballa's substitution solver: [guballa.de/substitution-solver](https://www.guballa.de/substitution-solver).
+
+## With Python
+
+<!-- cribs-elsewhere: substitute, pick, unpick, columnar_order -->
+
+This is the "solve" button, opened up: a score, a move, a rule for keeping moves, and one function that climbs with any of them.
+
+First the score. `log10`, from the `math` module, counts the tens for you: `log10(1000)` is 3.0 and `log10(0.001)` is -3.0.
+
+<!-- cribs: make_scores -->
+
+`make_scores` is how a quadgram table is made. It counts every quadgram of a long sample text with `Counter`, turns each count into a share of the total, and keeps its log. The second thing it gives back is the floor: the log of a tenth of a quadgram, for the ones never seen.
+
+<!-- cribs: QUADGRAMS, FLOOR -->
+
+`QUADGRAMS` and `FLOOR` come with the package: the same recipe on the novels this guide counted, keeping only the quadgrams seen at least twice. Opening a file is not codebreaking, so we skip how it is read.
+
+<!-- cribs: fitness -->
+
+`fitness` is the formula $F$ in one line: look up every quadgram, take the floor for unseen ones, and add.
+
+Then the move. `sample(key, 2)`, from the `random` module, picks two different letters of the key at random.
+
+<!-- cribs: swapped -->
+
+`swapped` swaps those two letters everywhere in the key with `str.maketrans`, the same trick as `substitute` (Guide 02).
+
+Then the rule. A rule looks at the change in score and at how far along the climb is (`progress`, from 0 at the start to 1 at the end), and says keep or not.
+
+<!-- cribs: uphill, annealing -->
+
+`uphill` keeps only improvements. `annealing` cools from `hot` to `cold` as the climb goes on, and also keeps a worse key when `random()` (a random number between 0 and 1) falls below $10^{\Delta / T}$, the guide's chance $P$.
+
+<!-- cribs: climb -->
+
+`climb` is the four steps of "Hill climbing". The decryption, the move and the rule are its arguments: a function can be handed to another function like any other value. That is this guide's sentence in code: only what a key looks like and what a move is change from cipher to cipher. Hill climbing and annealing are one function with two rules.
+
+The scores of "Why it works":
+
+```python
+import cribs
+print(round(cribs.QUADGRAMS["THEW"], 2), round(cribs.FLOOR, 2))
+print(round(cribs.fitness("THEWINDBLEW"), 2), round(cribs.fitness("WTNHBIEDLWE"), 2))
+```
+
+Now the lighthouse keeper's 297 letters. For substitution the key is the cipher alphabet, and decrypting swaps it back to the plain one. `"".join(random.sample(cribs.ALPHABET, 26))` is a random starting key, and `for _ in range(6)` repeats six times: the `_` says we never need the counter.
+
+```python
+import cribs
+import random
+t = cribs.letters("""ZITGS RSOUI ZIGXL TATTH TKIQR ATHZQ ROQKN YGKYG KZNNT QKLTC
+TKNFO UIZIT VKGZT RGVFZ ITVTQ ZITKZ ITLIO HLZIQ ZHQLL TRQFR
+ZITLZ KQFUT SOUIZ LITLG DTZOD TLLQV YQKGX ZQZLT QVITF ITROT
+RIOLU KQFRR QXUIZ TKYGX FRZIT ROQKN OFQSG EATRE ITLZD GLZGY
+OZVQL GKROF QKNWX ZZITS QLZZT FHQUT LVTKT VKOZZ TFOFQ EGRTL
+ITIQR FTCTK LTTFW TYGKT QFRLI TVQLL XKTZI TNIOR QLTEK TZ""")
+def decrypt(text, key):
+    return cribs.substitute(text, key, cribs.ALPHABET)
+print(round(cribs.fitness(t), 1))
+for _ in range(6):
+    key, score = cribs.climb(t, decrypt, "".join(random.sample(cribs.ALPHABET, 26)))
+    print(round(score, 1), decrypt(t, key)[:30])
+```
+
+This takes a few seconds. Every climb starts somewhere random, so your results will differ from the ones printed here. Over many runs, about one climb in four reaches about -1187 and reads `THEOLDLIGHTHOUSE`, and the rest stop on lower hills. If none of your six got there, run the block again. Annealing, with twice the steps, gets there in about two runs out of three, like the guide's 22 of 30. If yours stopped short, run it again:
+
+```python
+import cribs
+start = "".join(random.sample(cribs.ALPHABET, 26))
+key, score = cribs.climb(t, decrypt, start, accept=cribs.annealing, steps=8000)
+print(round(score, 1), decrypt(t, key)[:30])
+```
+
+Its temperatures, 30 down to 0.3, suit about 300 letters. A much longer text needs a hotter start, which is why `hot` is an argument.
+
+**Other ciphers, and a cryptography corner.** Decrypt with the sender's key (the letters of a keyboard, row by row), scramble the result with a columnar transposition, and climb that with the same `climb`. Only the decryption changes. A column order written as letters, `"ABCDEFG"`, lets `swapped` work unchanged.
+
+```python
+import cribs
+plain = decrypt(t, "QWERTYUIOPASDFGHJKLZXCVBNM")
+scrambled = cribs.pick(plain, cribs.columnar_order(len(plain), "PLANETS"))
+def unscramble(text, key):
+    return cribs.unpick(text, cribs.columnar_order(len(text), key))
+tries = [cribs.climb(scrambled, unscramble, "ABCDEFG", steps=500) for _ in range(5)]
+key, score = max(tries, key=lambda pair: pair[1])
+print(key, unscramble(scrambled, key)[:30])
+```
+
+One climb alone often stops on a near miss that reads the message shifted by a column or two: a run of columns already in the right order that single swaps cannot move as one piece. Five restarts and `max` nearly always find the real order, a key whose letters sort the same way as PLANETS.
+
+**Your turn.** Score `THEOLDLICHTHOUSE` and `THEOLDLIGHTHOUSE` with `cribs.fitness`. Which is closer to zero, and by about how much?
+
+Run all of this in the [Colab notebook for this guide](https://colab.research.google.com/github/thorwhalen/cryptology/blob/main/python/notebooks/book-08-scoring-and-hill-climbing.ipynb). The app has no lesson on climbing yet.
 
 ## Try it yourself
 
@@ -205,6 +300,8 @@ This guide is about the methods computers use, so the honest answer is: do one o
 2. $-3.05 - 3.67 - 3.86 - 3.72 = -14.30$. There are 4 quadgrams, so the average is $-14.30 \div 4 = -3.575$, about -3.58: very English.
 3. At $T = 10$: $\Delta / T = -20 / 10 = -2$, so $P = 10^{-2} = 0.01$, or 1 in 100. At $T = 20$: $-1$, so 1 in 10. At $T = 40$: $-0.5$, so $P = 10^{-0.5} \approx 0.32$, about 1 in 3.
 4. A short text has few quadgrams, so many different keys can turn it into something English-looking. With only 30 letters there may be a wrong key whose decryption scores higher than the real message, and the climber has no way to know which one the sender meant. More text, or a crib, settles it.
+
+**Your turn (With Python).** `THEOLDLIGHTHOUSE` scores about -49.5 and `THEOLDLICHTHOUSE` about -53.9: the right spelling is closer to zero by about 4.4. One letter put right changes four quadgrams, which is why a nearly right decryption keeps climbing.
 
 ## Words to know
 

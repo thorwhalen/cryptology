@@ -708,11 +708,13 @@ pair decide the width.</li>
 <section id="by-hand-or-by-computer" class="level2">
 <h2>By hand or by computer</h2>
 <p>A good crib comes from thinking about the message; checking it at
-every position is mechanical. Do each job by hand once, on a short text,
-so you know what it involves; then hand it over (the chapter <em>Brain,
-pencil or computer?</em> explains why<a href="#fn1" class="footnote-ref"
-id="fnref1" role="doc-noteref"><sup>1</sup></a>). Times are rough, for a
-practiced reader and a ciphertext of about 300 letters.</p>
+every position is mechanical. Do each job by hand two or three times, on
+short texts and on different days, so you know what it involves; then
+hand the chore over and keep the judging (the chapter <em>Brain, pencil
+or computer?</em> explains why, and what each choice gains and costs<a
+href="#fn1" class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a>). Times are rough, for a practiced
+reader and a ciphertext of about 300 letters.</p>
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -757,6 +759,157 @@ role="doc-noteref"><sup>8</sup></a></td>
 </tr>
 </tbody>
 </table>
+<p>Each job in this table is a line or two of Python: see With Python,
+below.</p>
+</section>
+<section id="with-python" class="level2">
+<h2>With Python</h2>
+<div class="in-app elsewhere">
+<p><strong>Tools from elsewhere</strong></p>
+<ul>
+<li><code>substitute</code>: text with each letter of old swapped for
+the letter of new in the same place. <a
+href="https://apps.thorwhalen.com/cryptology/#/guides/02-frequency-analysis">Guide
+02, With Python</a></li>
+<li><code>vigenere_decrypt</code>: Undo vigenere(text, key): shift back
+by each key letter. <a
+href="https://apps.thorwhalen.com/cryptology/#/guides/04-index-of-coincidence">Guide
+04, With Python</a></li>
+<li>Everything else comes from <a
+href="https://apps.thorwhalen.com/cryptology/#/guides/00-python-for-codebreakers">Python
+for codebreakers</a>, the primer.</li>
+</ul>
+</div>
+<p>Every job in this guide is a comparison: a word’s shape against a
+list, a crib against each stretch of ciphertext. The computer makes the
+comparisons. Choosing the crib stays with you.</p>
+<p>A word’s pattern starts from its different letters, in the order they
+first appear. Python has a neat way to get them:
+<code>dict.fromkeys(word)</code> makes a dictionary with one key for
+each different letter, in order of first appearance. So
+<code>"".join(dict.fromkeys("GUARDIAN"))</code> gives
+<code>GUARDIN</code>: the keyword with its repeat crossed out.</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> ALPHABET</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pattern(word):</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The shape of a word: THAT is ABCA, LETTER is ABCCBD.&quot;&quot;&quot;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    firsts <span class="op">=</span> <span class="bu">list</span>(<span class="bu">dict</span>.fromkeys(word))</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(ALPHABET[firsts.index(ch)] <span class="cf">for</span> ch <span class="kw">in</span> word)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> candidates(cipher_word, words):</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The words with the same pattern as cipher_word.&quot;&quot;&quot;</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [w <span class="cf">for</span> w <span class="kw">in</span> words <span class="cf">if</span> pattern(w) <span class="op">==</span> pattern(cipher_word)]</span></code></pre></div>
+<p><code>pattern</code> keeps the list of first appearances, then writes
+each letter as the label of its place in that list: the first new letter
+is A, the next is B. <code>candidates</code> keeps the words whose
+pattern matches the cipher word’s. That is a whole pattern list in one
+line, made fresh each time instead of kept on paper.</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tables that come with the package, counted from public-domain novels:</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># WORDS has 5,000 entries.</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> WORDS</span></code></pre></div>
+<p><code>WORDS</code> is a table that comes with the package: the 5,000
+commonest English words, in capitals, counted from public-domain novels.
+Opening a file is not codebreaking, so we skip how it is read.</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> ALPHABET</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> keyword_alphabet(keyword):</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;A cipher alphabet from a keyword: its letters once, then on from its last letter.&quot;&quot;&quot;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    rest <span class="op">=</span> ALPHABET.index(keyword[<span class="op">-</span><span class="dv">1</span>]) <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(<span class="bu">dict</span>.fromkeys(keyword <span class="op">+</span> ALPHABET[rest:] <span class="op">+</span> ALPHABET[:rest]))</span></code></pre></div>
+<p><code>keyword_alphabet</code> glues three pieces: the keyword, the
+alphabet from the letter after the keyword’s last letter, and the start
+of the alphabet. <code>dict.fromkeys</code> then crosses out every
+repeat at once.</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> vigenere_decrypt</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> drag(text, crib):</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The key fragment the crib gives at every position of a Vigenère text.&quot;&quot;&quot;</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [vigenere_decrypt(text[i:i <span class="op">+</span> <span class="bu">len</span>(crib)], crib) <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(text) <span class="op">-</span> <span class="bu">len</span>(crib) <span class="op">+</span> <span class="dv">1</span>)]</span></code></pre></div>
+<p>Crib dragging needs no new arithmetic. Subtracting the crib,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≡</mo><mi>c</mi><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">k \equiv c - p</annotation></semantics></math>,
+is exactly decrypting with the crib as the key, so <code>drag</code>
+reuses <code>vigenere_decrypt</code> unchanged at every position.</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> stacked_pairs(crib, width):</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The pairs a columnar transposition of this width puts side by side.&quot;&quot;&quot;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [a <span class="op">+</span> b <span class="cf">for</span> a, b <span class="kw">in</span> <span class="bu">zip</span>(crib, crib[width:])]</span></code></pre></div>
+<p><code>stacked_pairs</code> pairs each crib letter with the letter
+<code>width</code> places later: the two that sit one above the other in
+a grid of that width.</p>
+<p>Here is Eleanor’s letter. Guesses go in lower case, so you can see
+what is still unsolved.</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="st">&quot;&quot;&quot;RDGB EXV, EOD TDEEDB LXF IXFWR PC IBXV EOD SDDYDB. OD OPR G</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="st">CDAXWR TDEEDB FWRDB EOD UDTT PW EOD XTR AOGYDT. VDDE VD EODBD</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="st">GE CDHDW GWR UBPWN G TGVY. DTDGWXB&quot;&quot;&quot;</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.candidates(<span class="st">&quot;DTDGWXB&quot;</span>, cribs.WORDS))</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.candidates(<span class="st">&quot;SDDYDB&quot;</span>, cribs.WORDS))</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.substitute(t, <span class="st">&quot;DTGWXBREVO&quot;</span>, <span class="st">&quot;elanordtmh&quot;</span>))</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.keyword_alphabet(<span class="st">&quot;GUARDIAN&quot;</span>))</span></code></pre></div>
+<pre class="text"><code>[&#39;AGAINST&#39;, &#39;MOMENTS&#39;, &#39;SUSPECT&#39;, &#39;ALARMED&#39;, &#39;ELEGANT&#39;, &#39;POPULAR&#39;, &#39;EYELIDS&#39;]
+[&#39;SEEMED&#39;, &#39;ASSIST&#39;, &#39;DEEPER&#39;, &#39;KEEPER&#39;, &#39;PEERED&#39;]
+dear tom, the letter LoF IoFnd PC Irom the SeeYer. he hPd a
+CeAond letter Fnder the Uell Pn the old AhaYel. meet me there
+at CeHen and UrPnN a lamY. eleanor
+GUARDINOPQSTVWXYZBCEFHJKLM</code></pre>
+<p>The signature has seven candidates, and <code>eleanor</code> is not
+one of them: names are not in word lists, which is why names from the
+story make the best cribs. <code>SDDYDB</code> gives the five words of
+the figure. After Steps 1 to 3 the letter is half readable, and the last
+line is the cipher alphabet the whole message used.</p>
+<p>Now the professor’s message, dragged:</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> cribs.letters(<span class="st">&quot;&quot;&quot;FTYKB RYHPR FBKED UCEQE QVHUJ MFUSH RBJVV RJADV RBTRE JSZFP</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="st">TUVVI DPPWA XIOGH UJCWQ QXNNS KGFYU OATVS DTVPR KOCGH UJGFC</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="st">FQXRP VIESA EFOJS&quot;&quot;&quot;</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>fragments <span class="op">=</span> cribs.drag(v, <span class="st">&quot;PROFESSOR&quot;</span>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fragments[:<span class="dv">12</span>])</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fragments.index(<span class="st">&quot;CONFALCON&quot;</span>))</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.vigenere_decrypt(v, <span class="st">&quot;FALCON&quot;</span>))</span></code></pre></div>
+<pre class="text"><code>[&#39;QCKFXZGTY&#39;, &#39;EHWWNGPBA&#39;, &#39;JTNMUPXDO&#39;, &#39;VKDTDXZRK&#39;, &#39;MAKCLZNNT&#39;, &#39;CHTKNNJWN&#39;, &#39;JQBMBJSQM&#39;, &#39;SYDAXSMPD&#39;, &#39;AARWGMLGL&#39;, &#39;CONFALCON&#39;, &#39;QKWZZCKQZ&#39;, &#39;MTQYQKMCN&#39;]
+9
+ATNINETHEPROFESSORLEFTTHEMUSEUMBYTHEEASTDOORTHEMAPISHIDDENINSIDETHECLOCKINHISSTUDYFINDITBEFORETHEGUARDSRETURNATDAWN</code></pre>
+<p><code>CONFALCON</code> sits at index 9, which is the guide’s position
+10: Python counts from 0. And the width test for the submarine
+message:</p>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> cribs.letters(<span class="st">&quot;&quot;&quot;SRIRN HTRAD RHNMW YLNTB NLAAN POTRN SLAIH CUILF EEHSF AIEAP</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="st">ATDEH MESCR OIOEK GILNT EREAW UETRE NRBTG ADBOA&quot;&quot;&quot;</span>)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> width <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">8</span>):</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    pairs <span class="op">=</span> cribs.stacked_pairs(<span class="st">&quot;SUBMARINE&quot;</span>, width)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(width, <span class="bu">sum</span>(pair <span class="kw">in</span> s <span class="cf">for</span> pair <span class="kw">in</span> pairs), <span class="st">&quot;of&quot;</span>, <span class="bu">len</span>(pairs))</span></code></pre></div>
+<pre class="text"><code>2 3 of 7
+3 2 of 6
+4 0 of 5
+5 4 of 4
+6 0 of 3
+7 1 of 2</code></pre>
+<p>Only width 5 finds all its pairs, as in the table above.</p>
+<p><strong>Cryptography corner.</strong> The same tools encrypt.
+Eleanor’s cipher alphabet is the keyword alphabet of GUARDIAN, so this
+line makes the start of her letter:</p>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.substitute(<span class="st">&quot;dear tom&quot;</span>, cribs.ALPHABET.lower(), cribs.keyword_alphabet(<span class="st">&quot;GUARDIAN&quot;</span>)))</span></code></pre></div>
+<pre class="text"><code>RDGB EXV</code></pre>
+<p><strong>Your turn.</strong> Once you know cipher D is plain e, keep
+only the <code>cribs.candidates("TDEEDB", cribs.WORDS)</code> whose
+second letter is <code>E</code>. How many are left, and which one does T
+= l pick?</p>
+<p>Run all of this in the <a
+href="https://colab.research.google.com/github/thorwhalen/cryptology/blob/main/python/notebooks/book-06-cribs-and-patterns.ipynb">Colab
+notebook for this guide</a>. The app’s lessons <a
+href="https://apps.thorwhalen.com/cryptology/#/python/cribs">Cribs</a>
+and <a
+href="https://apps.thorwhalen.com/cryptology/#/python/partial-key">Partial
+key</a> build the same tools the slow way, step by step.</p>
 </section>
 <section id="try-it-yourself" class="level2">
 <h2>Try it yourself</h2>
@@ -862,6 +1015,12 @@ letter, and d = <strong>K</strong>. The keyword part is
 <code>PUMKIN</code>, which is <strong>PUMPKIN</strong> with its repeated
 P crossed out.</li>
 </ol>
+<p><strong>Your turn (With Python).</strong>
+<code>[w for w in cribs.candidates("TDEEDB", cribs.WORDS) if w[1] == "E"]</code>
+leaves five of the 13: <code>BETTER</code>, <code>LETTER</code>,
+<code>BENNET</code> (a name from the novels), <code>BEGGED</code> and
+<code>VESSEL</code>. Only <code>LETTER</code> starts with L, so T = l
+picks <strong>letter</strong>.</p>
 </section>
 </section>
 <section id="footnotes" class="footnotes footnotes-end-of-document"

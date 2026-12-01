@@ -206,7 +206,7 @@ The full message: `it was a cold and quiet night when the old clock in the tower
 
 ## By hand or by computer
 
-Counting and scoring are chores; deciding what the counts mean is the skill. Do each job by hand once, on a short text, so you know what it involves; then hand it over (the chapter *Brain, pencil or computer?* explains why[^g02-why]). Times are rough, for a practiced reader and a ciphertext of about 300 letters.
+Counting and scoring are chores; deciding what the counts mean is the skill. Do each job by hand two or three times, on short texts and on different days, so you know what it involves; then hand the chore over and keep the judging (the chapter *Brain, pencil or computer?* explains why, and what each choice gains and costs[^g02-why]). Times are rough, for a practiced reader and a ciphertext of about 300 letters.
 
 | Job | By hand | Learn with | Just do it |
 |---|---|---|---|
@@ -214,6 +214,8 @@ Counting and scoring are chores; deciding what the counts mean is the skill. Do 
 | Slide English along the counts to fit a shift | 1 to 2 minutes a shift, up to 25 shifts | Caesar[^g02-caesar], Caesar sheet[^g02-sheet-caesar] | dCode[^g02-dcode-caesar] |
 | Chi-squared for every shift | about 5 minutes a shift with a calculator: over 2 hours for all 26 | Caesar[^g02-caesar], Caesar sheet[^g02-sheet-caesar] | dCode[^g02-dcode-caesar] |
 | Solve a full substitution | 30 to 90 minutes | Substitution[^g02-substitution], substitution sheet[^g02-sheet-substitution] | quipqiup[^g02-quipqiup], Guballa[^g02-guballa-sub] |
+
+Each job in this table is a line or two of Python: see With Python, below.
 
 [^g02-why]: [Brain, pencil or computer?](https://apps.thorwhalen.com/cryptology/#/guides/00-brain-pencil-or-computer), the chapter before Guide 1.
 [^g02-counts]: Counts, in the cryptology app: [apps.thorwhalen.com/cryptology/#/workbench/counts](https://apps.thorwhalen.com/cryptology/#/workbench/counts). Letter counts beside English's, the IoC, the length and its factors.
@@ -226,6 +228,74 @@ Counting and scoring are chores; deciding what the counts mean is the skill. Do 
 [^g02-sheet-substitution]: Substitution key and partial decrypt, a spreadsheet: [apps.thorwhalen.com/cryptology/#/tools/sheet-substitution](https://apps.thorwhalen.com/cryptology/#/tools/sheet-substitution), to copy into Google Sheets or download for Excel.
 [^g02-quipqiup]: quipqiup, a substitution solver: [quipqiup.com](https://quipqiup.com/).
 [^g02-guballa-sub]: Guballa's substitution solver: [guballa.de/substitution-solver](https://www.guballa.de/substitution-solver).
+
+## With Python
+
+If you are working with a pencil, skip this section. With Python, the two hours of chi-squared shrink to one line, and a substitution guess becomes something you can type, run, and undo. Here are the tools, then both worked examples again.
+
+<!-- cribs: ENGLISH, chi_squared -->
+
+`ENGLISH` is the bar chart at the top of this guide as a dictionary: each letter and its share of English (E is 0.127). `zip` pairs each letter of the alphabet with its number, and `dict` turns the pairs into a dictionary. `chi_squared` is the formula of the grown-up version: for each letter, `counts[ch]` is the observed count $O$ and `n * p` is the expected count $E$, and `sum` adds up the 26 values of $(O - E)^2 / E$. A `Counter` answers 0 for a letter it never saw, so missing letters are punished too.
+
+<!-- cribs: best_shift -->
+
+This is Step 5 of worked example 1 in one line. `min` tries all 26 keys and keeps the one with the lowest score. The `lambda` says how to score a key `k`: move the text back by `k` and take its chi-squared.
+
+<!-- cribs: substitute, by_frequency -->
+
+`substitute` does a whole substitution at once, with two tools made for the job. `str.maketrans(old, new)` builds a table of swaps, and `.translate` applies the table to every letter: `"HELLO".translate(str.maketrans("LO", "lo"))` is `HEllo`. Letters that are not in `old`, and spaces and full stops, are left alone. `by_frequency` ranks the letters, commonest first: al-Kindi's first step.
+
+Worked example 1, by computer:
+
+```python
+import cribs
+
+t = cribs.letters("""PGPCJ XZCYT YRESP MLVPC ZYZFC DECPP EDPWW DESPQ TCDEW ZLQZQ
+ESPOL JEZLW LCRPM WLNVN CZHES PNCZH HLTED ZYESP HTYOZ HDTWW
+LYOAL JDHTE SLDST YJMFE EZYES LETEQ ZFYOD ZXPHS PCPTY ESPEZ
+HY""")
+k = cribs.best_shift(t)
+print(k, round(cribs.chi_squared(cribs.caesar(t, -k)), 1))
+print(cribs.caesar(t, -k))
+```
+
+Shift 11, chi-squared 14.6: the numbers you worked out by hand, and the crow with its shiny button.
+
+Worked example 2 keeps its spaces, so `substitute` works on the text as printed. Plaintext guesses go in lower case, so you can see at a glance which letters are found and which are still ciphertext.
+
+```python
+import cribs
+
+s = """EV ZSU S OPIW SMW RXEFV MEAKV ZKFM VKF PIW OIPOH EM VKF VPZFT
+UVPQQFW SV FBSOVIC MEMF. MPNPWC EM VKF YEIISAF OPXIW TFJFJNFT S
+VEJF ZKFM VKF OIPOH KSW NFFM ZTPMA, UP VKF QFPQIF ASVKFTFW EM VKF
+URXSTF VP UVSTF SV EV. VKF NSHFT USEW VKSV VKF VPZFT ZSU KSXMVFW.
+VKF VFSOKFT USEW VKSV VKF AFSTU ZFTF UEJQIC LTPDFM. NXV S UJSII
+AETI ZEVK S ISMVFTM OIEJNFW VKF UVSETU SMW LPXMW S MPVF VXOHFW
+NFVZFFM VKF ZKFFIU. EV USEW VKSV VKF OIPOH ZPXIW UVSTV SASEM ZKFM
+UPJFPMF EM VKF YEIISAF VPIW VKF VTXVK."""
+order = cribs.by_frequency(cribs.letters(s))
+print(order)
+print(cribs.substitute(s, order[:6], "etaoin")[:125])
+print(cribs.substitute(s, "VKFSEMZUW", "theainwsd")[:125])
+```
+
+The first guess matches the six commonest letters to e, t, a, o, i, n by rank alone. It gets e, t and a right and then goes wrong, just as Step 2 warned: `toe` should be `the`. The second guess uses the nine letters found from words in Steps 3 to 6, and the first line now begins `it was a`, as in the picture above.
+
+**Cryptography corner.** The same function encrypts. Put the plain alphabet and the SNOWFLAKE cipher alphabet side by side, and swap them over to go the other way:
+
+```python
+import cribs
+
+plain = "abcdefghijklmnopqrstuvwxyz"
+cipher = "SNOWFLAKEGHIJMPQRTUVXYZBCD"
+print(cribs.substitute(s, cipher, plain)[:125])
+print(cribs.substitute("meet me at noon", plain, cipher))
+```
+
+**Your turn:** how few letters does `best_shift` need? Try `cribs.best_shift(t[:n])` on worked example 1 for `n` equal to 5, 8 and 10.
+
+Run all of this in the [Guide 02 notebook](https://colab.research.google.com/github/thorwhalen/cryptology/blob/main/python/notebooks/book-02-frequency-analysis.ipynb). The app's lessons [count](https://apps.thorwhalen.com/cryptology/#/python/count), [rank](https://apps.thorwhalen.com/cryptology/#/python/rank) and [partial-key](https://apps.thorwhalen.com/cryptology/#/python/partial-key) build the same tools the slow way.
 
 ## Try it yourself
 
@@ -240,6 +310,8 @@ Counting and scoring are chores; deciding what the counts mean is the skill. Do 
 1. If X is e, the shift is 19 (e is letter 4 and X is letter 23, counting A as 0; $23 - 4 = 19$). Check: t is letter 19, and $19 + 19 = 38$, which goes past Z, so subtract 26 to get 12, which is M. a moves to T, and o moves to H. All four fit, so the shift is 19.
 2. For e: $E = 200 \times 0.127 = 25.4$, so the contribution is $(30 - 25.4)^2 / 25.4 = 21.16 / 25.4 \approx 0.83$. For z: $E = 200 \times 0.00074 = 0.148$, so the contribution is $(2 - 0.148)^2 / 0.148 \approx 23.2$. The two z's make the score much worse, because z is so rare that even two of them are a big surprise, while 30 e's is only a little more than expected.
 3. `ZIT` = the, `ZIQZ` = that, `Q` = a. The letters agree: Z = t and I = h in both words, and Q = a in both "that" and "a".
+
+**Your turn (With Python).** With 5 letters it answers 2, and with 8 letters 21: both wrong. With 10 letters it already finds 11 and reads `everymorni`. Ten letters is lucky: on other texts you may need several dozen letters before chi-squared can be trusted.
 
 ## Words to know
 

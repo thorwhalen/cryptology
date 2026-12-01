@@ -232,13 +232,15 @@ So when Kasiski gives gaps with no common factor, and splitting into columns nev
 
 ## By hand or by computer
 
-Finding repeats by eye is slow and easy to get wrong; a program finds every one. Do each job by hand once, on a short text, so you know what it involves; then hand it over (the chapter *Brain, pencil or computer?* explains why[^g05-why]). Times are rough, for a practiced reader and a ciphertext of about 300 letters.
+Finding repeats by eye is slow and easy to get wrong; a program finds every one. Do each job by hand two or three times, on short texts and on different days, so you know what it involves; then hand the chore over and keep the judging (the chapter *Brain, pencil or computer?* explains why, and what each choice gains and costs[^g05-why]). Times are rough, for a practiced reader and a ciphertext of about 300 letters.
 
 | Job | By hand | Learn with | Just do it |
 |---|---|---|---|
 | Find repeated runs of three or more letters | 20 to 40 minutes | Repeats[^g05-repeats] | dCode[^g05-dcode-kasiski] |
 | Factor the gaps and tally the factors | 5 to 10 minutes | Repeats[^g05-repeats], factors sheet[^g05-sheet-kasiski] | dCode[^g05-dcode-kasiski] |
 | Solve each slice as a Caesar | about 10 minutes a slice | Vigenère[^g05-vigenere], Vigenère sheet[^g05-sheet-vigenere] | Guballa[^g05-guballa-vig], dCode[^g05-dcode-vigenere] |
+
+Each job in this table is a line or two of Python: see With Python, below.
 
 [^g05-why]: [Brain, pencil or computer?](https://apps.thorwhalen.com/cryptology/#/guides/00-brain-pencil-or-computer), the chapter before Guide 1.
 [^g05-repeats]: Repeats, in the cryptology app: [apps.thorwhalen.com/cryptology/#/workbench/repeats](https://apps.thorwhalen.com/cryptology/#/workbench/repeats). Repeated runs, their gaps, and the factor tally.
@@ -248,6 +250,79 @@ Finding repeats by eye is slow and easy to get wrong; a program finds every one.
 [^g05-sheet-vigenere]: Vigenère slices and IoC by key length, a spreadsheet: [apps.thorwhalen.com/cryptology/#/tools/sheet-vigenere-slices](https://apps.thorwhalen.com/cryptology/#/tools/sheet-vigenere-slices), to copy into Google Sheets or download for Excel.
 [^g05-guballa-vig]: Guballa's Vigenère solver: [guballa.de/vigenere-solver](https://www.guballa.de/vigenere-solver).
 [^g05-dcode-vigenere]: dCode's Vigenère solver: [dcode.fr/vigenere-cipher](https://www.dcode.fr/vigenere-cipher).
+
+## With Python
+
+<!-- cribs-elsewhere: best_shift, vigenere, vigenere_decrypt, gcd -->
+
+If you are working with a pencil, skip this section. Here the whole Kasiski examination becomes four short functions, and solving the columns becomes one more. One difference to keep in mind: Python counts positions from 0, so where the guide says "letter 9", Python says 8. The gaps are the same.
+
+<!-- cribs: where, repeats -->
+
+`where` slides along the text and keeps every position where `piece` starts. `repeats` uses a **dictionary comprehension**: a comprehension that builds a dictionary, with a key and a value for each item. `{w: len(w) for w in ["THE", "AND", "BRIDGE"]}` gives THE 3, AND 3 and BRIDGE 6. In `repeats`, the keys are the runs of `n` letters that `Counter` saw more than once, and each value is the list of places where that run starts.
+
+<!-- cribs: gaps, factor_table -->
+
+`gaps` takes each list of places and subtracts neighbors: `zip(places, places[1:])` pairs each place with the next one. `factor_table` is Step 2's table, turned on its side: for each `d` from 2 to 12, `sum` counts the gaps that `d` divides.
+
+<!-- cribs: find_key -->
+
+Steps 3 and 4 in one line: cut the text into `n` columns, solve each one as a Caesar with Guide 02's `best_shift`, and turn the shifts into key letters.
+
+<!-- cribs: beaufort, autokey_decrypt -->
+
+`beaufort` is key minus letter, so one call both encrypts and decrypts. `autokey_decrypt` cannot be a one-liner, because each key letter is a plain letter it has only just found. So a loop grows `plain` one letter at a time, and the key letter for the next one is `(primer + plain)[len(plain)]`.
+
+The worked example, by computer. `gcd` from Python's `math` module takes the greatest common divisor of any number of numbers, and the star spreads the list of gaps into it:
+
+```python
+import cribs
+from math import gcd
+
+v = cribs.letters("""NVMWS IBKBK KSMUU LRPBK VLTIC IQQMX IVUDV EOUBK KPBDX WNINR
+XVNSX JBKKT BKPIX SNKPH UPEDQ ORXPK PHXMW VZDTH UYMUO ZFITH
+GHTKW WNIDR DHOJU YMSGX IZAIR SPUMG CEJKI WZLFF TGSMM CCQZM
+MUIZT EOUBK KRGFT OUAUY MUOZF IVRXX IUWQU XMZOK ZXIVT DSTVE
+BLRCP LZHGG IKPHI EWV""")
+for run, places in cribs.repeats(v).items():
+    print(run, places)
+g = cribs.gaps(v)
+print(g, gcd(*g))
+print(cribs.factor_table(g))
+```
+
+The code counts every run of three letters, so it sees the long repeats in pieces. `EOUBK` shows up as three repeats, `EOU`, `OUB` and `UBK`, each with the gap 120, and `YMUOZFI` as five, each with the gap 78. That makes 17 gaps where the guide's table has 11. The extra gaps are copies, not accidents, so the verdict is the same: 2, 3 and 6 divide all 17, and the gcd is 6. Now the key:
+
+```python
+import cribs
+
+key = cribs.find_key(v, 6)
+print(key, cribs.vigenere_decrypt(v, key)[:60])
+```
+
+`BRIDGE`, and the meeting at the old mill.
+
+**Cryptography corner.** Make the Beaufort and autokey versions from the plaintext. Autokey encryption needs no new function: it is a Vigenère cipher whose key is the primer followed by the message itself, `vigenere(plain, "BRIDGE" + plain)`, and `zip` stops when the message runs out.
+
+```python
+import cribs
+from math import gcd
+
+plain = cribs.vigenere_decrypt(v, "BRIDGE")
+b = cribs.beaufort(plain, "BRIDGE")
+a = cribs.vigenere(plain, "BRIDGE" + plain)
+for t in [v, b, a]:
+    g = cribs.gaps(t)
+    print(len(g), gcd(*g), cribs.factor_table(g))
+print(cribs.find_key(b, 6), cribs.beaufort(b, "BRIDGE")[:30])
+print(cribs.autokey_decrypt(a, "BRIDGE")[:30])
+```
+
+`b` and `a` are exactly the Beaufort and autokey ciphertexts printed above. For Beaufort the code finds 21 gaps where the guide lists 15 (the long repeats again, in pieces). The accidents drag the gcd down to 1, yet 6 still divides 17 of the 21. For autokey it finds 8 gaps (`LWFP` counts twice, as `LWF` and `WFP`), the gcd is 1, and 6 divides just one. The last line shows the test for the right rule: `find_key` solves columns the Vigenère way, so on the Beaufort text its key letters spell nothing, while `beaufort` with `BRIDGE` reads the message.
+
+**Your turn:** run `cribs.find_key(v, 12)` and `cribs.find_key(v, 3)`. What do you get, and why does one of them still read the message?
+
+Run all of this in the [Guide 05 notebook](https://colab.research.google.com/github/thorwhalen/cryptology/blob/main/python/notebooks/book-05-repeats-and-key-length.ipynb). The app's lessons [slice](https://apps.thorwhalen.com/cryptology/#/python/slice) and [cribs](https://apps.thorwhalen.com/cryptology/#/python/cribs) build slices and the search for a piece of text the slow way.
 
 ## Try it yourself
 
@@ -287,3 +362,5 @@ Finding repeats by eye is slow and easy to get wrong; a program finds every one.
 1. $70 = 1 \times 42 + 28$, then $42 = 1 \times 28 + 14$, then $28 = 2 \times 14 + 0$, so $\gcd(42, 70) = 14$. Then $98 = 7 \times 14 + 0$, so $\gcd(14, 98) = 14$, and $\gcd(42, 70, 98) = 14$.
 2. 24, 36, 60 and 84 are all multiples of 12 (and so of 2, 3, 4 and 6 too); their gcd is 12. The 17 shares no factor with them, so it is almost certainly an accidental repeat: throw it out. Guess 12, then check whether the key turns out to be a 6-letter word written twice (or a 4-letter word written three times). The index of coincidence of the columns will tell you which length is smallest.
 3. W is 22 and e is 4, so the shift is $22 - 4 = 18$: key letter **S**. Then J (9) stands for $9 - 18 = -9$, plus 26 is 17, which is r; and S (18) stands for $18 - 18 = 0$, which is a. Both r and a are common in English, so S is a good guess.
+
+**Your turn (With Python).** Length 12 gives `BRIDGEBRIDGE`: 12 is a multiple of 6, so each of its columns still holds letters shifted by one key letter, and the doubled key reads the message. Length 3 gives `TRB`, which spells nothing: each of its columns mixes letters shifted by two different key letters, so no single shift fits.
