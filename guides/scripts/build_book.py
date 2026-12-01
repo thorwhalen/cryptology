@@ -98,7 +98,9 @@ class Guide:
 
     @property
     def number(self) -> int:
-        return int(self.id[:2]) if self.id[:2].isdigit() else 0
+        """1 to 9 for a guide; 0 for the unnumbered chapters before (00-...) and after (99-...) the guides."""
+        n = int(self.id[:2]) if self.id[:2].isdigit() else 0
+        return n if 0 < n < 99 else 0
 
 
 def read_guide(path: Path, text: str | None = None) -> Guide:

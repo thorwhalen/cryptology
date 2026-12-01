@@ -1189,10 +1189,10 @@
   },
   {
    "id": "99-ai-as-a-codebreaker",
-   "number": 99,
+   "number": 0,
    "title": "AI as a codebreaker",
    "subtitle": "From a chatbot that guesses to an agent with tools, and why the right words matter",
-   "pdf": "pdf/99-ai-as-a-codebreaker.pdf",
+   "pdf": null,
    "sections": [
     {
      "id": "just-paste-it-in",
