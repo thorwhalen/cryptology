@@ -137,8 +137,9 @@ most:</p>
 <div class="sourceCode" id="cb6"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="st">&quot;THEOWLFLIESATMIDNIGHT&quot;</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>words <span class="op">=</span> <span class="st">&quot;THE OWL FLIES AT MIDNIGHT&quot;</span>.split()</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([t[i::<span class="dv">3</span>] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>)])     <span class="co"># [&#39;TOFETDG&#39;, &#39;HWLSMNH&#39;, &#39;ELIAIIT&#39;]</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([w <span class="cf">for</span> w <span class="kw">in</span> words <span class="cf">if</span> <span class="bu">len</span>(w) <span class="op">&gt;</span> <span class="dv">2</span> <span class="kw">and</span> w <span class="op">!=</span> <span class="st">&quot;THE&quot;</span>])   <span class="co"># [&#39;OWL&#39;, &#39;FLIES&#39;, &#39;MIDNIGHT&#39;]</span></span></code></pre></div>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([t[i::<span class="dv">3</span>] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>)])  <span class="co"># [&#39;TOFETDG&#39;, &#39;HWLSMNH&#39;, &#39;ELIAIIT&#39;]</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="bu">long</span> <span class="op">=</span> [w <span class="cf">for</span> w <span class="kw">in</span> words <span class="cf">if</span> <span class="bu">len</span>(w) <span class="op">&gt;</span> <span class="dv">2</span> <span class="kw">and</span> w <span class="op">!=</span> <span class="st">&quot;THE&quot;</span>]</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">long</span>)                         <span class="co"># [&#39;OWL&#39;, &#39;FLIES&#39;, &#39;MIDNIGHT&#39;]</span></span></code></pre></div>
 <p>Tests compare: <code>==</code> means “is equal to” (one
 <code>=</code> is for naming things), <code>!=</code> “is not equal to”,
 and <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>,
@@ -180,7 +181,7 @@ hand it. The line in triple quotes under it is its docstring, a one-line
 note on what it does. <code>return</code> hands back the result.</p>
 <div class="sourceCode" id="cb8"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> chunks(text, n):</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;text cut into pieces of n letters (the last one may be shorter).&quot;&quot;&quot;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;text cut into pieces of n letters; the last may be shorter.&quot;&quot;&quot;</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [text[i:i <span class="op">+</span> n] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">0</span>, <span class="bu">len</span>(text), n)]</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> grouped(text, n<span class="op">=</span><span class="dv">5</span>):</span>
@@ -209,7 +210,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a hr
 <span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [text[i::n] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n)]</span>
 <span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ngrams(text, n):</span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Every run of n letters in a row: the windows of a sliding window.&quot;&quot;&quot;</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Every run of n letters in a row: a sliding window.&quot;&quot;&quot;</span></span>
 <span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [text[i:i <span class="op">+</span> n] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(text) <span class="op">-</span> n <span class="op">+</span> <span class="dv">1</span>)]</span></code></pre></div>
 <p><code>show_grid</code> prints instead of returning: it writes the
 text in rows, a space between the letters, as you would on squared
@@ -232,7 +233,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a h
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.grouped(t, n<span class="op">=</span><span class="dv">7</span>))</span>
 <span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>cribs.show_grid(t, <span class="dv">7</span>)</span>
 <span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.columns(t, <span class="dv">7</span>))</span></code></pre></div>
-<pre class="text"><code>THEOW LFLIE SATMI DNIGH T
+<pre class="output"><code>THEOW LFLIE SATMI DNIGH T
 THEOWLF LIESATM IDNIGHT
 T H E O W L F
 L I E S A T M
@@ -293,8 +294,9 @@ Each pair can be split into two names as it arrives:
 <code>for ch, k in ...</code> gives the letter and its key letter.</p>
 <div class="sourceCode" id="cb14"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> itertools <span class="im">import</span> cycle</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(<span class="bu">zip</span>(<span class="st">&quot;OWL&quot;</span>, <span class="st">&quot;ABC&quot;</span>)))     <span class="co"># [(&#39;O&#39;, &#39;A&#39;), (&#39;W&#39;, &#39;B&#39;), (&#39;L&#39;, &#39;C&#39;)]</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;&quot;</span>.join(k <span class="cf">for</span> ch, k <span class="kw">in</span> <span class="bu">zip</span>(<span class="st">&quot;ATTACKATDAWN&quot;</span>, cycle(<span class="st">&quot;KEY&quot;</span>))))   <span class="co"># KEYKEYKEYKEY</span></span></code></pre></div>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(<span class="bu">zip</span>(<span class="st">&quot;OWL&quot;</span>, <span class="st">&quot;ABC&quot;</span>)))  <span class="co"># [(&#39;O&#39;, &#39;A&#39;), (&#39;W&#39;, &#39;B&#39;), (&#39;L&#39;, &#39;C&#39;)]</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>pairs <span class="op">=</span> <span class="bu">zip</span>(<span class="st">&quot;ATTACKATDAWN&quot;</span>, cycle(<span class="st">&quot;KEY&quot;</span>))</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;&quot;</span>.join(k <span class="cf">for</span> ch, k <span class="kw">in</span> pairs))  <span class="co"># KEYKEYKEYKEY</span></span></code></pre></div>
 <p><code>filter</code> keeps the items that pass a test,
 <code>map</code> applies a function to every item, and
 <code>enumerate</code> numbers the items, which you need to say
@@ -305,7 +307,7 @@ are handing it to <code>filter</code> to use, as a value.</p>
 <div class="sourceCode" id="cb15"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;&quot;</span>.join(<span class="bu">filter</span>(<span class="bu">str</span>.isalpha, <span class="st">&quot;Owl, 9 pm!&quot;</span>)))   <span class="co"># Owlpm</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(<span class="bu">map</span>(<span class="bu">len</span>, [<span class="st">&quot;THE&quot;</span>, <span class="st">&quot;OWL&quot;</span>, <span class="st">&quot;FLIES&quot;</span>])))     <span class="co"># [3, 3, 5]</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(<span class="bu">enumerate</span>(<span class="st">&quot;OWL&quot;</span>)))                      <span class="co"># [(0, &#39;O&#39;), (1, &#39;W&#39;), (2, &#39;L&#39;)]</span></span></code></pre></div>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(<span class="bu">enumerate</span>(<span class="st">&quot;OWL&quot;</span>)))    <span class="co"># [(0, &#39;O&#39;), (1, &#39;W&#39;), (2, &#39;L&#39;)]</span></span></code></pre></div>
 <p>That gives the tool every codebreaker uses first, to clean a
 ciphertext:</p>
 <div class="sourceCode" id="cb16"><pre
@@ -319,7 +321,7 @@ one expects capitals from A to Z and nothing else.</p>
 <div class="sourceCode" id="cb17"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.letters(<span class="st">&quot;The owl flies at midnight!&quot;</span>))</span></code></pre></div>
-<pre class="text"><code>THEOWLFLIESATMIDNIGHT</code></pre>
+<pre class="output"><code>THEOWLFLIESATMIDNIGHT</code></pre>
 <p><strong>Try it:</strong> with <code>enumerate</code> and a
 comprehension, list the positions of every E in
 <code>"THEOWLFLIESATMIDNIGHT"</code>.</p>
@@ -376,7 +378,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb21-1"><a h
 <span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> to_letter(to_number(letter) <span class="op">+</span> k)</span>
 <span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> caesar(text, k):</span>
-<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Every letter of text moved k places: k to encrypt, -k to decrypt.&quot;&quot;&quot;</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Every letter moved k places: k to encrypt, -k to decrypt.&quot;&quot;&quot;</span></span>
 <span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(shift(ch, k) <span class="cf">for</span> ch <span class="kw">in</span> text)</span></code></pre></div>
 <p><code>shift</code> turns a letter into a number, adds <code>k</code>,
 and turns it back into a letter. <code>caesar</code> sends every letter
@@ -388,7 +390,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb22-1"><a h
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.to_number(<span class="st">&quot;D&quot;</span>), cribs.to_letter(<span class="dv">29</span>), cribs.shift(<span class="st">&quot;Y&quot;</span>, <span class="dv">3</span>))</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.caesar(<span class="st">&quot;THEOWLFLIES&quot;</span>, <span class="dv">3</span>))</span>
 <span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.caesar(<span class="st">&quot;WKHRZOIOLHV&quot;</span>, <span class="op">-</span><span class="dv">3</span>))</span></code></pre></div>
-<pre class="text"><code>3 D B
+<pre class="output"><code>3 D B
 WKHRZOIOLHV
 THEOWLFLIES</code></pre>
 <p><strong>Try it:</strong> encrypt your name with key 13, then encrypt
@@ -414,7 +416,7 @@ cipher letter, and the letter you guess it stands for.</p>
 <div class="sourceCode" id="cb24"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>guess <span class="op">=</span> {<span class="st">&quot;W&quot;</span>: <span class="st">&quot;t&quot;</span>, <span class="st">&quot;K&quot;</span>: <span class="st">&quot;h&quot;</span>, <span class="st">&quot;H&quot;</span>: <span class="st">&quot;e&quot;</span>}</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(guess[<span class="st">&quot;W&quot;</span>], guess.get(<span class="st">&quot;Q&quot;</span>, <span class="st">&quot;?&quot;</span>))   <span class="co"># t ?</span></span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(guess.items()))               <span class="co"># [(&#39;W&#39;, &#39;t&#39;), (&#39;K&#39;, &#39;h&#39;), (&#39;H&#39;, &#39;e&#39;)]</span></span></code></pre></div>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(guess.items()))   <span class="co"># [(&#39;W&#39;, &#39;t&#39;), (&#39;K&#39;, &#39;h&#39;), (&#39;H&#39;, &#39;e&#39;)]</span></span></code></pre></div>
 <p><code>guess["W"]</code> looks up W. Looking up a key that is not
 there is an error, so <code>.get("Q", "?")</code> says what to give back
 instead. <code>.items()</code> hands out the pairs, and
@@ -434,7 +436,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb25-1"><a h
 <span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(counts[<span class="st">&quot;E&quot;</span>], counts[<span class="st">&quot;Z&quot;</span>], <span class="bu">sum</span>(counts.values()), <span class="bu">len</span>(t))</span>
 <span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> letter, n <span class="kw">in</span> counts.most_common(<span class="dv">4</span>):</span>
 <span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(letter, <span class="st">&quot;#&quot;</span> <span class="op">*</span> n)</span></code></pre></div>
-<pre class="text"><code>[(&#39;E&#39;, 10), (&#39;T&#39;, 6), (&#39;A&#39;, 3), (&#39;H&#39;, 3)]
+<pre class="output"><code>[(&#39;E&#39;, 10), (&#39;T&#39;, 6), (&#39;A&#39;, 3), (&#39;H&#39;, 3)]
 10 0 38 38
 E ##########
 T ######
@@ -451,7 +453,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb27-1"><a h
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> cribs.letters(<span class="st">&quot;Meet me at the gate when the bell rings at seven&quot;</span>)</span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">sum</span>(ch <span class="op">==</span> <span class="st">&quot;E&quot;</span> <span class="cf">for</span> ch <span class="kw">in</span> t))</span>
 <span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(<span class="bu">sum</span>(ch <span class="op">==</span> <span class="st">&quot;E&quot;</span> <span class="cf">for</span> ch <span class="kw">in</span> t) <span class="op">/</span> <span class="bu">len</span>(t), <span class="dv">2</span>))</span></code></pre></div>
-<pre class="text"><code>10
+<pre class="output"><code>10
 0.26</code></pre>
 <p>The second line is the share of the text that is E. English is about
 0.13; this sentence, chosen to be full of E, has rather more.</p>
@@ -479,8 +481,9 @@ sorts from the top down.</p>
 <div class="sourceCode" id="cb29"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>words <span class="op">=</span> [<span class="st">&quot;OWL&quot;</span>, <span class="st">&quot;MIDNIGHT&quot;</span>, <span class="st">&quot;AT&quot;</span>, <span class="st">&quot;FLIES&quot;</span>]</span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">max</span>(words, key<span class="op">=</span><span class="bu">len</span>), <span class="bu">min</span>(words, key<span class="op">=</span><span class="bu">len</span>))   <span class="co"># MIDNIGHT AT</span></span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">sorted</span>(words, key<span class="op">=</span><span class="bu">len</span>, reverse<span class="op">=</span><span class="va">True</span>))       <span class="co"># [&#39;MIDNIGHT&#39;, &#39;FLIES&#39;, &#39;OWL&#39;, &#39;AT&#39;]</span></span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">max</span>(words, key<span class="op">=</span><span class="kw">lambda</span> w: w.count(<span class="st">&quot;I&quot;</span>)))     <span class="co"># MIDNIGHT</span></span></code></pre></div>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>by_length <span class="op">=</span> <span class="bu">sorted</span>(words, key<span class="op">=</span><span class="bu">len</span>, reverse<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(by_length)        <span class="co"># [&#39;MIDNIGHT&#39;, &#39;FLIES&#39;, &#39;OWL&#39;, &#39;AT&#39;]</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">max</span>(words, key<span class="op">=</span><span class="kw">lambda</span> w: w.count(<span class="st">&quot;I&quot;</span>)))     <span class="co"># MIDNIGHT</span></span></code></pre></div>
 <p>The last line uses a <strong>lambda</strong>: a tiny function with no
 name, written right where it is needed.
 <code>lambda w: w.count("I")</code> means “given a word <code>w</code>,
@@ -496,7 +499,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb30-1"><a h
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="st">&quot;XPPEXPLEESPRLEPHSPYESPMPWWCTYRDLEDPGPY&quot;</span></span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>best <span class="op">=</span> <span class="bu">max</span>(<span class="bu">range</span>(<span class="dv">26</span>), key<span class="op">=</span><span class="kw">lambda</span> k: cribs.caesar(t, <span class="op">-</span>k).count(<span class="st">&quot;E&quot;</span>))</span>
 <span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(best, cribs.caesar(t, <span class="op">-</span>best))</span></code></pre></div>
-<pre class="text"><code>11 MEETMEATTHEGATEWHENTHEBELLRINGSATSEVEN</code></pre>
+<pre class="output"><code>11 MEETMEATTHEGATEWHENTHEBELLRINGSATSEVEN</code></pre>
 <p>The line that starts <code>best =</code> is the whole codebreak: a
 Caesar cipher cracked in one line. A score can be fooled, though, by a
 short text or one with few E’s, so look at the runners-up too, and keep
@@ -504,8 +507,10 @@ the judging for yourself: does it read as English?</p>
 <div class="sourceCode" id="cb32"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="st">&quot;XPPEXPLEESPRLEPHSPYESPMPWWCTYRDLEDPGPY&quot;</span></span>
-<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">sorted</span>(<span class="bu">range</span>(<span class="dv">26</span>), key<span class="op">=</span><span class="kw">lambda</span> k: cribs.caesar(t, <span class="op">-</span>k).count(<span class="st">&quot;E&quot;</span>), reverse<span class="op">=</span><span class="va">True</span>)[:<span class="dv">3</span>])</span></code></pre></div>
-<pre class="text"><code>[11, 0, 7]</code></pre>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>ranked <span class="op">=</span> <span class="bu">sorted</span>(<span class="bu">range</span>(<span class="dv">26</span>), reverse<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>                key<span class="op">=</span><span class="kw">lambda</span> k: cribs.caesar(t, <span class="op">-</span>k).count(<span class="st">&quot;E&quot;</span>))</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(ranked[:<span class="dv">3</span>])</span></code></pre></div>
+<pre class="output"><code>[11, 0, 7]</code></pre>
 <p>Every computer attack in this book has the same two parts. Guide 02
 makes the score much better than counting E’s, with chi-squared; Guide
 08 makes the search much better than trying every key, with hill

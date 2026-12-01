@@ -279,7 +279,8 @@ The worked example, by computer. `gcd` from Python's `math` module takes the gre
 import cribs
 from math import gcd
 
-v = cribs.letters("""NVMWS IBKBK KSMUU LRPBK VLTIC IQQMX IVUDV EOUBK KPBDX WNINR
+v = cribs.letters("""
+NVMWS IBKBK KSMUU LRPBK VLTIC IQQMX IVUDV EOUBK KPBDX WNINR
 XVNSX JBKKT BKPIX SNKPH UPEDQ ORXPK PHXMW VZDTH UYMUO ZFITH
 GHTKW WNIDR DHOJU YMSGX IZAIR SPUMG CEJKI WZLFF TGSMM CCQZM
 MUIZT EOUBK KRGFT OUAUY MUOZF IVRXX IUWQU XMZOK ZXIVT DSTVE
@@ -287,7 +288,8 @@ BLRCP LZHGG IKPHI EWV""")
 for run, places in cribs.repeats(v).items():
     print(run, places)
 g = cribs.gaps(v)
-print(g, gcd(*g))
+print(*g)
+print(gcd(*g))
 print(cribs.factor_table(g))
 ```
 
@@ -313,7 +315,8 @@ b = cribs.beaufort(plain, "BRIDGE")
 a = cribs.vigenere(plain, "BRIDGE" + plain)
 for t in [v, b, a]:
     g = cribs.gaps(t)
-    print(len(g), gcd(*g), cribs.factor_table(g))
+    print(len(g), gcd(*g))
+    print(cribs.factor_table(g))
 print(cribs.find_key(b, 6), cribs.beaufort(b, "BRIDGE")[:30])
 print(cribs.autokey_decrypt(a, "BRIDGE")[:30])
 ```

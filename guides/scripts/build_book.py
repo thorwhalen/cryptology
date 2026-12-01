@@ -6,6 +6,7 @@
     python guides/scripts/build_book.py --only notebooks  # python/notebooks/book-*.ipynb
     python guides/scripts/build_book.py --check     # check the book's Python, build nothing
     python guides/scripts/build_book.py --expand guides/04-index-of-coincidence.md  # one chapter, expanded, to stdout
+    python guides/scripts/build_book.py --check-pdf pdf/04-index-of-coincidence.pdf  # no wrapped code lines in it
 
 The book is the nine guides (guides/NN-*.md) as chapters, between front matter (a cover from
 book/cover.jpg, a title page, a copyright page, the dedication in book/dedication.md, the contents, then the unnumbered chapters in FRONT_CHAPTERS: book/before-you-start.md and
@@ -27,7 +28,15 @@ With Python sections. The same step writes one Colab notebook per With Python se
 the primer (python/notebooks/book-*.ipynb). `--check` runs it all (and a self-check on a tiny
 fixture book) without writing anything, and fails if those notebooks are out of date.
 
-Needs pandoc and, for the PDF, XeLaTeX with tcolorbox and pdfpages, and Pillow.
+Code must copy cleanly from the PDF: every line of a code block (examples, spelled-out functions
+and their outputs) is at most 72 characters, a check of the Python step. In the PDF, Python sits
+in a shaded "Python" box and its output in a white "Output" box (scripts/app_links.lua,
+book/latex-header.tex); in the web edition outputs are <pre class="output">. After a PDF is built,
+the build fails if `pdftotext` finds the wrap arrow (↪) in it, which a wrapped code line shows:
+`--check-pdf FILE.pdf` runs that check alone (scripts/build_pdfs.sh uses it).
+
+Needs pandoc and, for the PDF, XeLaTeX with tcolorbox, fvextra and pdfpages, pdftotext (poppler),
+and Pillow.
 """
 
 from __future__ import annotations
@@ -185,6 +194,26 @@ def check(texts: dict[str, str]) -> int:
         problems.append(f"notebooks out of date (run build_book.py --only notebooks): {names}")
     print("\n".join(problems) if problems else f"The book's Python checks out: {len(files)} notebooks up to date.")
     return 1 if problems else 0
+
+
+WRAP_ARROW = "↪"  # what fvextra draws where it wraps a code line too long for its box
+
+
+def wrapped_code_pages(pdf: Path) -> list[int]:
+    """The pages of pdf where a code line wrapped (it would break when copied)."""
+    text = _run(["pdftotext", "-layout", str(pdf), "-"]).stdout
+    return [n for n, page in enumerate(text.split("\f"), 1) if WRAP_ARROW in page]
+
+
+def check_pdf(pdf: Path) -> Path:
+    """pdf, if no code line in it wrapped; otherwise fail, naming the pages."""
+    pages = wrapped_code_pages(pdf)
+    if pages:
+        raise RuntimeError(
+            f"{pdf.name}: a code line wrapped ({WRAP_ARROW}) on page(s) {', '.join(map(str, pages))}, so it would "
+            f"break when copied. Keep every code and output line at most {book_python.MAX_LINE} characters."
+        )
+    return pdf
 
 
 def _run(args: list[str], **kwargs) -> subprocess.CompletedProcess:
@@ -401,7 +430,7 @@ def build_pdf(all_guides: list[Guide], texts: dict[str, str] | None = None) -> P
             "-M", f"title={TITLE}", "-M", f"subtitle={SUBTITLE}", "-M", f"date={EDITION}", "-M", f"author={AUTHOR}",
             "-V", "toc-title=Contents",
         ])
-    return BOOK_PDF
+    return check_pdf(BOOK_PDF)
 
 
 # --- the web edition -----------------------------------------------------------------------
@@ -471,7 +500,14 @@ def main() -> None:
     parser.add_argument("--only", choices=["pdf", "web", "notebooks"])
     parser.add_argument("--check", action="store_true", help="check the book's Python and the notebooks; build nothing")
     parser.add_argument("--expand", type=Path, metavar="FILE", help="print one chapter with its Python expanded (for build_pdfs.sh)")
+    parser.add_argument("--check-pdf", type=Path, metavar="PDF", help="fail if a code line wrapped in this PDF; build nothing")
     args = parser.parse_args()
+    if args.check_pdf:
+        try:
+            check_pdf(args.check_pdf)
+        except RuntimeError as e:
+            sys.exit(str(e))
+        return
     texts = expanded_texts()
     if args.check:
         sys.exit(check(texts))

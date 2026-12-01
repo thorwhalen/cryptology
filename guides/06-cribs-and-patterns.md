@@ -336,8 +336,8 @@ import cribs
 t = """RDGB EXV, EOD TDEEDB LXF IXFWR PC IBXV EOD SDDYDB. OD OPR G
 CDAXWR TDEEDB FWRDB EOD UDTT PW EOD XTR AOGYDT. VDDE VD EODBD
 GE CDHDW GWR UBPWN G TGVY. DTDGWXB"""
-print(cribs.candidates("DTDGWXB", cribs.WORDS))
-print(cribs.candidates("SDDYDB", cribs.WORDS))
+print(*cribs.candidates("DTDGWXB", cribs.WORDS))
+print(*cribs.candidates("SDDYDB", cribs.WORDS))
 print(cribs.substitute(t, "DTGWXBREVO", "elanordtmh"))
 print(cribs.keyword_alphabet("GUARDIAN"))
 ```
@@ -348,20 +348,25 @@ Now the professor's message, dragged:
 
 ```python
 import cribs
-v = cribs.letters("""FTYKB RYHPR FBKED UCEQE QVHUJ MFUSH RBJVV RJADV RBTRE JSZFP
+v = cribs.letters("""
+FTYKB RYHPR FBKED UCEQE QVHUJ MFUSH RBJVV RJADV RBTRE JSZFP
 TUVVI DPPWA XIOGH UJCWQ QXNNS KGFYU OATVS DTVPR KOCGH UJGFC
 FQXRP VIESA EFOJS""")
 fragments = cribs.drag(v, "PROFESSOR")
-print(fragments[:12])
+for i, fragment in enumerate(fragments[:12]):
+    print(i, fragment)
 print(fragments.index("CONFALCON"))
-print(cribs.vigenere_decrypt(v, "FALCON"))
+plain = cribs.vigenere_decrypt(v, "FALCON")
+for line in cribs.chunks(plain, 60):
+    print(line)
 ```
 
 `CONFALCON` sits at index 9, which is the guide's position 10: Python counts from 0. And the width test for the submarine message:
 
 ```python
 import cribs
-s = cribs.letters("""SRIRN HTRAD RHNMW YLNTB NLAAN POTRN SLAIH CUILF EEHSF AIEAP
+s = cribs.letters("""
+SRIRN HTRAD RHNMW YLNTB NLAAN POTRN SLAIH CUILF EEHSF AIEAP
 ATDEH MESCR OIOEK GILNT EREAW UETRE NRBTG ADBOA""")
 for width in range(2, 8):
     pairs = cribs.stacked_pairs("SUBMARINE", width)
@@ -374,7 +379,8 @@ Only width 5 finds all its pairs, as in the table above.
 
 ```python
 import cribs
-print(cribs.substitute("dear tom", cribs.ALPHABET.lower(), cribs.keyword_alphabet("GUARDIAN")))
+key = cribs.keyword_alphabet("GUARDIAN")
+print(cribs.substitute("dear tom", cribs.ALPHABET.lower(), key))
 ```
 
 **Your turn.** Once you know cipher D is plain e, keep only the `cribs.candidates("TDEEDB", cribs.WORDS)` whose second letter is `E`. How many are left, and which one does T = l pick?

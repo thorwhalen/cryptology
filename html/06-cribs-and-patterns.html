@@ -767,8 +767,8 @@ below.</p>
 <div class="in-app elsewhere">
 <p><strong>Tools from elsewhere</strong></p>
 <ul>
-<li><code>substitute</code>: text with each letter of old swapped for
-the letter of new in the same place. <a
+<li><code>substitute</code>: Each letter of old swapped for the letter
+of new in its place. <a
 href="https://apps.thorwhalen.com/cryptology/#/guides/02-frequency-analysis">Guide
 02, With Python</a></li>
 <li><code>vigenere_decrypt</code>: Undo vigenere(text, key): shift back
@@ -816,9 +816,10 @@ Opening a file is not codebreaking, so we skip how it is read.</p>
 class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> ALPHABET</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> keyword_alphabet(keyword):</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;A cipher alphabet from a keyword: its letters once, then on from its last letter.&quot;&quot;&quot;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The keyword&#39;s letters once, then on from its last letter.&quot;&quot;&quot;</span></span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    rest <span class="op">=</span> ALPHABET.index(keyword[<span class="op">-</span><span class="dv">1</span>]) <span class="op">+</span> <span class="dv">1</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(<span class="bu">dict</span>.fromkeys(keyword <span class="op">+</span> ALPHABET[rest:] <span class="op">+</span> ALPHABET[:rest]))</span></code></pre></div>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    order <span class="op">=</span> keyword <span class="op">+</span> ALPHABET[rest:] <span class="op">+</span> ALPHABET[:rest]</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(<span class="bu">dict</span>.fromkeys(order))</span></code></pre></div>
 <p><code>keyword_alphabet</code> glues three pieces: the keyword, the
 alphabet from the letter after the keyword’s last letter, and the start
 of the alphabet. <code>dict.fromkeys</code> then crosses out every
@@ -827,15 +828,17 @@ repeat at once.</p>
 class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> vigenere_decrypt</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> drag(text, crib):</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The key fragment the crib gives at every position of a Vigenère text.&quot;&quot;&quot;</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [vigenere_decrypt(text[i:i <span class="op">+</span> <span class="bu">len</span>(crib)], crib) <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(text) <span class="op">-</span> <span class="bu">len</span>(crib) <span class="op">+</span> <span class="dv">1</span>)]</span></code></pre></div>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The key fragment the crib gives at each place in the text.&quot;&quot;&quot;</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="bu">len</span>(crib)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [vigenere_decrypt(text[i:i <span class="op">+</span> n], crib)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(text) <span class="op">-</span> n <span class="op">+</span> <span class="dv">1</span>)]</span></code></pre></div>
 <p>Crib dragging needs no new arithmetic. Subtracting the crib,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≡</mo><mi>c</mi><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">k \equiv c - p</annotation></semantics></math>,
 is exactly decrypting with the crib as the key, so <code>drag</code>
 reuses <code>vigenere_decrypt</code> unchanged at every position.</p>
 <div class="sourceCode" id="cb10"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> stacked_pairs(crib, width):</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The pairs a columnar transposition of this width puts side by side.&quot;&quot;&quot;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The pairs that end up side by side in columns of this width.&quot;&quot;&quot;</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [a <span class="op">+</span> b <span class="cf">for</span> a, b <span class="kw">in</span> <span class="bu">zip</span>(crib, crib[width:])]</span></code></pre></div>
 <p><code>stacked_pairs</code> pairs each crib letter with the letter
 <code>width</code> places later: the two that sit one above the other in
@@ -847,12 +850,12 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a h
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="st">&quot;&quot;&quot;RDGB EXV, EOD TDEEDB LXF IXFWR PC IBXV EOD SDDYDB. OD OPR G</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="st">CDAXWR TDEEDB FWRDB EOD UDTT PW EOD XTR AOGYDT. VDDE VD EODBD</span></span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="st">GE CDHDW GWR UBPWN G TGVY. DTDGWXB&quot;&quot;&quot;</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.candidates(<span class="st">&quot;DTDGWXB&quot;</span>, cribs.WORDS))</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.candidates(<span class="st">&quot;SDDYDB&quot;</span>, cribs.WORDS))</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="op">*</span>cribs.candidates(<span class="st">&quot;DTDGWXB&quot;</span>, cribs.WORDS))</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="op">*</span>cribs.candidates(<span class="st">&quot;SDDYDB&quot;</span>, cribs.WORDS))</span>
 <span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.substitute(t, <span class="st">&quot;DTGWXBREVO&quot;</span>, <span class="st">&quot;elanordtmh&quot;</span>))</span>
 <span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.keyword_alphabet(<span class="st">&quot;GUARDIAN&quot;</span>))</span></code></pre></div>
-<pre class="text"><code>[&#39;AGAINST&#39;, &#39;MOMENTS&#39;, &#39;SUSPECT&#39;, &#39;ALARMED&#39;, &#39;ELEGANT&#39;, &#39;POPULAR&#39;, &#39;EYELIDS&#39;]
-[&#39;SEEMED&#39;, &#39;ASSIST&#39;, &#39;DEEPER&#39;, &#39;KEEPER&#39;, &#39;PEERED&#39;]
+<pre class="output"><code>AGAINST MOMENTS SUSPECT ALARMED ELEGANT POPULAR EYELIDS
+SEEMED ASSIST DEEPER KEEPER PEERED
 dear tom, the letter LoF IoFnd PC Irom the SeeYer. he hPd a
 CeAond letter Fnder the Uell Pn the old AhaYel. meet me there
 at CeHen and UrPnN a lamY. eleanor
@@ -865,27 +868,44 @@ line is the cipher alphabet the whole message used.</p>
 <p>Now the professor’s message, dragged:</p>
 <div class="sourceCode" id="cb13"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> cribs.letters(<span class="st">&quot;&quot;&quot;FTYKB RYHPR FBKED UCEQE QVHUJ MFUSH RBJVV RJADV RBTRE JSZFP</span></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="st">TUVVI DPPWA XIOGH UJCWQ QXNNS KGFYU OATVS DTVPR KOCGH UJGFC</span></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="st">FQXRP VIESA EFOJS&quot;&quot;&quot;</span>)</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>fragments <span class="op">=</span> cribs.drag(v, <span class="st">&quot;PROFESSOR&quot;</span>)</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fragments[:<span class="dv">12</span>])</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fragments.index(<span class="st">&quot;CONFALCON&quot;</span>))</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.vigenere_decrypt(v, <span class="st">&quot;FALCON&quot;</span>))</span></code></pre></div>
-<pre class="text"><code>[&#39;QCKFXZGTY&#39;, &#39;EHWWNGPBA&#39;, &#39;JTNMUPXDO&#39;, &#39;VKDTDXZRK&#39;, &#39;MAKCLZNNT&#39;, &#39;CHTKNNJWN&#39;, &#39;JQBMBJSQM&#39;, &#39;SYDAXSMPD&#39;, &#39;AARWGMLGL&#39;, &#39;CONFALCON&#39;, &#39;QKWZZCKQZ&#39;, &#39;MTQYQKMCN&#39;]
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> cribs.letters(<span class="st">&quot;&quot;&quot;</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="st">FTYKB RYHPR FBKED UCEQE QVHUJ MFUSH RBJVV RJADV RBTRE JSZFP</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="st">TUVVI DPPWA XIOGH UJCWQ QXNNS KGFYU OATVS DTVPR KOCGH UJGFC</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="st">FQXRP VIESA EFOJS&quot;&quot;&quot;</span>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>fragments <span class="op">=</span> cribs.drag(v, <span class="st">&quot;PROFESSOR&quot;</span>)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, fragment <span class="kw">in</span> <span class="bu">enumerate</span>(fragments[:<span class="dv">12</span>]):</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(i, fragment)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fragments.index(<span class="st">&quot;CONFALCON&quot;</span>))</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>plain <span class="op">=</span> cribs.vigenere_decrypt(v, <span class="st">&quot;FALCON&quot;</span>)</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> line <span class="kw">in</span> cribs.chunks(plain, <span class="dv">60</span>):</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(line)</span></code></pre></div>
+<pre class="output"><code>0 QCKFXZGTY
+1 EHWWNGPBA
+2 JTNMUPXDO
+3 VKDTDXZRK
+4 MAKCLZNNT
+5 CHTKNNJWN
+6 JQBMBJSQM
+7 SYDAXSMPD
+8 AARWGMLGL
+9 CONFALCON
+10 QKWZZCKQZ
+11 MTQYQKMCN
 9
-ATNINETHEPROFESSORLEFTTHEMUSEUMBYTHEEASTDOORTHEMAPISHIDDENINSIDETHECLOCKINHISSTUDYFINDITBEFORETHEGUARDSRETURNATDAWN</code></pre>
+ATNINETHEPROFESSORLEFTTHEMUSEUMBYTHEEASTDOORTHEMAPISHIDDENIN
+SIDETHECLOCKINHISSTUDYFINDITBEFORETHEGUARDSRETURNATDAWN</code></pre>
 <p><code>CONFALCON</code> sits at index 9, which is the guide’s position
 10: Python counts from 0. And the width test for the submarine
 message:</p>
 <div class="sourceCode" id="cb15"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> cribs.letters(<span class="st">&quot;&quot;&quot;SRIRN HTRAD RHNMW YLNTB NLAAN POTRN SLAIH CUILF EEHSF AIEAP</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="st">ATDEH MESCR OIOEK GILNT EREAW UETRE NRBTG ADBOA&quot;&quot;&quot;</span>)</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> width <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">8</span>):</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    pairs <span class="op">=</span> cribs.stacked_pairs(<span class="st">&quot;SUBMARINE&quot;</span>, width)</span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(width, <span class="bu">sum</span>(pair <span class="kw">in</span> s <span class="cf">for</span> pair <span class="kw">in</span> pairs), <span class="st">&quot;of&quot;</span>, <span class="bu">len</span>(pairs))</span></code></pre></div>
-<pre class="text"><code>2 3 of 7
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> cribs.letters(<span class="st">&quot;&quot;&quot;</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="st">SRIRN HTRAD RHNMW YLNTB NLAAN POTRN SLAIH CUILF EEHSF AIEAP</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="st">ATDEH MESCR OIOEK GILNT EREAW UETRE NRBTG ADBOA&quot;&quot;&quot;</span>)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> width <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">8</span>):</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    pairs <span class="op">=</span> cribs.stacked_pairs(<span class="st">&quot;SUBMARINE&quot;</span>, width)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(width, <span class="bu">sum</span>(pair <span class="kw">in</span> s <span class="cf">for</span> pair <span class="kw">in</span> pairs), <span class="st">&quot;of&quot;</span>, <span class="bu">len</span>(pairs))</span></code></pre></div>
+<pre class="output"><code>2 3 of 7
 3 2 of 6
 4 0 of 5
 5 4 of 4
@@ -897,8 +917,9 @@ Eleanor’s cipher alphabet is the keyword alphabet of GUARDIAN, so this
 line makes the start of her letter:</p>
 <div class="sourceCode" id="cb17"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.substitute(<span class="st">&quot;dear tom&quot;</span>, cribs.ALPHABET.lower(), cribs.keyword_alphabet(<span class="st">&quot;GUARDIAN&quot;</span>)))</span></code></pre></div>
-<pre class="text"><code>RDGB EXV</code></pre>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>key <span class="op">=</span> cribs.keyword_alphabet(<span class="st">&quot;GUARDIAN&quot;</span>)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.substitute(<span class="st">&quot;dear tom&quot;</span>, cribs.ALPHABET.lower(), key))</span></code></pre></div>
+<pre class="output"><code>RDGB EXV</code></pre>
 <p><strong>Your turn.</strong> Once you know cipher D is plain e, keep
 only the <code>cribs.candidates("TDEEDB", cribs.WORDS)</code> whose
 second letter is <code>E</code>. How many are left, and which one does T

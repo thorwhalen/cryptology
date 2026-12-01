@@ -233,7 +233,8 @@ The scores of "Why it works":
 ```python
 import cribs
 print(round(cribs.QUADGRAMS["THEW"], 2), round(cribs.FLOOR, 2))
-print(round(cribs.fitness("THEWINDBLEW"), 2), round(cribs.fitness("WTNHBIEDLWE"), 2))
+print(round(cribs.fitness("THEWINDBLEW"), 2))
+print(round(cribs.fitness("WTNHBIEDLWE"), 2))
 ```
 
 Now the lighthouse keeper's 297 letters. For substitution the key is the cipher alphabet, and decrypting swaps it back to the plain one. `"".join(random.sample(cribs.ALPHABET, 26))` is a random starting key, and `for _ in range(6)` repeats six times: the `_` says we never need the counter.
@@ -241,7 +242,8 @@ Now the lighthouse keeper's 297 letters. For substitution the key is the cipher 
 ```python
 import cribs
 import random
-t = cribs.letters("""ZITGS RSOUI ZIGXL TATTH TKIQR ATHZQ ROQKN YGKYG KZNNT QKLTC
+t = cribs.letters("""
+ZITGS RSOUI ZIGXL TATTH TKIQR ATHZQ ROQKN YGKYG KZNNT QKLTC
 TKNFO UIZIT VKGZT RGVFZ ITVTQ ZITKZ ITLIO HLZIQ ZHQLL TRQFR
 ZITLZ KQFUT SOUIZ LITLG DTZOD TLLQV YQKGX ZQZLT QVITF ITROT
 RIOLU KQFRR QXUIZ TKYGX FRZIT ROQKN OFQSG EATRE ITLZD GLZGY
@@ -251,7 +253,8 @@ def decrypt(text, key):
     return cribs.substitute(text, key, cribs.ALPHABET)
 print(round(cribs.fitness(t), 1))
 for _ in range(6):
-    key, score = cribs.climb(t, decrypt, "".join(random.sample(cribs.ALPHABET, 26)))
+    start = "".join(random.sample(cribs.ALPHABET, 26))
+    key, score = cribs.climb(t, decrypt, start)
     print(round(score, 1), decrypt(t, key)[:30])
 ```
 
@@ -260,7 +263,8 @@ This takes a few seconds. Every climb starts somewhere random, so your results w
 ```python
 import cribs
 start = "".join(random.sample(cribs.ALPHABET, 26))
-key, score = cribs.climb(t, decrypt, start, accept=cribs.annealing, steps=8000)
+key, score = cribs.climb(t, decrypt, start,
+                         accept=cribs.annealing, steps=8000)
 print(round(score, 1), decrypt(t, key)[:30])
 ```
 
@@ -271,10 +275,12 @@ Its temperatures, 30 down to 0.3, suit about 300 letters. A much longer text nee
 ```python
 import cribs
 plain = decrypt(t, "QWERTYUIOPASDFGHJKLZXCVBNM")
-scrambled = cribs.pick(plain, cribs.columnar_order(len(plain), "PLANETS"))
+order = cribs.columnar_order(len(plain), "PLANETS")
+scrambled = cribs.pick(plain, order)
 def unscramble(text, key):
     return cribs.unpick(text, cribs.columnar_order(len(text), key))
-tries = [cribs.climb(scrambled, unscramble, "ABCDEFG", steps=500) for _ in range(5)]
+tries = [cribs.climb(scrambled, unscramble, "ABCDEFG", steps=500)
+         for _ in range(5)]
 key, score = max(tries, key=lambda pair: pair[1])
 print(key, unscramble(scrambled, key)[:30])
 ```

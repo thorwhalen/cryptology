@@ -81,8 +81,9 @@ print("".join(words))     # THEOWLFLIESATMIDNIGHT
 ```python
 t = "THEOWLFLIESATMIDNIGHT"
 words = "THE OWL FLIES AT MIDNIGHT".split()
-print([t[i::3] for i in range(3)])     # ['TOFETDG', 'HWLSMNH', 'ELIAIIT']
-print([w for w in words if len(w) > 2 and w != "THE"])   # ['OWL', 'FLIES', 'MIDNIGHT']
+print([t[i::3] for i in range(3)])  # ['TOFETDG', 'HWLSMNH', 'ELIAIIT']
+long = [w for w in words if len(w) > 2 and w != "THE"]
+print(long)                         # ['OWL', 'FLIES', 'MIDNIGHT']
 ```
 
 Tests compare: `==` means "is equal to" (one `=` is for naming things), `!=` "is not equal to", and `<`, `>`, `<=`, `>=` mean what they do in math. `and` needs both tests to pass, `or` needs one of them.
@@ -159,8 +160,9 @@ Python has a few ready-made belt makers that do a codebreaker's chores. `zip` pa
 
 ```python
 from itertools import cycle
-print(list(zip("OWL", "ABC")))     # [('O', 'A'), ('W', 'B'), ('L', 'C')]
-print("".join(k for ch, k in zip("ATTACKATDAWN", cycle("KEY"))))   # KEYKEYKEYKEY
+print(list(zip("OWL", "ABC")))  # [('O', 'A'), ('W', 'B'), ('L', 'C')]
+pairs = zip("ATTACKATDAWN", cycle("KEY"))
+print("".join(k for ch, k in pairs))  # KEYKEYKEYKEY
 ```
 
 `filter` keeps the items that pass a test, `map` applies a function to every item, and `enumerate` numbers the items, which you need to say *where* a crib fits (Guide 06). In `filter(str.isalpha, ...)`, the test `str.isalpha` (is it a letter?) has no brackets after it: you are not using it, you are handing it to `filter` to use, as a value.
@@ -168,7 +170,7 @@ print("".join(k for ch, k in zip("ATTACKATDAWN", cycle("KEY"))))   # KEYKEYKEYKE
 ```python
 print("".join(filter(str.isalpha, "Owl, 9 pm!")))   # Owlpm
 print(list(map(len, ["THE", "OWL", "FLIES"])))     # [3, 3, 5]
-print(list(enumerate("OWL")))                      # [(0, 'O'), (1, 'W'), (2, 'L')]
+print(list(enumerate("OWL")))    # [(0, 'O'), (1, 'W'), (2, 'L')]
 ```
 
 That gives the tool every codebreaker uses first, to clean a ciphertext:
@@ -224,7 +226,7 @@ Counting letters is the oldest move in codebreaking (Guide 02). To count, you ne
 ```python
 guess = {"W": "t", "K": "h", "H": "e"}
 print(guess["W"], guess.get("Q", "?"))   # t ?
-print(list(guess.items()))               # [('W', 't'), ('K', 'h'), ('H', 'e')]
+print(list(guess.items()))   # [('W', 't'), ('K', 'h'), ('H', 'e')]
 ```
 
 `guess["W"]` looks up W. Looking up a key that is not there is an error, so `.get("Q", "?")` says what to give back instead. `.items()` hands out the pairs, and `.values()` just the values.
@@ -264,7 +266,8 @@ The second line is the share of the text that is E. English is about 0.13; this 
 ```python
 words = ["OWL", "MIDNIGHT", "AT", "FLIES"]
 print(max(words, key=len), min(words, key=len))   # MIDNIGHT AT
-print(sorted(words, key=len, reverse=True))       # ['MIDNIGHT', 'FLIES', 'OWL', 'AT']
+by_length = sorted(words, key=len, reverse=True)
+print(by_length)        # ['MIDNIGHT', 'FLIES', 'OWL', 'AT']
 print(max(words, key=lambda w: w.count("I")))     # MIDNIGHT
 ```
 
@@ -284,7 +287,9 @@ The line that starts `best =` is the whole codebreak: a Caesar cipher cracked in
 ```python
 import cribs
 t = "XPPEXPLEESPRLEPHSPYESPMPWWCTYRDLEDPGPY"
-print(sorted(range(26), key=lambda k: cribs.caesar(t, -k).count("E"), reverse=True)[:3])
+ranked = sorted(range(26), reverse=True,
+                key=lambda k: cribs.caesar(t, -k).count("E"))
+print(ranked[:3])
 ```
 
 Every computer attack in this book has the same two parts. Guide 02 makes the score much better than counting E's, with chi-squared; Guide 08 makes the search much better than trying every key, with hill climbing, for ciphers with more keys than any computer could try one by one. But the idea never changes: **a score plus a search is a codebreaker.**

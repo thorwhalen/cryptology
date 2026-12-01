@@ -281,7 +281,8 @@ Now the Hill message. First its tells, then the crib DEAR:
 
 ```python
 import cribs
-t = cribs.letters("VL GZ WS UD NQ PB XV DH VF GZ YL MP VL ZL BP MP QV PB UP IK UT MS AP")
+t = cribs.letters("""VL GZ WS UD NQ PB XV DH VF GZ YL MP
+VL ZL BP MP QV PB UP IK UT MS AP""")
 print(len(t), cribs.doubled_pairs(t), round(cribs.ioc(t), 3))
 key = cribs.hill_crib("DEAR", "VLGZ")[0]
 print(key, cribs.hill_inverse(key))
@@ -295,8 +296,10 @@ Steps 3 to 5 did better than brute force, and the computer can too. The top row 
 ```python
 import cribs
 from itertools import product
-print([(a, b) for a, b in product(range(26), repeat=2) if cribs.hill("DEAR", (a, b, 0, 0))[::2] == "VG"])
-print([(c, d) for c, d in product(range(26), repeat=2) if cribs.hill("DEAR", (0, 0, c, d))[1::2] == "LZ"])
+print([(a, b) for a, b in product(range(26), repeat=2)
+       if cribs.hill("DEAR", (a, b, 0, 0))[::2] == "VG"])
+print([(c, d) for c, d in product(range(26), repeat=2)
+       if cribs.hill("DEAR", (0, 0, c, d))[1::2] == "LZ"])
 ```
 
 Playfair without a crib is a job for the `climb` of Guide 08, but not as it stands: a climb that only swaps letters gets stuck on Playfair's bumpy landscape. It needs moves that also swap rows and columns, and a gentler cooling.
@@ -305,7 +308,8 @@ Playfair without a crib is a job for the `climb` of Guide 08, but not as it stan
 
 ```python
 import cribs
-secret = cribs.hill(cribs.letters("meet me at the old mill"), (5, 8, 17, 3))
+plain = cribs.letters("meet me at the old mill")
+secret = cribs.hill(plain, (5, 8, 17, 3))
 print(secret, cribs.hill(secret, cribs.hill_inverse((5, 8, 17, 3))))
 ```
 

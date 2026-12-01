@@ -210,11 +210,13 @@ The next two need a comprehension with two `for`s, the second inside the first: 
 ```python
 import cribs
 order = cribs.rail_order(21, 3)
-print(order)
+print(*order)
 rail = cribs.pick("THEOWLFLIESATMIDNIGHT", order)
 print(rail, cribs.unpick(rail, order))
-print(cribs.pick("LOOKUNDERTHEBIGSTONE", cribs.block_order(20, [1, 3, 0, 2])))
-print(cribs.pick("MEETTHEQUEENATTHEBRIDGEATNOONBRINGTHEMAP", cribs.columnar_order(40, "TIGER")))
+blocks = cribs.block_order(20, [1, 3, 0, 2])
+print(cribs.pick("LOOKUNDERTHEBIGSTONE", blocks))
+tiger = cribs.columnar_order(40, "TIGER")
+print(cribs.pick("MEETTHEQUEENATTHEBRIDGEATNOONBRINGTHEMAP", tiger))
 ```
 
 To break the TIGER message you need one last tool. `permutations`, from `itertools`, hands out every order of a few things: `permutations("ABC")` gives ABC, ACB, BAC, BCA, CAB and CBA. Five strips have 120 orders, hours by hand and a blink here.
@@ -226,7 +228,8 @@ t = "TUTRANGAEQABEONMEENEGOIETETITBTPMHEHDNRH"
 print(cribs.divisors(len(t)))
 def unscramble(text, order):
     return cribs.unpick(text, cribs.columnar_order(len(text), order))
-best = max(permutations(range(5)), key=lambda o: cribs.contacts(unscramble(t, o)))
+best = max(permutations(range(5)),
+           key=lambda o: cribs.contacts(unscramble(t, o)))
 print(best, unscramble(t, best))
 ```
 

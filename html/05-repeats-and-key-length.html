@@ -640,11 +640,13 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a hr
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> where(text, piece):</span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Every position where piece starts in text (counting from 0).&quot;&quot;&quot;</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [i <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(text)) <span class="cf">if</span> text[i:i <span class="op">+</span> <span class="bu">len</span>(piece)] <span class="op">==</span> piece]</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> repeats(text, n<span class="op">=</span><span class="dv">3</span>):</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Each run of n letters seen more than once, with where it starts.&quot;&quot;&quot;</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {g: where(text, g) <span class="cf">for</span> g, c <span class="kw">in</span> Counter(ngrams(text, n)).items() <span class="cf">if</span> c <span class="op">&gt;</span> <span class="dv">1</span>}</span></code></pre></div>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="bu">len</span>(piece)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [i <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(text)) <span class="cf">if</span> text[i:i <span class="op">+</span> n] <span class="op">==</span> piece]</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> repeats(text, n<span class="op">=</span><span class="dv">3</span>):</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Every n-letter run seen more than once, with where it starts.&quot;&quot;&quot;</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    counts <span class="op">=</span> Counter(ngrams(text, n))</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {g: where(text, g) <span class="cf">for</span> g, c <span class="kw">in</span> counts.items() <span class="cf">if</span> c <span class="op">&gt;</span> <span class="dv">1</span>}</span></code></pre></div>
 <p><code>where</code> slides along the text and keeps every position
 where <code>piece</code> starts. <code>repeats</code> uses a
 <strong>dictionary comprehension</strong>: a comprehension that builds a
@@ -665,7 +667,8 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a hr
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> factor_table(gaps, largest<span class="op">=</span><span class="dv">12</span>):</span>
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;For each d from 2 to largest, how many of the gaps d divides.&quot;&quot;&quot;</span></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {d: <span class="bu">sum</span>(g <span class="op">%</span> d <span class="op">==</span> <span class="dv">0</span> <span class="cf">for</span> g <span class="kw">in</span> gaps) <span class="cf">for</span> d <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, largest <span class="op">+</span> <span class="dv">1</span>)}</span></code></pre></div>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {d: <span class="bu">sum</span>(g <span class="op">%</span> d <span class="op">==</span> <span class="dv">0</span> <span class="cf">for</span> g <span class="kw">in</span> gaps)</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> d <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, largest <span class="op">+</span> <span class="dv">1</span>)}</span></code></pre></div>
 <p><code>gaps</code> takes each list of places and subtracts neighbors:
 <code>zip(places, places[1:])</code> pairs each place with the next one.
 <code>factor_table</code> is Step 2’s table, turned on its side: for
@@ -675,8 +678,8 @@ each <code>d</code> from 2 to 12, <code>sum</code> counts the gaps that
 class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> best_shift, columns, to_letter</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> find_key(text, n):</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;A Vigenère key of length n: each column solved as a Caesar cipher.&quot;&quot;&quot;</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(to_letter(best_shift(col)) <span class="cf">for</span> col <span class="kw">in</span> columns(text, n))</span></code></pre></div>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;A Vigenère key of length n: each column solved as a Caesar.&quot;&quot;&quot;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(to_letter(best_shift(c)) <span class="cf">for</span> c <span class="kw">in</span> columns(text, n))</span></code></pre></div>
 <p>Steps 3 and 4 in one line: cut the text into <code>n</code> columns,
 solve each one as a Caesar with Guide 02’s <code>best_shift</code>, and
 turn the shifts into key letters.</p>
@@ -685,15 +688,17 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a hr
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> shift, to_letter, to_number</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> beaufort(text, key):</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Beaufort: key minus letter. The same function encrypts and decrypts.&quot;&quot;&quot;</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(to_letter(to_number(k) <span class="op">-</span> to_number(ch)) <span class="cf">for</span> ch, k <span class="kw">in</span> <span class="bu">zip</span>(text, cycle(key)))</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> autokey_decrypt(text, primer):</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Undo vigenere(plain, primer + plain): the key grows from the message itself.&quot;&quot;&quot;</span></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    plain <span class="op">=</span> <span class="st">&quot;&quot;</span></span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> ch <span class="kw">in</span> text:</span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>        plain <span class="op">+=</span> shift(ch, <span class="op">-</span>to_number((primer <span class="op">+</span> plain)[<span class="bu">len</span>(plain)]))</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> plain</span></code></pre></div>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Beaufort: key minus letter, which both encrypts and decrypts.&quot;&quot;&quot;</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    pairs <span class="op">=</span> <span class="bu">zip</span>(text, cycle(key))</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(to_letter(to_number(k) <span class="op">-</span> to_number(ch))</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>                   <span class="cf">for</span> ch, k <span class="kw">in</span> pairs)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> autokey_decrypt(text, primer):</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Undo autokey: the key is primer + plain, the message itself.&quot;&quot;&quot;</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    plain <span class="op">=</span> <span class="st">&quot;&quot;</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> ch <span class="kw">in</span> text:</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>        plain <span class="op">+=</span> shift(ch, <span class="op">-</span>to_number((primer <span class="op">+</span> plain)[<span class="bu">len</span>(plain)]))</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> plain</span></code></pre></div>
 <p><code>beaufort</code> is key minus letter, so one call both encrypts
 and decrypts. <code>autokey_decrypt</code> cannot be a one-liner,
 because each key letter is a plain letter it has only just found. So a
@@ -706,17 +711,19 @@ of numbers, and the star spreads the list of gaps into it:</p>
 class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> gcd</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> cribs.letters(<span class="st">&quot;&quot;&quot;NVMWS IBKBK KSMUU LRPBK VLTIC IQQMX IVUDV EOUBK KPBDX WNINR</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="st">XVNSX JBKKT BKPIX SNKPH UPEDQ ORXPK PHXMW VZDTH UYMUO ZFITH</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="st">GHTKW WNIDR DHOJU YMSGX IZAIR SPUMG CEJKI WZLFF TGSMM CCQZM</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="st">MUIZT EOUBK KRGFT OUAUY MUOZF IVRXX IUWQU XMZOK ZXIVT DSTVE</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="st">BLRCP LZHGG IKPHI EWV&quot;&quot;&quot;</span>)</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> run, places <span class="kw">in</span> cribs.repeats(v).items():</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(run, places)</span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> cribs.gaps(v)</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(g, gcd(<span class="op">*</span>g))</span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.factor_table(g))</span></code></pre></div>
-<pre class="text"><code>BKK [8, 38, 56, 158]
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> cribs.letters(<span class="st">&quot;&quot;&quot;</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="st">NVMWS IBKBK KSMUU LRPBK VLTIC IQQMX IVUDV EOUBK KPBDX WNINR</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="st">XVNSX JBKKT BKPIX SNKPH UPEDQ ORXPK PHXMW VZDTH UYMUO ZFITH</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="st">GHTKW WNIDR DHOJU YMSGX IZAIR SPUMG CEJKI WZLFF TGSMM CCQZM</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="st">MUIZT EOUBK KRGFT OUAUY MUOZF IVRXX IUWQU XMZOK ZXIVT DSTVE</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="st">BLRCP LZHGG IKPHI EWV&quot;&quot;&quot;</span>)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> run, places <span class="kw">in</span> cribs.repeats(v).items():</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(run, places)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> cribs.gaps(v)</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="op">*</span>g)</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(gcd(<span class="op">*</span>g))</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.factor_table(g))</span></code></pre></div>
+<pre class="output"><code>BKK [8, 38, 56, 158]
 XIV [29, 191]
 EOU [35, 155]
 OUB [36, 156]
@@ -729,7 +736,8 @@ MUO [92, 170]
 UOZ [93, 171]
 OZF [94, 172]
 ZFI [95, 173]
-[30, 18, 102, 162, 120, 120, 120, 60, 12, 132, 24, 54, 78, 78, 78, 78, 78] 6
+30 18 102 162 120 120 120 60 12 132 24 54 78 78 78 78 78
+6
 {2: 17, 3: 17, 4: 7, 5: 5, 6: 17, 7: 0, 8: 4, 9: 3, 10: 5, 11: 1, 12: 7}</code></pre>
 <p>The code counts every run of three letters, so it sees the long
 repeats in pieces. <code>EOUBK</code> shows up as three repeats,
@@ -743,7 +751,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a h
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>key <span class="op">=</span> cribs.find_key(v, <span class="dv">6</span>)</span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(key, cribs.vigenere_decrypt(v, key)[:<span class="dv">60</span>])</span></code></pre></div>
-<pre class="text"><code>BRIDGE MEETMEATTHEOLDMILLATNINEBRINGTHEMAPANDTHELAMPTHEMAPSHOWSTHEP</code></pre>
+<pre class="output"><code>BRIDGE MEETMEATTHEOLDMILLATNINEBRINGTHEMAPANDTHELAMPTHEMAPSHOWSTHEP</code></pre>
 <p><code>BRIDGE</code>, and the meeting at the old mill.</p>
 <p><strong>Cryptography corner.</strong> Make the Beaufort and autokey
 versions from the plaintext. Autokey encryption needs no new function:
@@ -759,12 +767,16 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a h
 <span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> cribs.vigenere(plain, <span class="st">&quot;BRIDGE&quot;</span> <span class="op">+</span> plain)</span>
 <span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> [v, b, a]:</span>
 <span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    g <span class="op">=</span> cribs.gaps(t)</span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="bu">len</span>(g), gcd(<span class="op">*</span>g), cribs.factor_table(g))</span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.find_key(b, <span class="dv">6</span>), cribs.beaufort(b, <span class="st">&quot;BRIDGE&quot;</span>)[:<span class="dv">30</span>])</span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.autokey_decrypt(a, <span class="st">&quot;BRIDGE&quot;</span>)[:<span class="dv">30</span>])</span></code></pre></div>
-<pre class="text"><code>17 6 {2: 17, 3: 17, 4: 7, 5: 5, 6: 17, 7: 0, 8: 4, 9: 3, 10: 5, 11: 1, 12: 7}
-21 1 {2: 19, 3: 17, 4: 8, 5: 6, 6: 17, 7: 1, 8: 5, 9: 3, 10: 5, 11: 1, 12: 7}
-8 1 {2: 4, 3: 3, 4: 2, 5: 0, 6: 1, 7: 1, 8: 2, 9: 1, 10: 0, 11: 0, 12: 0}
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="bu">len</span>(g), gcd(<span class="op">*</span>g))</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(cribs.factor_table(g))</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.find_key(b, <span class="dv">6</span>), cribs.beaufort(b, <span class="st">&quot;BRIDGE&quot;</span>)[:<span class="dv">30</span>])</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.autokey_decrypt(a, <span class="st">&quot;BRIDGE&quot;</span>)[:<span class="dv">30</span>])</span></code></pre></div>
+<pre class="output"><code>17 6
+{2: 17, 3: 17, 4: 7, 5: 5, 6: 17, 7: 0, 8: 4, 9: 3, 10: 5, 11: 1, 12: 7}
+21 1
+{2: 19, 3: 17, 4: 8, 5: 6, 6: 17, 7: 1, 8: 5, 9: 3, 10: 5, 11: 1, 12: 7}
+8 1
+{2: 4, 3: 3, 4: 2, 5: 0, 6: 1, 7: 1, 8: 2, 9: 1, 10: 0, 11: 0, 12: 0}
 MVTSNI MEETMEATTHEOLDMILLATNINEBRINGT
 MEETMEATTHEOLDMILLATNINEBRINGT</code></pre>
 <p><code>b</code> and <code>a</code> are exactly the Beaufort and

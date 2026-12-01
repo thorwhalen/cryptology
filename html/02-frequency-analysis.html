@@ -689,13 +689,16 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a hr
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># How often each letter turns up in English, as a share of all letters.</span></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>ENGLISH <span class="op">=</span> <span class="bu">dict</span>(<span class="bu">zip</span>(ALPHABET, [</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.082</span>, <span class="fl">0.015</span>, <span class="fl">0.028</span>, <span class="fl">0.043</span>, <span class="fl">0.127</span>, <span class="fl">0.022</span>, <span class="fl">0.020</span>, <span class="fl">0.061</span>, <span class="fl">0.070</span>, <span class="fl">0.0015</span>, <span class="fl">0.0077</span>, <span class="fl">0.040</span>, <span class="fl">0.024</span>,</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.067</span>, <span class="fl">0.075</span>, <span class="fl">0.019</span>, <span class="fl">0.00095</span>, <span class="fl">0.060</span>, <span class="fl">0.063</span>, <span class="fl">0.091</span>, <span class="fl">0.028</span>, <span class="fl">0.0098</span>, <span class="fl">0.024</span>, <span class="fl">0.0015</span>, <span class="fl">0.020</span>, <span class="fl">0.00074</span>]))</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> chi_squared(text):</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;How far text&#39;s letter counts are from English&#39;s: low means English.&quot;&quot;&quot;</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    n, counts <span class="op">=</span> <span class="bu">len</span>(text), Counter(text)</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sum</span>((counts[ch] <span class="op">-</span> n <span class="op">*</span> p) <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> (n <span class="op">*</span> p) <span class="cf">for</span> ch, p <span class="kw">in</span> ENGLISH.items())</span></code></pre></div>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.082</span>, <span class="fl">0.015</span>, <span class="fl">0.028</span>, <span class="fl">0.043</span>, <span class="fl">0.127</span>, <span class="fl">0.022</span>, <span class="fl">0.020</span>,  <span class="co"># A to G</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.061</span>, <span class="fl">0.070</span>, <span class="fl">0.0015</span>, <span class="fl">0.0077</span>, <span class="fl">0.040</span>, <span class="fl">0.024</span>, <span class="fl">0.067</span>,  <span class="co"># H to N</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.075</span>, <span class="fl">0.019</span>, <span class="fl">0.00095</span>, <span class="fl">0.060</span>, <span class="fl">0.063</span>, <span class="fl">0.091</span>, <span class="fl">0.028</span>,  <span class="co"># O to U</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.0098</span>, <span class="fl">0.024</span>, <span class="fl">0.0015</span>, <span class="fl">0.020</span>, <span class="fl">0.00074</span>]))  <span class="co"># V to Z</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> chi_squared(text):</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;How unlike English the letter counts are: low means English.&quot;&quot;&quot;</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    n, counts <span class="op">=</span> <span class="bu">len</span>(text), Counter(text)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sum</span>((counts[ch] <span class="op">-</span> n <span class="op">*</span> p) <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> (n <span class="op">*</span> p)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>               <span class="cf">for</span> ch, p <span class="kw">in</span> ENGLISH.items())</span></code></pre></div>
 <p><code>ENGLISH</code> is the bar chart at the top of this guide as a
 dictionary: each letter and its share of English (E is 0.127).
 <code>zip</code> pairs each letter of the alphabet with its number, and
@@ -723,7 +726,7 @@ text back by <code>k</code> and take its chi-squared.</p>
 class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> Counter</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> substitute(text, old, new):</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;text with each letter of old swapped for the letter of new in the same place.&quot;&quot;&quot;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Each letter of old swapped for the letter of new in its place.&quot;&quot;&quot;</span></span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> text.translate(<span class="bu">str</span>.maketrans(old, new))</span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> by_frequency(text):</span>
@@ -740,15 +743,19 @@ letters, commonest first: al-Kindi’s first step.</p>
 <div class="sourceCode" id="cb6"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> cribs.letters(<span class="st">&quot;&quot;&quot;PGPCJ XZCYT YRESP MLVPC ZYZFC DECPP EDPWW DESPQ TCDEW ZLQZQ</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="st">ESPOL JEZLW LCRPM WLNVN CZHES PNCZH HLTED ZYESP HTYOZ HDTWW</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="st">LYOAL JDHTE SLDST YJMFE EZYES LETEQ ZFYOD ZXPHS PCPTY ESPEZ</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="st">HY&quot;&quot;&quot;</span>)</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> cribs.best_shift(t)</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(k, <span class="bu">round</span>(cribs.chi_squared(cribs.caesar(t, <span class="op">-</span>k)), <span class="dv">1</span>))</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.caesar(t, <span class="op">-</span>k))</span></code></pre></div>
-<pre class="text"><code>11 14.6
-EVERYMORNINGTHEBAKERONOURSTREETSELLSTHEFIRSTLOAFOFTHEDAYTOALARGEBLACKCROWTHECROWWAITSONTHEWINDOWSILLANDPAYSWITHASHINYBUTTONTHATITFOUNDSOMEWHEREINTHETOWN</code></pre>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> cribs.letters(<span class="st">&quot;&quot;&quot;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="st">PGPCJ XZCYT YRESP MLVPC ZYZFC DECPP EDPWW DESPQ TCDEW ZLQZQ</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="st">ESPOL JEZLW LCRPM WLNVN CZHES PNCZH HLTED ZYESP HTYOZ HDTWW</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="st">LYOAL JDHTE SLDST YJMFE EZYES LETEQ ZFYOD ZXPHS PCPTY ESPEZ</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="st">HY&quot;&quot;&quot;</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> cribs.best_shift(t)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(k, <span class="bu">round</span>(cribs.chi_squared(cribs.caesar(t, <span class="op">-</span>k)), <span class="dv">1</span>))</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> line <span class="kw">in</span> cribs.chunks(cribs.caesar(t, <span class="op">-</span>k), <span class="dv">60</span>):</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(line)</span></code></pre></div>
+<pre class="output"><code>11 14.6
+EVERYMORNINGTHEBAKERONOURSTREETSELLSTHEFIRSTLOAFOFTHEDAYTOAL
+ARGEBLACKCROWTHECROWWAITSONTHEWINDOWSILLANDPAYSWITHASHINYBUT
+TONTHATITFOUNDSOMEWHEREINTHETOWN</code></pre>
 <p>Shift 11, chi-squared 14.6: the numbers you worked out by hand, and
 the crow with its shiny button.</p>
 <p>Worked example 2 keeps its spaces, so <code>substitute</code> works
@@ -770,7 +777,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a hr
 <span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(order)</span>
 <span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.substitute(s, order[:<span class="dv">6</span>], <span class="st">&quot;etaoin&quot;</span>)[:<span class="dv">125</span>])</span>
 <span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.substitute(s, <span class="st">&quot;VKFSEMZUW&quot;</span>, <span class="st">&quot;theainwsd&quot;</span>)[:<span class="dv">125</span>])</span></code></pre></div>
-<pre class="text"><code>FVSKMEPIWTUZOXANJHQCRYLBD
+<pre class="output"><code>FVSKMEPIWTUZOXANJHQCRYLBD
 nt ZaU a OPIW aiW RXnet inAot Zoei toe PIW OIPOH ni toe tPZeT
 UtPQQeW at eBaOtIC inie. iPNPWC ni toe YnIIaAe OPXIW TeJeJNeT a
 it was a OPId and RXiet niAht when the PId OIPOH in the tPweT
@@ -791,7 +798,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a h
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>cipher <span class="op">=</span> <span class="st">&quot;SNOWFLAKEGHIJMPQRTUVXYZBCD&quot;</span></span>
 <span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.substitute(s, cipher, plain)[:<span class="dv">125</span>])</span>
 <span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.substitute(<span class="st">&quot;meet me at noon&quot;</span>, plain, cipher))</span></code></pre></div>
-<pre class="text"><code>it was a cold and quiet night when the old clock in the tower
+<pre class="output"><code>it was a cold and quiet night when the old clock in the tower
 stopped at exactly nine. nobody in the village could remember a
 JFFV JF SV MPPM</code></pre>
 <p><strong>Your turn:</strong> how few letters does

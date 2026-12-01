@@ -608,8 +608,8 @@ below.</p>
 <div class="in-app elsewhere">
 <p><strong>Tools from elsewhere</strong></p>
 <ul>
-<li><code>chi_squared</code>: How far text’s letter counts are from
-English’s: low means English. <a
+<li><code>chi_squared</code>: How unlike English the letter counts are:
+low means English. <a
 href="https://apps.thorwhalen.com/cryptology/#/guides/02-frequency-analysis">Guide
 02, With Python</a></li>
 <li>Everything else comes from <a
@@ -629,7 +629,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a hr
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(to_letter(a <span class="op">*</span> to_number(ch) <span class="op">+</span> b) <span class="cf">for</span> ch <span class="kw">in</span> text)</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> affine_decrypt(text, a, b):</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Undo affine(text, a, b): itself an affine cipher, with a&#39;s inverse.&quot;&quot;&quot;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Undo affine(text, a, b): an affine cipher with a&#39;s inverse.&quot;&quot;&quot;</span></span>
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    inv <span class="op">=</span> <span class="bu">pow</span>(a, <span class="op">-</span><span class="dv">1</span>, <span class="dv">26</span>)</span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> affine(text, inv, <span class="op">-</span>inv <span class="op">*</span> b)</span></code></pre></div>
 <p><code>affine</code> is the rule
@@ -656,7 +656,8 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a hr
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> affine_keys():</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;All 312 affine keys (a, b): a must share no factor with 26.&quot;&quot;&quot;</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [(a, b) <span class="cf">for</span> a, b <span class="kw">in</span> product(<span class="bu">range</span>(<span class="dv">26</span>), repeat<span class="op">=</span><span class="dv">2</span>) <span class="cf">if</span> gcd(a, <span class="dv">26</span>) <span class="op">==</span> <span class="dv">1</span>]</span></code></pre></div>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    pairs <span class="op">=</span> product(<span class="bu">range</span>(<span class="dv">26</span>), repeat<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [(a, b) <span class="cf">for</span> a, b <span class="kw">in</span> pairs <span class="cf">if</span> gcd(a, <span class="dv">26</span>) <span class="op">==</span> <span class="dv">1</span>]</span></code></pre></div>
 <p>Two more tools. <code>gcd(a, 26)</code> is the greatest common
 divisor of <code>a</code> and 26, which is 1 exactly when <code>a</code>
 is allowed. <code>product(range(26), repeat=2)</code> hands out every
@@ -674,7 +675,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a hr
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">26</span>):</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(k, cribs.caesar(<span class="st">&quot;DVVKDVSPKYVFCUDZCC&quot;</span>, <span class="op">-</span>k))</span></code></pre></div>
-<pre class="text"><code>0 DVVKDVSPKYVFCUDZCC
+<pre class="output"><code>0 DVVKDVSPKYVFCUDZCC
 1 CUUJCUROJXUEBTCYBB
 2 BTTIBTQNIWTDASBXAA
 3 ASSHASPMHVSCZRAWZZ
@@ -707,15 +708,19 @@ Guide 02, then the two-letter attack as a filter:</p>
 <div class="sourceCode" id="cb6"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> cribs.letters(<span class="st">&quot;&quot;&quot;HFYWY CLYHI YYHQT UQWWY HJELH YTHET QUFHG HHFYY GWHUG HYRLQ</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="st">TUHFY XYHHY LHFYH ELCFG TNHFY WHLYY HIGPG TNHYX XTERE NKOFY</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="st">LYOYG LYUEQ TU&quot;&quot;&quot;</span>)</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(cribs.affine_keys()))</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>best <span class="op">=</span> <span class="bu">min</span>(cribs.affine_keys(), key<span class="op">=</span><span class="kw">lambda</span> k: cribs.chi_squared(cribs.affine_decrypt(t, <span class="op">*</span>k)))</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(best, cribs.affine_decrypt(t, <span class="op">*</span>best))</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([k <span class="cf">for</span> k <span class="kw">in</span> cribs.affine_keys() <span class="cf">if</span> cribs.affine(<span class="st">&quot;ET&quot;</span>, <span class="op">*</span>k) <span class="op">==</span> <span class="st">&quot;YH&quot;</span>])</span></code></pre></div>
-<pre class="text"><code>312
-(11, 6) THESECRETMEETINGISSETFORTENTONIGHTATTHEEASTGATEBRINGTHELETTERTHETORCHANDTHESTREETMAPANDTELLNOBODYWHEREWEAREGOING
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> cribs.letters(<span class="st">&quot;&quot;&quot;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="st">HFYWY CLYHI YYHQT UQWWY HJELH YTHET QUFHG HHFYY GWHUG HYRLQ</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="st">TUHFY XYHHY LHFYH ELCFG TNHFY WHLYY HIGPG TNHYX XTERE NKOFY</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="st">LYOYG LYUEQ TU&quot;&quot;&quot;</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>keys <span class="op">=</span> cribs.affine_keys()</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(keys))</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> score(key):</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> cribs.chi_squared(cribs.affine_decrypt(t, <span class="op">*</span>key))</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>best <span class="op">=</span> <span class="bu">min</span>(keys, key<span class="op">=</span>score)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(best, cribs.affine_decrypt(t, <span class="op">*</span>best)[:<span class="dv">60</span>])</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([k <span class="cf">for</span> k <span class="kw">in</span> keys <span class="cf">if</span> cribs.affine(<span class="st">&quot;ET&quot;</span>, <span class="op">*</span>k) <span class="op">==</span> <span class="st">&quot;YH&quot;</span>])</span></code></pre></div>
+<pre class="output"><code>312
+(11, 6) THESECRETMEETINGISSETFORTENTONIGHTATTHEEASTGATEBRINGTHELETTE
 [(11, 6)]</code></pre>
 <p>The brute force scores all 312 keys, and the lowest score is (11, 6):
 the key you found with two equations. The last line turns the
@@ -728,8 +733,9 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a hr
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> factorial</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(factorial(<span class="dv">26</span>))</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(factorial(<span class="dv">26</span>) <span class="op">//</span> <span class="dv">10</span><span class="op">**</span><span class="dv">9</span> <span class="op">//</span> <span class="dv">3600</span> <span class="op">//</span> <span class="dv">24</span> <span class="op">//</span> <span class="dv">365</span>, <span class="st">&quot;years at a billion keys a second&quot;</span>)</span></code></pre></div>
-<pre class="text"><code>403291461126605635584000000
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>years <span class="op">=</span> factorial(<span class="dv">26</span>) <span class="op">//</span> <span class="dv">10</span><span class="op">**</span><span class="dv">9</span> <span class="op">//</span> <span class="dv">3600</span> <span class="op">//</span> <span class="dv">24</span> <span class="op">//</span> <span class="dv">365</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(years, <span class="st">&quot;years at a billion keys a second&quot;</span>)</span></code></pre></div>
+<pre class="output"><code>403291461126605635584000000
 12788288341 years at a billion keys a second</code></pre>
 <p>That is the 27-digit number from the big idea, and the 12.8 billion
 years. <code>factorial</code> counts the keys; it cannot try them.</p>

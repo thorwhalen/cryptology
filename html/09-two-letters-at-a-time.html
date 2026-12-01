@@ -612,8 +612,8 @@ below.</p>
 letter twice. <a
 href="https://apps.thorwhalen.com/cryptology/#/guides/01-reading-the-clues">Guide
 01, With Python</a></li>
-<li><code>ioc</code>: The index of coincidence: the chance two letters
-picked at random match. <a
+<li><code>ioc</code>: Index of coincidence: the chance two random
+letters match. <a
 href="https://apps.thorwhalen.com/cryptology/#/guides/01-reading-the-clues">Guide
 01, With Python</a></li>
 <li><code>itertools.product</code>: every combination: every pair of
@@ -637,12 +637,15 @@ so no grid is needed.</p>
 class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> ALPHABET</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> square(keyword<span class="op">=</span><span class="st">&quot;&quot;</span>):</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;A 5x5 square as 25 letters: the keyword&#39;s letters once, then the rest; no J.&quot;&quot;&quot;</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(<span class="bu">dict</span>.fromkeys((keyword <span class="op">+</span> ALPHABET).replace(<span class="st">&quot;J&quot;</span>, <span class="st">&quot;I&quot;</span>)))</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> polybius(text, sq<span class="op">=</span>square()):</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Each letter as its row and column in the square, 1 to 5.&quot;&quot;&quot;</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot; &quot;</span>.join(<span class="bu">str</span>(sq.index(ch) <span class="op">//</span> <span class="dv">5</span> <span class="op">+</span> <span class="dv">1</span>) <span class="op">+</span> <span class="bu">str</span>(sq.index(ch) <span class="op">%</span> <span class="dv">5</span> <span class="op">+</span> <span class="dv">1</span>) <span class="cf">for</span> ch <span class="kw">in</span> text)</span></code></pre></div>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;A 5x5 square as 25 letters: the keyword, then the rest; no J.&quot;&quot;&quot;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    text <span class="op">=</span> (keyword <span class="op">+</span> ALPHABET).replace(<span class="st">&quot;J&quot;</span>, <span class="st">&quot;I&quot;</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(<span class="bu">dict</span>.fromkeys(text))</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> polybius(text, sq<span class="op">=</span>square()):</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Each letter as its row and column in the square, 1 to 5.&quot;&quot;&quot;</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    rows <span class="op">=</span> [sq.index(ch) <span class="op">//</span> <span class="dv">5</span> <span class="op">+</span> <span class="dv">1</span> <span class="cf">for</span> ch <span class="kw">in</span> text]</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    cols <span class="op">=</span> [sq.index(ch) <span class="op">%</span> <span class="dv">5</span> <span class="op">+</span> <span class="dv">1</span> <span class="cf">for</span> ch <span class="kw">in</span> text]</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot; &quot;</span>.join(<span class="bu">str</span>(r) <span class="op">+</span> <span class="bu">str</span>(c) <span class="cf">for</span> r, c <span class="kw">in</span> <span class="bu">zip</span>(rows, cols))</span></code></pre></div>
 <p><code>square</code> writes the keyword and then the whole alphabet,
 turns J into I, and lets <code>dict.fromkeys</code> (Guide 06) cross out
 every repeat. <code>polybius</code> needs one new tool:
@@ -650,12 +653,12 @@ every repeat. <code>polybius</code> needs one new tool:
 so two digits can be glued together with <code>+</code>.</p>
 <div class="sourceCode" id="cb5"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> row_col(letter, sq):</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Where letter sits in the square: (row, column), counting from 0.&quot;&quot;&quot;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Where letter is in the square: (row, column), counting from 0.&quot;&quot;&quot;</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    i <span class="op">=</span> sq.index(letter)</span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> i <span class="op">//</span> <span class="dv">5</span>, i <span class="op">%</span> <span class="dv">5</span></span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cell(row, col, sq):</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The letter at (row, col) of the square, wrapping round at the edges.&quot;&quot;&quot;</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The letter at (row, col) of the square, wrapping at the edges.&quot;&quot;&quot;</span></span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> sq[row <span class="op">%</span> <span class="dv">5</span> <span class="op">*</span> <span class="dv">5</span> <span class="op">+</span> col <span class="op">%</span> <span class="dv">5</span>]</span></code></pre></div>
 <p><code>row_col</code> finds a letter’s address in the square.
 <code>cell</code> goes the other way, and its <code>% 5</code> wraps
@@ -664,7 +667,7 @@ round the edges for free.</p>
 class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> cell, row_col</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> playfair_pair(a, b, sq, step<span class="op">=</span><span class="dv">1</span>):</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;One pair through Playfair&#39;s three rules: step 1 encrypts, -1 decrypts.&quot;&quot;&quot;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;A pair through Playfair&#39;s rules: step 1 encrypts, -1 decrypts.&quot;&quot;&quot;</span></span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    (ra, ca), (rb, cb) <span class="op">=</span> row_col(a, sq), row_col(b, sq)</span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> ra <span class="op">==</span> rb:</span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> cell(ra, ca <span class="op">+</span> step, sq) <span class="op">+</span> cell(rb, cb <span class="op">+</span> step, sq)</span>
@@ -674,7 +677,8 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a hr
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> playfair(text, sq, step<span class="op">=</span><span class="dv">1</span>):</span>
 <span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Playfair on a whole text, pair by pair: step=-1 decrypts.&quot;&quot;&quot;</span></span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(playfair_pair(a, b, sq, step) <span class="cf">for</span> a, b <span class="kw">in</span> <span class="bu">zip</span>(text[::<span class="dv">2</span>], text[<span class="dv">1</span>::<span class="dv">2</span>]))</span></code></pre></div>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    pairs <span class="op">=</span> <span class="bu">zip</span>(text[::<span class="dv">2</span>], text[<span class="dv">1</span>::<span class="dv">2</span>])</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(playfair_pair(a, b, sq, step) <span class="cf">for</span> a, b <span class="kw">in</span> pairs)</span></code></pre></div>
 <p><code>playfair_pair</code> is the guide’s three rules, in order: same
 row, move along the row; same column, move down the column; otherwise
 the rectangle, which swaps the two columns. With <code>step=-1</code> it
@@ -685,7 +689,7 @@ moves left and up instead, so the same function decrypts.
 class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> letters</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> playfair_ready(text):</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Letters only, J as I, an X between doubled letters in a pair, an X to make it even.&quot;&quot;&quot;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Letters only, J as I, X splitting doubles, X to make it even.&quot;&quot;&quot;</span></span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    out <span class="op">=</span> <span class="st">&quot;&quot;</span></span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> ch <span class="kw">in</span> letters(text).replace(<span class="st">&quot;J&quot;</span>, <span class="st">&quot;I&quot;</span>):</span>
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">len</span>(out) <span class="op">%</span> <span class="dv">2</span> <span class="op">==</span> <span class="dv">1</span> <span class="kw">and</span> out[<span class="op">-</span><span class="dv">1</span>] <span class="op">==</span> ch:</span>
@@ -702,13 +706,15 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a hr
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The 2x2 Hill cipher with key (a, b, c, d), pair by pair.&quot;&quot;&quot;</span></span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    a, b, c, d <span class="op">=</span> key</span>
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    xs <span class="op">=</span> <span class="bu">list</span>(<span class="bu">map</span>(to_number, text))</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(to_letter(a <span class="op">*</span> x <span class="op">+</span> b <span class="op">*</span> y) <span class="op">+</span> to_letter(c <span class="op">*</span> x <span class="op">+</span> d <span class="op">*</span> y) <span class="cf">for</span> x, y <span class="kw">in</span> <span class="bu">zip</span>(xs[::<span class="dv">2</span>], xs[<span class="dv">1</span>::<span class="dv">2</span>]))</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> hill_inverse(key):</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The key that undoes hill(text, key).&quot;&quot;&quot;</span></span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    a, b, c, d <span class="op">=</span> key</span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> <span class="bu">pow</span>(a <span class="op">*</span> d <span class="op">-</span> b <span class="op">*</span> c, <span class="op">-</span><span class="dv">1</span>, <span class="dv">26</span>)</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (r <span class="op">*</span> d <span class="op">%</span> <span class="dv">26</span>, <span class="op">-</span>r <span class="op">*</span> b <span class="op">%</span> <span class="dv">26</span>, <span class="op">-</span>r <span class="op">*</span> c <span class="op">%</span> <span class="dv">26</span>, r <span class="op">*</span> a <span class="op">%</span> <span class="dv">26</span>)</span></code></pre></div>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    pairs <span class="op">=</span> <span class="bu">zip</span>(xs[::<span class="dv">2</span>], xs[<span class="dv">1</span>::<span class="dv">2</span>])</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(to_letter(a <span class="op">*</span> x <span class="op">+</span> b <span class="op">*</span> y) <span class="op">+</span> to_letter(c <span class="op">*</span> x <span class="op">+</span> d <span class="op">*</span> y)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>                   <span class="cf">for</span> x, y <span class="kw">in</span> pairs)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> hill_inverse(key):</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The key that undoes hill(text, key).&quot;&quot;&quot;</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    a, b, c, d <span class="op">=</span> key</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> <span class="bu">pow</span>(a <span class="op">*</span> d <span class="op">-</span> b <span class="op">*</span> c, <span class="op">-</span><span class="dv">1</span>, <span class="dv">26</span>)</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (r <span class="op">*</span> d <span class="op">%</span> <span class="dv">26</span>, <span class="op">-</span>r <span class="op">*</span> b <span class="op">%</span> <span class="dv">26</span>, <span class="op">-</span>r <span class="op">*</span> c <span class="op">%</span> <span class="dv">26</span>, r <span class="op">*</span> a <span class="op">%</span> <span class="dv">26</span>)</span></code></pre></div>
 <p><code>hill</code> turns the text into numbers and multiplies each
 pair by the key’s two rows, as in “Matrices: rows times columns”.
 <code>hill_inverse</code> is the undo matrix of Step 6: swap
@@ -727,7 +733,8 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a hr
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> hill_crib(plain, cipher):</span>
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Every Hill key that turns the 4-letter crib plain into cipher.&quot;&quot;&quot;</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [k <span class="cf">for</span> k <span class="kw">in</span> product(<span class="bu">range</span>(<span class="dv">26</span>), repeat<span class="op">=</span><span class="dv">4</span>) <span class="cf">if</span> hill(plain, k) <span class="op">==</span> cipher]</span></code></pre></div>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    keys <span class="op">=</span> product(<span class="bu">range</span>(<span class="dv">26</span>), repeat<span class="op">=</span><span class="dv">4</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [k <span class="cf">for</span> k <span class="kw">in</span> keys <span class="cf">if</span> hill(plain, k) <span class="op">==</span> cipher]</span></code></pre></div>
 <p><code>hill_crib</code> solves no equations at all. It tries all
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>26</mn><mn>4</mn></msup><mo>=</mo><mn>456</mn><mo>,</mo><mn>976</mn></mrow><annotation encoding="application/x-tex">26^4 = 456{,}976</annotation></semantics></math>
 keys and keeps those that turn the crib into the ciphertext: brute
@@ -743,7 +750,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a h
 <span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.grouped(c, <span class="dv">2</span>))</span>
 <span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.playfair(c, sq, <span class="op">-</span><span class="dv">1</span>))</span>
 <span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.polybius(<span class="st">&quot;HELLO&quot;</span>))</span></code></pre></div>
-<pre class="text"><code>L A N T E
+<pre class="output"><code>L A N T E
 R B C D F
 G H I K M
 O P Q S U
@@ -758,12 +765,13 @@ HELLO is 23 15 31 31 34 again.</p>
 <p>Now the Hill message. First its tells, then the crib DEAR:</p>
 <div class="sourceCode" id="cb12"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> cribs.letters(<span class="st">&quot;VL GZ WS UD NQ PB XV DH VF GZ YL MP VL ZL BP MP QV PB UP IK UT MS AP&quot;</span>)</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(t), cribs.doubled_pairs(t), <span class="bu">round</span>(cribs.ioc(t), <span class="dv">3</span>))</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>key <span class="op">=</span> cribs.hill_crib(<span class="st">&quot;DEAR&quot;</span>, <span class="st">&quot;VLGZ&quot;</span>)[<span class="dv">0</span>]</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(key, cribs.hill_inverse(key))</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.hill(t, cribs.hill_inverse(key)))</span></code></pre></div>
-<pre class="text"><code>46 0 0.051
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> cribs.letters(<span class="st">&quot;&quot;&quot;VL GZ WS UD NQ PB XV DH VF GZ YL MP</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="st">VL ZL BP MP QV PB UP IK UT MS AP&quot;&quot;&quot;</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(t), cribs.doubled_pairs(t), <span class="bu">round</span>(cribs.ioc(t), <span class="dv">3</span>))</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>key <span class="op">=</span> cribs.hill_crib(<span class="st">&quot;DEAR&quot;</span>, <span class="st">&quot;VLGZ&quot;</span>)[<span class="dv">0</span>]</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(key, cribs.hill_inverse(key))</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.hill(t, cribs.hill_inverse(key)))</span></code></pre></div>
+<pre class="output"><code>46 0 0.051
 (5, 8, 17, 3) (9, 2, 1, 15)
 DEARAGENTTHEPAPERSAREHIDDENINSIDETHECLOCKTOWER</code></pre>
 <p>The length is even and the IoC is well below English’s 0.067. The
@@ -783,9 +791,11 @@ instead of 456,976:</p>
 <div class="sourceCode" id="cb14"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> itertools <span class="im">import</span> product</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([(a, b) <span class="cf">for</span> a, b <span class="kw">in</span> product(<span class="bu">range</span>(<span class="dv">26</span>), repeat<span class="op">=</span><span class="dv">2</span>) <span class="cf">if</span> cribs.hill(<span class="st">&quot;DEAR&quot;</span>, (a, b, <span class="dv">0</span>, <span class="dv">0</span>))[::<span class="dv">2</span>] <span class="op">==</span> <span class="st">&quot;VG&quot;</span>])</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([(c, d) <span class="cf">for</span> c, d <span class="kw">in</span> product(<span class="bu">range</span>(<span class="dv">26</span>), repeat<span class="op">=</span><span class="dv">2</span>) <span class="cf">if</span> cribs.hill(<span class="st">&quot;DEAR&quot;</span>, (<span class="dv">0</span>, <span class="dv">0</span>, c, d))[<span class="dv">1</span>::<span class="dv">2</span>] <span class="op">==</span> <span class="st">&quot;LZ&quot;</span>])</span></code></pre></div>
-<pre class="text"><code>[(5, 8)]
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([(a, b) <span class="cf">for</span> a, b <span class="kw">in</span> product(<span class="bu">range</span>(<span class="dv">26</span>), repeat<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>       <span class="cf">if</span> cribs.hill(<span class="st">&quot;DEAR&quot;</span>, (a, b, <span class="dv">0</span>, <span class="dv">0</span>))[::<span class="dv">2</span>] <span class="op">==</span> <span class="st">&quot;VG&quot;</span>])</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([(c, d) <span class="cf">for</span> c, d <span class="kw">in</span> product(<span class="bu">range</span>(<span class="dv">26</span>), repeat<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>       <span class="cf">if</span> cribs.hill(<span class="st">&quot;DEAR&quot;</span>, (<span class="dv">0</span>, <span class="dv">0</span>, c, d))[<span class="dv">1</span>::<span class="dv">2</span>] <span class="op">==</span> <span class="st">&quot;LZ&quot;</span>])</span></code></pre></div>
+<pre class="output"><code>[(5, 8)]
 [(17, 3)]</code></pre>
 <p>Playfair without a crib is a job for the <code>climb</code> of Guide
 08, but not as it stands: a climb that only swaps letters gets stuck on
@@ -795,9 +805,10 @@ columns, and a gentler cooling.</p>
 and check that it comes back:</p>
 <div class="sourceCode" id="cb16"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>secret <span class="op">=</span> cribs.hill(cribs.letters(<span class="st">&quot;meet me at the old mill&quot;</span>), (<span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">17</span>, <span class="dv">3</span>))</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(secret, cribs.hill(secret, cribs.hill_inverse((<span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">17</span>, <span class="dv">3</span>))))</span></code></pre></div>
-<pre class="text"><code>OIQVOIWFVGCGBOUUNM MEETMEATTHEOLDMILL</code></pre>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>plain <span class="op">=</span> cribs.letters(<span class="st">&quot;meet me at the old mill&quot;</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>secret <span class="op">=</span> cribs.hill(plain, (<span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">17</span>, <span class="dv">3</span>))</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(secret, cribs.hill(secret, cribs.hill_inverse((<span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">17</span>, <span class="dv">3</span>))))</span></code></pre></div>
+<pre class="output"><code>OIQVOIWFVGCGBOUUNM MEETMEATTHEOLDMILL</code></pre>
 <p><strong>Your turn.</strong> Exercise 5, by computer: run
 <code>cribs.hill_inverse((2, 4, 1, 3))</code> and
 <code>cribs.hill_inverse((3, 2, 5, 7))</code>. One stops with an error.

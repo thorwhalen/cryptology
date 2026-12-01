@@ -250,13 +250,15 @@ Worked example 1, by computer:
 ```python
 import cribs
 
-t = cribs.letters("""PGPCJ XZCYT YRESP MLVPC ZYZFC DECPP EDPWW DESPQ TCDEW ZLQZQ
+t = cribs.letters("""
+PGPCJ XZCYT YRESP MLVPC ZYZFC DECPP EDPWW DESPQ TCDEW ZLQZQ
 ESPOL JEZLW LCRPM WLNVN CZHES PNCZH HLTED ZYESP HTYOZ HDTWW
 LYOAL JDHTE SLDST YJMFE EZYES LETEQ ZFYOD ZXPHS PCPTY ESPEZ
 HY""")
 k = cribs.best_shift(t)
 print(k, round(cribs.chi_squared(cribs.caesar(t, -k)), 1))
-print(cribs.caesar(t, -k))
+for line in cribs.chunks(cribs.caesar(t, -k), 60):
+    print(line)
 ```
 
 Shift 11, chi-squared 14.6: the numbers you worked out by hand, and the crow with its shiny button.

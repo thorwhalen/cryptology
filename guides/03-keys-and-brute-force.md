@@ -253,13 +253,17 @@ Worked example 2, with every affine key scored by chi-squared from Guide 02, the
 ```python
 import cribs
 
-t = cribs.letters("""HFYWY CLYHI YYHQT UQWWY HJELH YTHET QUFHG HHFYY GWHUG HYRLQ
+t = cribs.letters("""
+HFYWY CLYHI YYHQT UQWWY HJELH YTHET QUFHG HHFYY GWHUG HYRLQ
 TUHFY XYHHY LHFYH ELCFG TNHFY WHLYY HIGPG TNHYX XTERE NKOFY
 LYOYG LYUEQ TU""")
-print(len(cribs.affine_keys()))
-best = min(cribs.affine_keys(), key=lambda k: cribs.chi_squared(cribs.affine_decrypt(t, *k)))
-print(best, cribs.affine_decrypt(t, *best))
-print([k for k in cribs.affine_keys() if cribs.affine("ET", *k) == "YH"])
+keys = cribs.affine_keys()
+print(len(keys))
+def score(key):
+    return cribs.chi_squared(cribs.affine_decrypt(t, *key))
+best = min(keys, key=score)
+print(best, cribs.affine_decrypt(t, *best)[:60])
+print([k for k in keys if cribs.affine("ET", *k) == "YH"])
 ```
 
 The brute force scores all 312 keys, and the lowest score is (11, 6): the key you found with two equations. The last line turns the two-equation attack around. Instead of solving for the key, it tries them all and keeps every key that sends e to Y and t to H. Only one does, (11, 6) again.
@@ -271,7 +275,8 @@ import cribs
 from math import factorial
 
 print(factorial(26))
-print(factorial(26) // 10**9 // 3600 // 24 // 365, "years at a billion keys a second")
+years = factorial(26) // 10**9 // 3600 // 24 // 365
+print(years, "years at a billion keys a second")
 ```
 
 That is the 27-digit number from the big idea, and the 12.8 billion years. `factorial` counts the keys; it cannot try them.
