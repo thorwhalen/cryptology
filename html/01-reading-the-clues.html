@@ -530,12 +530,13 @@ with its own clues.</li>
 <h2>By hand or by computer</h2>
 <p>Reading the clues is mostly measuring, and measuring is what
 computers are for. The judgement, which family the measurements point
-to, is the part worth keeping. Do each job by hand once, on a short
-text, so you know what it involves; then hand it over (the chapter
-<em>Brain, pencil or computer?</em> explains why<a href="#fn1"
-class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>).
-Times are rough, for a practiced reader and a ciphertext of about 300
-letters.</p>
+to, is the part worth keeping. Do each job by hand two or three times,
+on short texts and on different days, so you know what it involves; then
+hand the chore over and keep the judging (the chapter <em>Brain, pencil
+or computer?</em> explains why, and what each choice gains and costs<a
+href="#fn1" class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a>). Times are rough, for a practiced
+reader and a ciphertext of about 300 letters.</p>
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -591,6 +592,129 @@ role="doc-noteref"><sup>11</sup></a></td>
 </tr>
 </tbody>
 </table>
+<p>Each job in this table is a line or two of Python: see With Python,
+below.</p>
+</section>
+<section id="with-python" class="level2">
+<h2>With Python</h2>
+<p>If you are working with a pencil, skip this section. If you have read
+<em>Python for codebreakers</em>, here is the clue board as code: six
+short functions, one for each measurement, and one that takes them all
+at once. They are all in the <code>cribs</code> package, so after
+<code>import cribs</code> you can call <code>cribs.symbols(...)</code>,
+<code>cribs.clues(...)</code> and the rest.</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> symbols(text):</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Every different symbol in text, in order, spaces and line breaks left out.&quot;&quot;&quot;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(<span class="bu">sorted</span>(<span class="bu">set</span>(<span class="st">&quot;&quot;</span>.join(text.split()))))</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> divisors(n):</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The whole numbers from 2 to n that divide n exactly.&quot;&quot;&quot;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [d <span class="cf">for</span> d <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, n <span class="op">+</span> <span class="dv">1</span>) <span class="cf">if</span> n <span class="op">%</span> d <span class="op">==</span> <span class="dv">0</span>]</span></code></pre></div>
+<p><code>symbols</code> answers Clue 1. A <strong>set</strong> keeps one
+copy of each thing, so <code>set("BANANA")</code> holds just A, B and N.
+<code>sorted</code> works on text too, putting the letters in
+alphabetical order, and <code>"".join</code> glues them back into one
+piece of text: <code>"".join(sorted(set("BANANA")))</code> is
+<code>ABN</code>. The innermost step,
+<code>"".join(text.split())</code>, removes spaces and line breaks
+first, so they are not counted as symbols. <code>divisors</code> answers
+Clue 2: it keeps every number from 2 to <code>n</code> that leaves no
+remainder.</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> Counter</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ioc(text):</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The index of coincidence: the chance two letters picked at random match.&quot;&quot;&quot;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="bu">len</span>(text)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sum</span>(f <span class="op">*</span> (f <span class="op">-</span> <span class="dv">1</span>) <span class="cf">for</span> f <span class="kw">in</span> Counter(text).values()) <span class="op">/</span> (n <span class="op">*</span> (n <span class="op">-</span> <span class="dv">1</span>))</span></code></pre></div>
+<p>This is the formula from the grown-up version, piece by piece.
+<code>Counter(text)</code> counts every letter, <code>.values()</code>
+gives the counts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>,
+the round brackets work out
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(f-1)</annotation></semantics></math>
+for each one and <code>sum</code> adds them up, and the last step
+divides by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">N(N-1)</annotation></semantics></math>.</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> Counter</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> doubled_pairs(text):</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;How many of the pairs AB CD EF ... are one letter twice.&quot;&quot;&quot;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sum</span>(a <span class="op">==</span> b <span class="cf">for</span> a, b <span class="kw">in</span> <span class="bu">zip</span>(text[::<span class="dv">2</span>], text[<span class="dv">1</span>::<span class="dv">2</span>]))</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bars(text):</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;A bar chart of the letter counts, one row per letter.&quot;&quot;&quot;</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> letter, n <span class="kw">in</span> <span class="bu">sorted</span>(Counter(text).items()):</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(letter, <span class="st">&quot;#&quot;</span> <span class="op">*</span> n)</span></code></pre></div>
+<p><code>doubled_pairs</code> is the Playfair test of Clue 5.
+<code>text[::2]</code> is letters 1, 3, 5, … and <code>text[1::2]</code>
+is letters 2, 4, 6, …, so <code>zip</code> hands out the pairs one at a
+time: letters 1 and 2, then 3 and 4. A true test counts as 1 in
+<code>sum</code>, so the answer is the number of pairs that are one
+letter twice. <code>bars</code> draws the bar chart of Clue 3 on its
+side, one row of <code>#</code> per letter.</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> Counter</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> divisors, doubled_pairs, ioc, letters, symbols</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> clues(text):</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The clues of Guide 01, measured.&quot;&quot;&quot;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> letters(text)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="st">&quot;symbols&quot;</span>: symbols(text), <span class="st">&quot;length&quot;</span>: <span class="bu">len</span>(t), <span class="st">&quot;divisors&quot;</span>: divisors(<span class="bu">len</span>(t)),</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;commonest&quot;</span>: Counter(t).most_common(<span class="dv">6</span>), <span class="st">&quot;ioc&quot;</span>: <span class="bu">round</span>(ioc(t), <span class="dv">3</span>),</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;doubled pairs&quot;</span>: doubled_pairs(t)}</span></code></pre></div>
+<p><code>clues</code> takes all the measurements and returns a
+dictionary: the name of each clue and its value. It counts letters on a
+cleaned copy of the text, but it looks for symbols in the text as given,
+so digits and dots still show up.</p>
+<p>Here it is on message E of the lineup, the whole message:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>e <span class="op">=</span> <span class="st">&quot;&quot;&quot;PBLSN CBPAH PTDLL RCSLE GHZUS FFQRC PRPVX LXCBX CXGLK IDOKG</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="st">XABUF SRCLH KOLFP LKOTL RKNEE LGLOH ANGUG LNCBP RQCPQ VMPOI</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="st">GUBKD RKGUG MKCOU TXSPV SCCQR QSYPB LEHGL QOKCW OKLPR CCKMU</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="st">BURCG BFOFG HBFED ALZ&quot;&quot;&quot;</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, value <span class="kw">in</span> cribs.clues(e).items():</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(name, value)</span></code></pre></div>
+<pre class="text"><code>symbols ABCDEFGHIKLMNOPQRSTUVWXYZ
+length 168
+divisors [2, 3, 4, 6, 7, 8, 12, 14, 21, 24, 28, 42, 56, 84, 168]
+commonest [(&#39;L&#39;, 17), (&#39;C&#39;, 15), (&#39;P&#39;, 12), (&#39;G&#39;, 12), (&#39;K&#39;, 11), (&#39;B&#39;, 10)]
+ioc 0.05
+doubled pairs 0</code></pre>
+<p>Every clue the worked example read by hand is there: 25 symbols with
+no J, an even length of 168, an IoC of 0.050 (Python drops the last
+zero) and not a single doubled pair. Prime suspect: Playfair, in a
+fraction of a second.</p>
+<p>Message C needed one more test: cut it into slices and measure each
+one. The primer’s <code>columns</code> does the cutting.</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> cribs.letters(<span class="st">&quot;&quot;&quot;YVKQW MMHNT IYJYK JDKWQ UZBZJ RZMSY MWVXS BJFEJ JKSWT LOTIK</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="st">XTHKY VKNFT FAKXW TFGSF ZRLFK JBHTC QTBKS WMMHG XVOUK OYVTT</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="st">BGRSG SRTTZ OLVZX GRNDV JRVFG ZYVKW CIPGG SRBFB OXVKI WTYCZ</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="st">MSLTU HJTUW SJFKT&quot;&quot;&quot;</span>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(cribs.ioc(c), <span class="dv">3</span>))</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([<span class="bu">round</span>(cribs.ioc(col), <span class="dv">3</span>) <span class="cf">for</span> col <span class="kw">in</span> cribs.columns(c, <span class="dv">3</span>)])</span></code></pre></div>
+<pre class="text"><code>0.046
+[0.073, 0.055, 0.077]</code></pre>
+<p>The whole message scores 0.046: flat. Each of the three slices scores
+far higher, and their average is the 0.068 of the worked example: one
+English-like alphabet per slice, so a key of length 3.</p>
+<p><strong>Your turn:</strong> run <code>cribs.clues</code> on only the
+first 50 letters of message A (the first line of the lineup). Which
+clues still say “Caesar, shift 7”, and which ones wobble?</p>
+<p>Run all of this in the <a
+href="https://colab.research.google.com/github/thorwhalen/cryptology/blob/main/python/notebooks/book-01-reading-the-clues.ipynb">Guide
+01 notebook</a>. The app’s lessons <a
+href="https://apps.thorwhalen.com/cryptology/#/python/count">count</a>
+and <a
+href="https://apps.thorwhalen.com/cryptology/#/python/ioc">ioc</a> build
+the same tools the slow way, one loop at a time.</p>
 </section>
 <section id="try-it-yourself" class="level2">
 <h2>Try it yourself</h2>
@@ -629,6 +753,12 @@ so it fits many grids: try widths 4, 5, 6, 8, 10 and 12 first.</li>
 why exactly those three are missing. Now try the shift and see if words
 appear.</li>
 </ol>
+<p><strong>Your turn (With Python).</strong> L is still the commonest
+letter (11 of the 50), and the IoC, 0.073, still says one alphabet. But
+the length, 50, is now even, so it no longer rules out Playfair (the one
+doubled pair does that instead). And far more letters are missing: E, G,
+I, M, Q, T and X, not just E and G. Short texts keep the big clues and
+blur the fine ones.</p>
 </section>
 <section id="words-to-know" class="level2">
 <h2>Words to know</h2>

@@ -211,6 +211,8 @@ Brute force is the clearest case of all: trying every key is exactly the job a m
 | Solve the two equations for an affine key | 5 to 10 minutes | Affine[^g03-affine], affine sheet[^g03-sheet-affine] | dCode[^g03-dcode-affine] |
 | Find an inverse mod 26 | 2 to 5 minutes | affine sheet[^g03-sheet-affine] | n/a |
 
+Each job in this table is a line or two of Python: see With Python, below.
+
 [^g03-why]: [Brain, pencil or computer?](https://apps.thorwhalen.com/cryptology/#/guides/00-brain-pencil-or-computer), the chapter before Guide 1.
 [^g03-caesar]: Caesar, in the cryptology app: [apps.thorwhalen.com/cryptology/#/workbench/caesar](https://apps.thorwhalen.com/cryptology/#/workbench/caesar). Its Scores view scores all 26 shifts at once.
 [^g03-sheet-caesar]: Caesar shifts and chi-squared, a spreadsheet: [apps.thorwhalen.com/cryptology/#/tools/sheet-caesar](https://apps.thorwhalen.com/cryptology/#/tools/sheet-caesar), to copy into Google Sheets or download for Excel.
@@ -218,6 +220,67 @@ Brute force is the clearest case of all: trying every key is exactly the job a m
 [^g03-affine]: Affine, in the cryptology app: [apps.thorwhalen.com/cryptology/#/workbench/affine](https://apps.thorwhalen.com/cryptology/#/workbench/affine). Dials for a and b, and the multiplier wheel.
 [^g03-sheet-affine]: Affine keys and inverses, a spreadsheet: [apps.thorwhalen.com/cryptology/#/tools/sheet-affine](https://apps.thorwhalen.com/cryptology/#/tools/sheet-affine), to copy into Google Sheets or download for Excel.
 [^g03-dcode-affine]: dCode's affine solver: [dcode.fr/affine-cipher](https://www.dcode.fr/affine-cipher).
+
+## With Python
+
+<!-- cribs-elsewhere: chi_squared -->
+
+If you are working with a pencil, skip this section. Brute force is where a computer shines: "many hours" in the table above becomes a blink. You need three short functions and four tools from Python's standard library.
+
+<!-- cribs: affine, affine_decrypt -->
+
+`affine` is the rule $E(x) = ax + b \bmod 26$: `to_number` turns each letter into $x$, and `to_letter` turns $ax + b$ back into a letter, wrapping round the 26-hour clock as it goes. For the inverse, Python has a tool: `pow(a, -1, 26)` is $a^{-1} \bmod 26$, so `pow(15, -1, 26)` is 7 and `pow(11, -1, 26)` is 19, as in the table of inverses. Ask for `pow(2, -1, 26)` and Python stops with an error, because 2 has no inverse: the same fact as before, seen by a machine. Decrypting turns out to be another affine cipher, since $a^{-1}(y - b) = a^{-1}y - a^{-1}b$, so `affine_decrypt` just calls `affine` with the key $(a^{-1}, -a^{-1}b)$.
+
+<!-- cribs: affine_keys -->
+
+Two more tools. `gcd(a, 26)` is the greatest common divisor of `a` and 26, which is 1 exactly when `a` is allowed. `product(range(26), repeat=2)` hands out every pair of numbers from 0 to 25: (0, 0), (0, 1), and so on up to (25, 25). On letters, `product("AB", repeat=2)` gives the four pairs AA, AB, BA and BB. Of the 676 pairs, the test keeps 312.
+
+A key is now a pair, `(a, b)`, but `affine` wants two separate numbers. A star in front of a pair spreads it out: `cribs.affine(t, *key)` means `cribs.affine(t, key[0], key[1])`.
+
+Worked example 1 needs only the primer's `caesar`: all 26 keys, one per line.
+
+```python
+import cribs
+
+for k in range(26):
+    print(k, cribs.caesar("DVVKDVSPKYVFCUDZCC", -k))
+```
+
+Row 17 reads `MEETMEBYTHEOLDMILL`, as in the picture. The reading is still your job: the computer lists, you spot the English.
+
+Worked example 2, with every affine key scored by chi-squared from Guide 02, then the two-letter attack as a filter:
+
+```python
+import cribs
+
+t = cribs.letters("""HFYWY CLYHI YYHQT UQWWY HJELH YTHET QUFHG HHFYY GWHUG HYRLQ
+TUHFY XYHHY LHFYH ELCFG TNHFY WHLYY HIGPG TNHYX XTERE NKOFY
+LYOYG LYUEQ TU""")
+print(len(cribs.affine_keys()))
+best = min(cribs.affine_keys(), key=lambda k: cribs.chi_squared(cribs.affine_decrypt(t, *k)))
+print(best, cribs.affine_decrypt(t, *best))
+print([k for k in cribs.affine_keys() if cribs.affine("ET", *k) == "YH"])
+```
+
+The brute force scores all 312 keys, and the lowest score is (11, 6): the key you found with two equations. The last line turns the two-equation attack around. Instead of solving for the key, it tries them all and keeps every key that sends e to Y and t to H. Only one does, (11, 6) again.
+
+And why no one brute-forces a substitution:
+
+```python
+import cribs
+from math import factorial
+
+print(factorial(26))
+print(factorial(26) // 10**9 // 3600 // 24 // 365, "years at a billion keys a second")
+```
+
+That is the 27-digit number from the big idea, and the 12.8 billion years. `factorial` counts the keys; it cannot try them.
+
+**Cryptography corner.** `cribs.affine("THE", 11, 6)` gives `HFY`, as in the grown-up version. Pick your own allowed `a` and any `b` to make practice ciphertexts.
+
+**Your turn:** change the last line of worked example 2 to solve Try it yourself 3: which keys send e to C and t to Z? Then decrypt `GCYU` with `cribs.affine_decrypt`.
+
+Run all of this in the [Guide 03 notebook](https://colab.research.google.com/github/thorwhalen/cryptology/blob/main/python/notebooks/book-03-keys-and-brute-force.ipynb). The app's lessons [numbers](https://apps.thorwhalen.com/cryptology/#/python/numbers) and [functions](https://apps.thorwhalen.com/cryptology/#/python/functions) build letters as numbers and functions the slow way.
 
 ## Try it yourself
 
@@ -232,6 +295,8 @@ Brute force is the clearest case of all: trying every key is exactly the job a m
 1. (a) $17 + 15 = 32$, and $32 - 26 = 6$. (b) $7 \times 8 = 56$, and $56 - 26 - 26 = 4$. (c) $5 - 9 = -4$, and $-4 + 26 = 22$.
 2. $105 = 5 \times 21$, and $105 = 4 \times 26 + 1$. So $5 \times 21 \equiv 1$, and the inverse of 5 is 21.
 3. C = 2, Z = 25, e = 4, t = 19. The equations are $4a + b \equiv 2$ and $19a + b \equiv 25$. Subtracting: $15a \equiv 23$. Multiply by 7 (the inverse of 15): $a \equiv 161 = 6 \times 26 + 5 \equiv 5$. Then $b \equiv 2 - 4 \times 5 = -18 \equiv 8$. The key is $(5, 8)$. To decrypt, use the inverse of 5, which is 21: $D(y) = 21(y - 8) \bmod 26$. G (6) gives $21 \times (-2) = -42 \equiv 10$, k. C (2) gives $21 \times (-6) = -126 \equiv 4$, e. Y (24) gives $21 \times 16 = 336 \equiv 24$, y. U (20) gives $21 \times 12 = 252 \equiv 18$, s. The word is "keys".
+
+**Your turn (With Python).** With `"CZ"` in place of `"YH"`, the filter keeps one key, (5, 8), the same as by hand. Decrypting `GCYU` with the key (5, 8) gives `KEYS`.
 
 ## Words to know
 

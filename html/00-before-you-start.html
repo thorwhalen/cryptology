@@ -1,10 +1,10 @@
 <section id="before-you-start" class="level1">
 <h1>Before you start</h1>
-<p><em>How this book works, and how to use it</em></p>
+<p><em>How this book works, and how to pick the parts you need</em></p>
 <p><strong>This book teaches you how codebreakers think: how to look at
 a page of scrambled letters, work out what kind of cipher made it, and
-then break it, with nothing more than a pencil, some squared paper and
-your own head.</strong></p>
+then break it, with your own head, with pencil and paper, and with a
+computer.</strong></p>
 <section id="who-it-is-for" class="level2">
 <h2>Who it is for</h2>
 <p>It is written for curious 11 to 13 year olds, the kind who enjoy math
@@ -13,52 +13,54 @@ without the fuss. You do not need to know any cryptography. You also do
 not need any math beyond arithmetic: every grown-up idea (clock
 arithmetic, the sigma sign, a little probability) is introduced when it
 is needed, in plain words first, then in the real notation, then with a
-worked example.</p>
+worked example. You do not need to know how to program either: the
+chapter <em>Python for codebreakers</em> starts from the first line, and
+you can skip every bit of Python if you prefer a pencil.</p>
 </section>
-<section id="how-the-book-is-built" class="level2">
-<h2>How the book is built</h2>
-<p>There are nine guides. Each one teaches one method of attack, and
-each one stands on its own, so you can open the book at any guide. They
-all have the same shape:</p>
-<ol type="1">
-<li><strong>The big idea</strong>, in one paragraph and a picture.</li>
-<li><strong>Which ciphers it breaks</strong>, and which it does
-not.</li>
-<li><strong>Why it works</strong>, with a small experiment you could do
-by hand.</li>
-<li><strong>The grown-up version</strong>: the notation and words that
-real cryptanalysts use.</li>
-<li><strong>A worked example</strong>, start to finish, with every
-number shown.</li>
-<li><strong>When to try it</strong>, and when not to.</li>
-<li><strong>Traps and tips.</strong></li>
-<li><strong>By hand or by computer</strong>: the jobs the method
-involves, roughly how long each takes by hand, and the tool that does it
-for you.</li>
-<li><strong>Try it yourself</strong>: a few exercises, with the answers
-at the end of the guide.</li>
-<li><strong>Words to know</strong>, and <strong>Going
-further</strong>.</li>
-</ol>
-<p>All the words from every guide are collected again, A to Z, at the
-back of the book.</p>
-</section>
-<section id="brain-pencil-or-computer" class="level2">
-<h2>Brain, pencil or computer?</h2>
-<p>This book teaches the methods the classical way, but it does not ask
-you to do everything by hand forever. Do each mechanical job by hand
-once, so you know what a machine does when it does it for you; after
-that, let the machine do it, and spend your time on the thinking. The
-next chapter, <em>Brain, pencil or computer?</em>, explains why, and
-what that choice costs.</p>
-</section>
-<section id="which-order-to-read-them-in" class="level2">
-<h2>Which order to read them in</h2>
-<p>Read <em>Brain, pencil or computer?</em> first: it is short. Then
-start with Guide 1, <em>Reading the clues</em>. It shows how to tell,
-before trying a single key, which family a cipher belongs to, and the
-other guides build on that habit. After that, follow what interests
-you:</p>
+<section id="do-not-read-it-from-cover-to-cover" class="level2">
+<h2>Do not read it from cover to cover</h2>
+<p>This is not a novel. Nobody needs every page, and reading it from
+start to finish is the slowest way to learn from it. Decide first what
+you want to get out of it, then pick the chapters and the sections that
+serve that, and skip the rest without guilt. You can always come
+back.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>If you want to</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Understand how codebreaking works, with your head and a pencil</td>
+<td><em>Brain, pencil or computer?</em>, then Guide 1, then the guides
+for the ciphers you like (see the next table). In each guide, skip the
+<strong>With Python</strong> section.</td>
+</tr>
+<tr>
+<td>Break ciphers with a computer, writing your own short programs</td>
+<td><em>Python for codebreakers</em>, then Guide 1, then any guide: read
+its big idea and its worked example, then its <strong>With
+Python</strong> section.</td>
+</tr>
+<tr>
+<td>Get ready for a codebreaking competition</td>
+<td>Guides 1, 2, 3, 4, 5 and 7, in that order, then 6, 8 and 9. Do each
+method by hand a few times, then use the app and your own programs for
+the chores, and keep the judging for yourself.</td>
+</tr>
+<tr>
+<td>Break one kind of cipher you have in front of you</td>
+<td>Guide 1, to find out what it is, then the row for its family in the
+next table.</td>
+</tr>
+</tbody>
+</table>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -81,7 +83,7 @@ you:</p>
 </tr>
 <tr>
 <td>Ciphers that move letters instead of changing them</td>
-<td>Guides 7, then 6</td>
+<td>Guide 7, then 6</td>
 </tr>
 <tr>
 <td>Big ciphers by computer, and ciphers that work on pairs of
@@ -90,14 +92,66 @@ letters</td>
 </tr>
 </tbody>
 </table>
+<p>Read <em>Brain, pencil or computer?</em> whichever row you pick: it
+is short, and it explains how this book decides what to do by hand and
+what to hand to a computer.</p>
 </section>
-<section id="the-app-that-goes-with-it" class="level2">
-<h2>The app that goes with it</h2>
+<section id="how-the-book-is-built" class="level2">
+<h2>How the book is built</h2>
+<p>There are nine guides. Each one teaches one method of attack, and
+each one stands on its own, so you can open the book at any guide. Each
+teaches its method three ways: <strong>with your head</strong> (the idea
+and why it works), <strong>with pencil and paper</strong> (a worked
+example and exercises by hand) and <strong>with a computer</strong> (the
+app’s tools, and a few lines of Python). They all have the same
+shape:</p>
+<ol type="1">
+<li><strong>The big idea</strong>, in one paragraph and a picture.</li>
+<li><strong>Which ciphers it breaks</strong>, and which it does
+not.</li>
+<li><strong>Why it works</strong>, with a small experiment you could do
+by hand.</li>
+<li><strong>The grown-up version</strong>: the notation and words that
+real cryptanalysts use.</li>
+<li><strong>A worked example</strong>, start to finish, with every
+number shown.</li>
+<li><strong>When to try it</strong>, and when not to.</li>
+<li><strong>Traps and tips.</strong></li>
+<li><strong>By hand or by computer</strong>: the jobs the method
+involves, roughly how long each takes by hand, and the tool that does it
+for you.</li>
+<li><strong>With Python</strong>: the same jobs as short Python
+functions, run on the worked example. Skip it if you are working with a
+pencil.</li>
+<li><strong>Try it yourself</strong>: a few exercises, with the answers
+at the end of the guide.</li>
+<li><strong>Words to know</strong>, and <strong>Going
+further</strong>.</li>
+</ol>
+<p>Before the guides come two short chapters: <em>Brain, pencil or
+computer?</em>, on what a tool gives you and what it takes, and
+<em>Python for codebreakers</em>, which teaches just enough Python to do
+a codebreaker’s chores in a few lines. All the words from every guide
+are collected again, A to Z, at the back of the book.</p>
+</section>
+<section id="brain-pencil-or-computer" class="level2">
+<h2>Brain, pencil or computer?</h2>
+<p>This book teaches every method by hand, but it does not ask you to do
+everything by hand forever, and it does not hand everything to a
+computer either. Do each mechanical job by hand a few times, on
+different days, so you know what a machine does when it does it for you;
+after that, let the machine do the chores, and keep the thinking for
+yourself. The chapter <em>Brain, pencil or computer?</em> explains why,
+and what each choice gains and costs.</p>
+</section>
+<section id="the-app-and-the-code" class="level2">
+<h2>The app, and the code</h2>
 <p>The book has a companion website, the cryptology app, at
 <strong>apps.thorwhalen.com/cryptology</strong>. It has tools for
 measuring and cracking a ciphertext, exercises with fresh texts every
-time, a family tree of ciphers, and a glossary. Throughout the book,
-green boxes like this one point to the right place in it:</p>
+time, a family tree of ciphers, a glossary, and Python lessons whose
+code runs right in the page. Throughout the book, green boxes like this
+one point to the right place in it:</p>
 <div class="in-app">
 <p><strong>In the app:</strong> <a
 href="https://apps.thorwhalen.com/cryptology/#/guide">The method, step
@@ -108,6 +162,12 @@ to its family, which is Guide 1 as a walk.</p>
 address above and find the tool by its name. Other tools (spreadsheets
 that do the arithmetic, and solvers that just give the answer) are in
 each guide’s footnotes.</p>
+<p>Every Python function in the book is also in a small package called
+<strong>cribs</strong>, so you can use the book’s tools without typing
+them in: <code>pip install cribs</code> on your own computer, or
+<code>%pip install cribs</code> in a Google Colab notebook. Each With
+Python section links to a Colab notebook with all of its code, ready to
+run and change.</p>
 </section>
 <section id="for-the-adult-helping" class="level2">
 <h2>For the adult helping</h2>
@@ -117,5 +177,11 @@ for the worked example and the exercises. Ask questions rather than
 giving answers: “What did you count?” and “What would English look like
 here?” are more useful than any hint. Breaks help: forty minutes of real
 concentration is a lot.</p>
+<p>Help them choose their route through the book, too: what they want
+out of it decides which chapters to read, and how much to do by hand. If
+they use an AI assistant, ask it to behave like a tutor, giving hints
+and asking questions, never the answer to the exercise they are learning
+from: the chapter <em>Brain, pencil or computer?</em> explains why that
+difference matters so much.</p>
 </section>
 </section>

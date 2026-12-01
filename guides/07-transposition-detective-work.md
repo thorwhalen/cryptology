@@ -165,6 +165,8 @@ With transposition, the counts say what you face in seconds; the rearranging is 
 | Try rail fences of 2 to 6 rails | about 5 minutes a rail count | Rail fence[^g07-rail] | dCode[^g07-dcode-rail] |
 | Try every order of a block of 5 | 120 orders: hours | Blocks[^g07-blocks] | dCode[^g07-dcode-transposition] |
 
+Each job in this table is a line or two of Python: see With Python, below.
+
 [^g07-why]: [Brain, pencil or computer?](https://apps.thorwhalen.com/cryptology/#/guides/00-brain-pencil-or-computer), the chapter before Guide 1.
 [^g07-counts]: Counts, in the cryptology app: [apps.thorwhalen.com/cryptology/#/workbench/counts](https://apps.thorwhalen.com/cryptology/#/workbench/counts). Letter counts beside English's, the IoC, the length and its factors.
 [^g07-columns]: Columns, in the cryptology app: [apps.thorwhalen.com/cryptology/#/workbench/columns](https://apps.thorwhalen.com/cryptology/#/workbench/columns). Any width; tap two columns to swap them.
@@ -174,6 +176,65 @@ With transposition, the counts say what you face in seconds; the rearranging is 
 [^g07-dcode-rail]: dCode's rail fence solver: [dcode.fr/rail-fence-cipher](https://www.dcode.fr/rail-fence-cipher).
 [^g07-blocks]: Blocks, in the cryptology app: [apps.thorwhalen.com/cryptology/#/workbench/blocks](https://apps.thorwhalen.com/cryptology/#/workbench/blocks). Rearranges every block the same way.
 [^g07-dcode-transposition]: dCode's transposition solver: [dcode.fr/transposition-cipher](https://www.dcode.fr/transposition-cipher).
+
+## With Python
+
+<!-- cribs-elsewhere: divisors -->
+
+Here is the big idea of this section: **every transposition is a list of positions**. Number the letters of the plaintext from 0. A transposition only says which position to take first, which second, and so on. Write that list, and one function encrypts every member of the family, and one more undoes them all.
+
+<!-- cribs: pick, unpick -->
+
+`pick` takes the letters in the order the list says. `unpick` runs it backward: `zip` pairs each ciphertext letter with the position it was taken from, `sorted` puts the pairs back in position order, and the letters come out as the plaintext. Rail fence, columnar or block: only the list changes. So the rest of the section makes lists.
+
+<!-- cribs: key_order -->
+
+`key_order` sorts the column numbers by their keyword letters. For TIGER, E (column 3) comes first, then G (2), I (1), R (4) and T (0).
+
+<!-- cribs: rail_order -->
+
+On 3 rails the zigzag repeats every 4 letters: that is the `lap`. `min(i % lap, lap - i % lap)` is the rail of position `i`, counting down for the first half of the lap and back up for the second. Sorting the positions by rail reads the fence rail by rail, and since `sorted` keeps ties in their old order, each rail is read left to right.
+
+The next two need a comprehension with two `for`s, the second inside the first: `[r + c for r in "AB" for c in "12"]` gives `A1`, `A2`, `B1`, `B2`. That is exactly how you read a grid column by column, or block by block.
+
+<!-- cribs: columnar_order, block_order -->
+
+`columnar_order` walks the columns in keyword order and goes down each one: column `c` holds positions `c`, `c + w`, `c + 2w`, and so on. `block_order` walks the blocks and takes the positions inside each one in the shuffled order.
+
+<!-- cribs: CONTACTS, contacts -->
+
+`contacts` counts how many of a text's neighboring pairs are on the guide's list of common pairs. The more it finds, the more English the rows.
+
+**Cryptography corner.** Encrypting is `pick`. These lines make the guide's own ciphertexts, and undo the first:
+
+```python
+import cribs
+order = cribs.rail_order(21, 3)
+print(order)
+rail = cribs.pick("THEOWLFLIESATMIDNIGHT", order)
+print(rail, cribs.unpick(rail, order))
+print(cribs.pick("LOOKUNDERTHEBIGSTONE", cribs.block_order(20, [1, 3, 0, 2])))
+print(cribs.pick("MEETTHEQUEENATTHEBRIDGEATNOONBRINGTHEMAP", cribs.columnar_order(40, "TIGER")))
+```
+
+To break the TIGER message you need one last tool. `permutations`, from `itertools`, hands out every order of a few things: `permutations("ABC")` gives ABC, ACB, BAC, BCA, CAB and CBA. Five strips have 120 orders, hours by hand and a blink here.
+
+```python
+import cribs
+from itertools import permutations
+t = "TUTRANGAEQABEONMEENEGOIETETITBTPMHEHDNRH"
+print(cribs.divisors(len(t)))
+def unscramble(text, order):
+    return cribs.unpick(text, cribs.columnar_order(len(text), order))
+best = max(permutations(range(5)), key=lambda o: cribs.contacts(unscramble(t, o)))
+print(best, unscramble(t, best))
+```
+
+`columnar_order` accepts a list of numbers as well as a keyword, because `key_order` sorts numbers just as it sorts letters. The winner, (4, 2, 1, 0, 3), says two things. Count the strips from 0 and it reads E C B A D, the order of Step 6. Add 1 to each number and you get 5 3 2 1 4, TIGER's numbers from Step 7. The computer never looks at the Q and U, as you did: it only counts common pairs. The runner-up scores just one pair less, so on short texts, read the winner before you trust it.
+
+**Your turn.** Break exercise 4 below (`OUEHAONRETLKDTM`, width 3) the same way, with `permutations(range(3))`. Which order wins?
+
+Run all of this in the [Colab notebook for this guide](https://colab.research.google.com/github/thorwhalen/cryptology/blob/main/python/notebooks/book-07-transposition-detective-work.ipynb). The app's lessons [Grid](https://apps.thorwhalen.com/cryptology/#/python/grid), [Columns](https://apps.thorwhalen.com/cryptology/#/python/columns), [Rearrange](https://apps.thorwhalen.com/cryptology/#/python/rearrange) and [Bonus](https://apps.thorwhalen.com/cryptology/#/python/bonus) build the same tools the slow way, step by step.
 
 ## Try it yourself
 
@@ -190,6 +251,8 @@ With transposition, the counts say what you face in seconds; the rearranging is 
 2. The factors of 36 are 2, 3, 4, 6, 9, 12 and 18. Try 4, 6 and 9 first, then 3 and 12.
 3. No. There is no E at all, and L (rare-ish in English) appears 8 times in 40 letters. The letters themselves have been changed, so it is a substitution. (It is a Caesar shift of 7: L stands for E. It is the worked example's message again.)
 4. The strips are `OUEHA`, `ONRET` and `LKDTM`. Order 3, 1, 2 gives rows LOO, KUN, DER, THE, MAT: "look under the mat".
+
+**Your turn (With Python).** The winner is (2, 0, 1): counting from 0, strip 2 first, then strips 0 and 1. That is the order 3, 1, 2 of exercise 4, and `unscramble` reads `LOOKUNDERTHEMAT`.
 
 ## Words to know
 

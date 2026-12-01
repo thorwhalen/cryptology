@@ -219,6 +219,8 @@ The tells of a pair cipher take minutes to check; breaking one without a crib is
 | Solve a 2 x 2 Hill cipher from a crib | 15 to 20 minutes, with care | Hill sheet[^g09-sheet-hill] | dCode[^g09-dcode-hill] |
 | Break a Playfair with no crib | hours, if at all | n/a | dCode[^g09-dcode-playfair], CrypTool 2[^g09-cryptool2] |
 
+Each job in this table is a line or two of Python: see With Python, below.
+
 [^g09-why]: [Brain, pencil or computer?](https://apps.thorwhalen.com/cryptology/#/guides/00-brain-pencil-or-computer), the chapter before Guide 1.
 [^g09-counts]: Counts, in the cryptology app: [apps.thorwhalen.com/cryptology/#/workbench/counts](https://apps.thorwhalen.com/cryptology/#/workbench/counts). Letter counts beside English's, the IoC, the length and its factors.
 [^g09-sheet-digraphs]: Letter pairs and the Playfair tells, a spreadsheet: [apps.thorwhalen.com/cryptology/#/tools/sheet-digraphs](https://apps.thorwhalen.com/cryptology/#/tools/sheet-digraphs), to copy into Google Sheets or download for Excel.
@@ -228,6 +230,88 @@ The tells of a pair cipher take minutes to check; breaking one without a crib is
 [^g09-dcode-hill]: dCode's Hill solver: [dcode.fr/hill-cipher](https://www.dcode.fr/hill-cipher).
 [^g09-dcode-playfair]: dCode's Playfair solver: [dcode.fr/playfair-cipher](https://www.dcode.fr/playfair-cipher).
 [^g09-cryptool2]: CrypTool 2, a free learning environment with real attacks (Windows): [cryptool.org/en/ct2](https://www.cryptool.org/en/ct2/).
+
+## With Python
+
+<!-- cribs-elsewhere: doubled_pairs, ioc, product, pow -->
+
+A 5x5 square is just 25 letters in a row. Letter number `i` sits in row `i // 5` and column `i % 5` (the whole part and the remainder of dividing by 5), so no grid is needed.
+
+<!-- cribs: square, polybius -->
+
+`square` writes the keyword and then the whole alphabet, turns J into I, and lets `dict.fromkeys` (Guide 06) cross out every repeat. `polybius` needs one new tool: `str(3)` turns the number 3 into the text `"3"`, so two digits can be glued together with `+`.
+
+<!-- cribs: row_col, cell -->
+
+`row_col` finds a letter's address in the square. `cell` goes the other way, and its `% 5` wraps round the edges for free.
+
+<!-- cribs: playfair_pair, playfair -->
+
+`playfair_pair` is the guide's three rules, in order: same row, move along the row; same column, move down the column; otherwise the rectangle, which swaps the two columns. With `step=-1` it moves left and up instead, so the same function decrypts. `playfair` feeds it the pairs: first letters from `text[::2]`, second letters from `text[1::2]`.
+
+<!-- cribs: playfair_ready -->
+
+`playfair_ready` builds the prepared message one letter at a time: if the last pair is half full and holds the same letter, an X goes in first.
+
+<!-- cribs: hill, hill_inverse -->
+
+`hill` turns the text into numbers and multiplies each pair by the key's two rows, as in "Matrices: rows times columns". `hill_inverse` is the undo matrix of Step 6: swap $a$ and $d$, flip the signs of $b$ and $c$, and multiply by the inverse of the determinant, which `pow(..., -1, 26)` finds (Guide 03).
+
+<!-- cribs: hill_crib -->
+
+`hill_crib` solves no equations at all. It tries all $26^4 = 456{,}976$ keys and keeps those that turn the crib into the ciphertext: brute force, a fine method whenever the computer can afford it.
+
+The LANTERN square and the balloon message:
+
+```python
+import cribs
+sq = cribs.square("LANTERN")
+cribs.show_grid(sq, 5)
+ready = cribs.playfair_ready("The balloon will rise at noon")
+c = cribs.playfair(ready, sq)
+print(cribs.grouped(ready, 2))
+print(cribs.grouped(c, 2))
+print(cribs.playfair(c, sq, -1))
+print(cribs.polybius("HELLO"))
+```
+
+The square, the pairs (with the Xs in `WI LX LR` and `OX ON`) and the ciphertext are the ones in the guide, and HELLO is 23 15 31 31 34 again.
+
+Now the Hill message. First its tells, then the crib DEAR:
+
+```python
+import cribs
+t = cribs.letters("VL GZ WS UD NQ PB XV DH VF GZ YL MP VL ZL BP MP QV PB UP IK UT MS AP")
+print(len(t), cribs.doubled_pairs(t), round(cribs.ioc(t), 3))
+key = cribs.hill_crib("DEAR", "VLGZ")[0]
+print(key, cribs.hill_inverse(key))
+print(cribs.hill(t, cribs.hill_inverse(key)))
+```
+
+The length is even and the IoC is well below English's 0.067. The crib search takes a second or two (longer in a browser) and finds exactly one key, (5, 8, 17, 3). Its inverse is the matrix of Step 6, and the message reads.
+
+Steps 3 to 5 did better than brute force, and the computer can too. The top row $(a, b)$ makes only the first letter of each pair, so set $c$ and $d$ to 0 and compare first letters (`[::2]`). The bottom row works the same way with the second letters. That is 2 x 676 tries instead of 456,976:
+
+```python
+import cribs
+from itertools import product
+print([(a, b) for a, b in product(range(26), repeat=2) if cribs.hill("DEAR", (a, b, 0, 0))[::2] == "VG"])
+print([(c, d) for c, d in product(range(26), repeat=2) if cribs.hill("DEAR", (0, 0, c, d))[1::2] == "LZ"])
+```
+
+Playfair without a crib is a job for the `climb` of Guide 08, but not as it stands: a climb that only swaps letters gets stuck on Playfair's bumpy landscape. It needs moves that also swap rows and columns, and a gentler cooling.
+
+**Cryptography corner.** Make a practice Hill message and check that it comes back:
+
+```python
+import cribs
+secret = cribs.hill(cribs.letters("meet me at the old mill"), (5, 8, 17, 3))
+print(secret, cribs.hill(secret, cribs.hill_inverse((5, 8, 17, 3))))
+```
+
+**Your turn.** Exercise 5, by computer: run `cribs.hill_inverse((2, 4, 1, 3))` and `cribs.hill_inverse((3, 2, 5, 7))`. One stops with an error. Which one, and why?
+
+Run all of this in the [Colab notebook for this guide](https://colab.research.google.com/github/thorwhalen/cryptology/blob/main/python/notebooks/book-09-two-letters-at-a-time.ipynb). The app's lesson [Numbers](https://apps.thorwhalen.com/cryptology/#/python/numbers) builds letters as numbers and the 26-hour clock the slow way, step by step.
 
 ## Try it yourself
 
@@ -244,6 +328,8 @@ The tells of a pair cipher take minutes to check; breaking one without a crib is
 3. H = 7, I = 8. Top: $5 \times 7 + 8 \times 8 = 99 = 3 \times 26 + 21$, so 21 = V. Bottom: $17 \times 7 + 3 \times 8 = 143 = 5 \times 26 + 13$, so 13 = N. HI becomes VN.
 4. LQ: reversing a plaintext pair reverses its ciphertext pair.
 5. (a) No: the determinant is $2 \times 3 - 4 \times 1 = 2$, which is even, so it has no inverse. (b) Yes: $3 \times 7 - 2 \times 5 = 11$, and 11 has an inverse (19).
+
+**Your turn (With Python).** `cribs.hill_inverse((2, 4, 1, 3))` stops with a `ValueError` ("base is not invertible"): its determinant is 2, which is even, so `pow` finds no inverse. `cribs.hill_inverse((3, 2, 5, 7))` gives `(3, 14, 9, 5)`, a real undo key: `cribs.hill(cribs.hill("HELP", (3, 2, 5, 7)), (3, 14, 9, 5))` gives back `HELP`.
 
 ## Words to know
 

@@ -216,6 +216,8 @@ The IoC is arithmetic on counts: a calculator's job, and a computer's when there
 | Split into L columns and average their IoCs, for L from 1 to 10 | 2 to 3 hours | Vigenère[^g04-vigenere], Vigenère sheet[^g04-sheet-vigenere] | Guballa[^g04-guballa-vig], dCode[^g04-dcode-vigenere] |
 | Friedman's estimate of the key length | 2 minutes with a calculator | Vigenère sheet[^g04-sheet-vigenere] | n/a |
 
+Each job in this table is a line or two of Python: see With Python, below.
+
 [^g04-why]: [Brain, pencil or computer?](https://apps.thorwhalen.com/cryptology/#/guides/00-brain-pencil-or-computer), the chapter before Guide 1.
 [^g04-counts]: Counts, in the cryptology app: [apps.thorwhalen.com/cryptology/#/workbench/counts](https://apps.thorwhalen.com/cryptology/#/workbench/counts). Letter counts beside English's, the IoC, the length and its factors.
 [^g04-sheet-letters]: Letter counts and IoC, a spreadsheet: [apps.thorwhalen.com/cryptology/#/tools/sheet-letter-counts](https://apps.thorwhalen.com/cryptology/#/tools/sheet-letter-counts), to copy into Google Sheets or download for Excel.
@@ -224,6 +226,55 @@ The IoC is arithmetic on counts: a calculator's job, and a computer's when there
 [^g04-sheet-vigenere]: Vigenère slices and IoC by key length, a spreadsheet: [apps.thorwhalen.com/cryptology/#/tools/sheet-vigenere-slices](https://apps.thorwhalen.com/cryptology/#/tools/sheet-vigenere-slices), to copy into Google Sheets or download for Excel.
 [^g04-guballa-vig]: Guballa's Vigenère solver: [guballa.de/vigenere-solver](https://www.guballa.de/vigenere-solver).
 [^g04-dcode-vigenere]: dCode's Vigenère solver: [dcode.fr/vigenere-cipher](https://www.dcode.fr/vigenere-cipher).
+
+## With Python
+
+<!-- cribs-elsewhere: ioc -->
+
+If you are working with a pencil, skip this section. The IoC itself is Guide 01's `ioc`. This guide adds the Vigenère cipher, so you can make and undo one, and the two key-length tests: the column test and Friedman's estimate.
+
+<!-- cribs: vigenere, vigenere_decrypt -->
+
+`cycle(key)` is an endless belt: it hands out S, T, O, R, M, S, T, O, ... for as long as anyone asks. That is safe because `zip` stops as soon as the text runs out. So `zip` pairs each letter with the key letter above it, and `shift` moves the letter by that key letter's number (`to_number("S")` is 18). Decrypting is the same, with the shift turned backwards.
+
+<!-- cribs: average_ioc, friedman -->
+
+`mean` comes from the `statistics` module and gives the average: `mean([1, 2, 3, 4])` is 2.5. `average_ioc` is the column test of Step 2: `columns(text, n)` cuts the text into `n` columns (every `n`-th letter), and `mean` averages their IoCs. `friedman` is Friedman's formula. Its two kappas have default values, 0.066 and $1/26$, so you can leave them out, or give others, such as `english=0.067`.
+
+The whole worked example, by computer:
+
+```python
+import cribs
+
+t = cribs.letters("""LASCU YAHYA MLSBQ WISIT SWBFF KICBQ FMCRZ QHBVR GKHYD WXKVQ
+CLKYQ FMVVN GTHWU FTZCK UTAVU LUFFG YAHWX GNFFU DTGKM UDCWX
+WMHVD KTBUM KFOCX OHCUQ FUCOI AMVEA FTAVA FBHZZ KBRVF ZXPFJ
+OTGRN JTGJW WROEP SGCKQ LAOKE SBRFZ DRHYU KMVVX AZVKU KGCKI
+ZTHZF KXSDE DHCBG FWSIF ZXGVH WGHYE LXDRF EBREU YAHRZ VMSCX
+FHCEQ OAOKK GNTZZ VMVVD W""")
+print(round(cribs.ioc(t), 4), round(cribs.friedman(t), 1))
+for n in range(1, 16):
+    print(n, round(cribs.average_ioc(t, n), 3))
+```
+
+The first line is Step 1 and Friedman's estimate: an IoC of 0.0419, and a key length of about 8. The table is Step 3, row for row: 5, 10 and 15 stand out, and the smallest of them, 5, is the key length. The program measures; you still choose.
+
+**Cryptography corner.** With the key, `vigenere_decrypt` reads the message. Encrypt the same plaintext with a different key and the IoC drops again:
+
+```python
+import cribs
+
+p = cribs.vigenere_decrypt(t, "STORM")
+print(p[:60])
+c = cribs.vigenere(p, "STORMY")
+print(round(cribs.ioc(p), 3), round(cribs.ioc(c), 3))
+```
+
+The plaintext scores 0.070, as in Step 1. The new ciphertext, with a 6-letter key, scores 0.043: flat again.
+
+**Your turn:** run the column test and Friedman's estimate on `c`. Which lengths stand out now, and which length do you choose?
+
+Run all of this in the [Guide 04 notebook](https://colab.research.google.com/github/thorwhalen/cryptology/blob/main/python/notebooks/book-04-index-of-coincidence.ipynb). The app's lessons [ioc](https://apps.thorwhalen.com/cryptology/#/python/ioc) and [slice](https://apps.thorwhalen.com/cryptology/#/python/slice) build the IoC and the every-`n`-th-letter slices the slow way.
 
 ## Try it yourself
 
@@ -259,3 +310,5 @@ The IoC is arithmetic on counts: a calculator's job, and a computer's when there
 1. `LETTERS` has L 1, E 2, T 2, R 1, S 1. The top is $0 + 2 + 2 + 0 + 0 = 4$ (from E: $2 \times 1$ and T: $2 \times 1$). The bottom is $7 \times 6 = 42$. IoC $= 4/42 \approx 0.095$.
 2. A transposition. The IoC is English-like, so only one alphabet is in play. And the common letters are the right ones (E, T, A, O), so the letters have not been renamed, only moved.
 3. Friedman: $(0.066 - 0.038)/(0.044 - 0.038) = 0.028/0.006 \approx 4.7$, so "around 5". The column test jumps at 6 and 12, and 12 is a multiple of 6. Choose **6**, the smallest length that jumps. (Friedman was close, but not exact, as usual.)
+
+**Your turn (With Python).** Lengths 6 and 12 stand out, with averages of 0.076 and 0.078. Lengths 3 and 9 rise a little (0.057 and 0.058), because a column of every third letter holds letters from only two of the six key letters. Friedman's estimate is 6.2. Choose 6, the smallest length that jumps.

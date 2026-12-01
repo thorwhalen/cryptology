@@ -205,6 +205,8 @@ Reading the clues is mostly measuring, and measuring is what computers are for. 
 | Work out the IoC from the counts | 10 to 15 minutes, with a calculator | Counts[^g01-counts], letter-count sheet[^g01-sheet-letters] | dCode[^g01-dcode-ioc] |
 | Name the likely cipher | a minute of thinking, once you have the numbers | n/a | dCode identifier[^g01-dcode-id], Boxentriq[^g01-boxentriq] |
 
+Each job in this table is a line or two of Python: see With Python, below.
+
 [^g01-why]: [Brain, pencil or computer?](https://apps.thorwhalen.com/cryptology/#/guides/00-brain-pencil-or-computer), the chapter before Guide 1.
 [^g01-counts]: Counts, in the cryptology app: [apps.thorwhalen.com/cryptology/#/workbench/counts](https://apps.thorwhalen.com/cryptology/#/workbench/counts). Letter counts beside English's, the IoC, the length and its factors.
 [^g01-dcode-id]: dCode's cipher identifier: [dcode.fr/cipher-identifier](https://www.dcode.fr/cipher-identifier).
@@ -212,6 +214,60 @@ Reading the clues is mostly measuring, and measuring is what computers are for. 
 [^g01-dcode-freq]: dCode's frequency analysis: [dcode.fr/frequency-analysis](https://www.dcode.fr/frequency-analysis).
 [^g01-dcode-ioc]: dCode's index of coincidence: [dcode.fr/index-coincidence](https://www.dcode.fr/index-coincidence).
 [^g01-boxentriq]: Boxentriq's cipher identifier: [boxentriq.com/code-breaking/cipher-identifier](https://www.boxentriq.com/code-breaking/cipher-identifier).
+
+## With Python
+
+If you are working with a pencil, skip this section. If you have read *Python for codebreakers*, here is the clue board as code: six short functions, one for each measurement, and one that takes them all at once. They are all in the `cribs` package, so after `import cribs` you can call `cribs.symbols(...)`, `cribs.clues(...)` and the rest.
+
+<!-- cribs: symbols, divisors -->
+
+`symbols` answers Clue 1. A **set** keeps one copy of each thing, so `set("BANANA")` holds just A, B and N. `sorted` works on text too, putting the letters in alphabetical order, and `"".join` glues them back into one piece of text: `"".join(sorted(set("BANANA")))` is `ABN`. The innermost step, `"".join(text.split())`, removes spaces and line breaks first, so they are not counted as symbols. `divisors` answers Clue 2: it keeps every number from 2 to `n` that leaves no remainder.
+
+<!-- cribs: ioc -->
+
+This is the formula from the grown-up version, piece by piece. `Counter(text)` counts every letter, `.values()` gives the counts $f$, the round brackets work out $f(f-1)$ for each one and `sum` adds them up, and the last step divides by $N(N-1)$.
+
+<!-- cribs: doubled_pairs, bars -->
+
+`doubled_pairs` is the Playfair test of Clue 5. `text[::2]` is letters 1, 3, 5, ... and `text[1::2]` is letters 2, 4, 6, ..., so `zip` hands out the pairs one at a time: letters 1 and 2, then 3 and 4. A true test counts as 1 in `sum`, so the answer is the number of pairs that are one letter twice. `bars` draws the bar chart of Clue 3 on its side, one row of `#` per letter.
+
+<!-- cribs: clues -->
+
+`clues` takes all the measurements and returns a dictionary: the name of each clue and its value. It counts letters on a cleaned copy of the text, but it looks for symbols in the text as given, so digits and dots still show up.
+
+Here it is on message E of the lineup, the whole message:
+
+```python
+import cribs
+
+e = """PBLSN CBPAH PTDLL RCSLE GHZUS FFQRC PRPVX LXCBX CXGLK IDOKG
+XABUF SRCLH KOLFP LKOTL RKNEE LGLOH ANGUG LNCBP RQCPQ VMPOI
+GUBKD RKGUG MKCOU TXSPV SCCQR QSYPB LEHGL QOKCW OKLPR CCKMU
+BURCG BFOFG HBFED ALZ"""
+for name, value in cribs.clues(e).items():
+    print(name, value)
+```
+
+Every clue the worked example read by hand is there: 25 symbols with no J, an even length of 168, an IoC of 0.050 (Python drops the last zero) and not a single doubled pair. Prime suspect: Playfair, in a fraction of a second.
+
+Message C needed one more test: cut it into slices and measure each one. The primer's `columns` does the cutting.
+
+```python
+import cribs
+
+c = cribs.letters("""YVKQW MMHNT IYJYK JDKWQ UZBZJ RZMSY MWVXS BJFEJ JKSWT LOTIK
+XTHKY VKNFT FAKXW TFGSF ZRLFK JBHTC QTBKS WMMHG XVOUK OYVTT
+BGRSG SRTTZ OLVZX GRNDV JRVFG ZYVKW CIPGG SRBFB OXVKI WTYCZ
+MSLTU HJTUW SJFKT""")
+print(round(cribs.ioc(c), 3))
+print([round(cribs.ioc(col), 3) for col in cribs.columns(c, 3)])
+```
+
+The whole message scores 0.046: flat. Each of the three slices scores far higher, and their average is the 0.068 of the worked example: one English-like alphabet per slice, so a key of length 3.
+
+**Your turn:** run `cribs.clues` on only the first 50 letters of message A (the first line of the lineup). Which clues still say "Caesar, shift 7", and which ones wobble?
+
+Run all of this in the [Guide 01 notebook](https://colab.research.google.com/github/thorwhalen/cryptology/blob/main/python/notebooks/book-01-reading-the-clues.ipynb). The app's lessons [count](https://apps.thorwhalen.com/cryptology/#/python/count) and [ioc](https://apps.thorwhalen.com/cryptology/#/python/ioc) build the same tools the slow way, one loop at a time.
 
 ## Try it yourself
 
@@ -226,6 +282,8 @@ Reading the clues is mostly measuring, and measuring is what computers are for. 
 1. ADFGVX. The six letters are its signature. (It writes each letter as two of these symbols and then only rearranges them, so the length stays even.)
 2. A transposition: the IoC is English and so are the commonest letters. $120 = 2 \times 2 \times 2 \times 3 \times 5$, so it fits many grids: try widths 4, 5, 6, 8, 10 and 12 first.
 3. If H stands for E, the shift is 3 (E to F, G, H). Check: a shift of 3 sends English's rare letters X, Z and J to A, C and M, which explains why exactly those three are missing. Now try the shift and see if words appear.
+
+**Your turn (With Python).** L is still the commonest letter (11 of the 50), and the IoC, 0.073, still says one alphabet. But the length, 50, is now even, so it no longer rules out Playfair (the one doubled pair does that instead). And far more letters are missing: E, G, I, M, Q, T and X, not just E and G. Short texts keep the big clues and blur the fine ones.
 
 ## Words to know
 

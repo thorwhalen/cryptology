@@ -538,11 +538,13 @@ letter decrypts sensibly, you are on track.</li>
 <section id="by-hand-or-by-computer" class="level2">
 <h2>By hand or by computer</h2>
 <p>Brute force is the clearest case of all: trying every key is exactly
-the job a machine does best. Do each job by hand once, on a short text,
-so you know what it involves; then hand it over (the chapter <em>Brain,
-pencil or computer?</em> explains why<a href="#fn1" class="footnote-ref"
-id="fnref1" role="doc-noteref"><sup>1</sup></a>). Times are rough, for a
-practiced reader and a ciphertext of about 300 letters.</p>
+the job a machine does best. Do each job by hand two or three times, on
+short texts and on different days, so you know what it involves; then
+hand the chore over and keep the judging (the chapter <em>Brain, pencil
+or computer?</em> explains why, and what each choice gains and costs<a
+href="#fn1" class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a>). Times are rough, for a practiced
+reader and a ciphertext of about 300 letters.</p>
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -598,6 +600,153 @@ role="doc-noteref"><sup>11</sup></a></td>
 </tr>
 </tbody>
 </table>
+<p>Each job in this table is a line or two of Python: see With Python,
+below.</p>
+</section>
+<section id="with-python" class="level2">
+<h2>With Python</h2>
+<div class="in-app elsewhere">
+<p><strong>Tools from elsewhere</strong></p>
+<ul>
+<li><code>chi_squared</code>: How far text’s letter counts are from
+English’s: low means English. <a
+href="https://apps.thorwhalen.com/cryptology/#/guides/02-frequency-analysis">Guide
+02, With Python</a></li>
+<li>Everything else comes from <a
+href="https://apps.thorwhalen.com/cryptology/#/guides/00-python-for-codebreakers">Python
+for codebreakers</a>, the primer.</li>
+</ul>
+</div>
+<p>If you are working with a pencil, skip this section. Brute force is
+where a computer shines: “many hours” in the table above becomes a
+blink. You need three short functions and four tools from Python’s
+standard library.</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> to_letter, to_number</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> affine(text, a, b):</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The affine cipher: each letter x becomes a*x + b, mod 26.&quot;&quot;&quot;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(to_letter(a <span class="op">*</span> to_number(ch) <span class="op">+</span> b) <span class="cf">for</span> ch <span class="kw">in</span> text)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> affine_decrypt(text, a, b):</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Undo affine(text, a, b): itself an affine cipher, with a&#39;s inverse.&quot;&quot;&quot;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    inv <span class="op">=</span> <span class="bu">pow</span>(a, <span class="op">-</span><span class="dv">1</span>, <span class="dv">26</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> affine(text, inv, <span class="op">-</span>inv <span class="op">*</span> b)</span></code></pre></div>
+<p><code>affine</code> is the rule
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mn>26</mn></mrow></mrow><annotation encoding="application/x-tex">E(x) = ax + b \bmod 26</annotation></semantics></math>:
+<code>to_number</code> turns each letter into
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+and <code>to_letter</code> turns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">ax + b</annotation></semantics></math>
+back into a letter, wrapping round the 26-hour clock as it goes. For the
+inverse, Python has a tool: <code>pow(a, -1, 26)</code> is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mn>26</mn></mrow></mrow><annotation encoding="application/x-tex">a^{-1} \bmod 26</annotation></semantics></math>,
+so <code>pow(15, -1, 26)</code> is 7 and <code>pow(11, -1, 26)</code> is
+19, as in the table of inverses. Ask for <code>pow(2, -1, 26)</code> and
+Python stops with an error, because 2 has no inverse: the same fact as
+before, seen by a machine. Decrypting turns out to be another affine
+cipher, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>−</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>a</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>y</mi><mo>−</mo><msup><mi>a</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>b</mi></mrow><annotation encoding="application/x-tex">a^{-1}(y - b) = a^{-1}y - a^{-1}b</annotation></semantics></math>,
+so <code>affine_decrypt</code> just calls <code>affine</code> with the
+key
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>a</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>,</mo><mi>−</mi><msup><mi>a</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a^{-1}, -a^{-1}b)</annotation></semantics></math>.</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> gcd</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> itertools <span class="im">import</span> product</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> affine_keys():</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;All 312 affine keys (a, b): a must share no factor with 26.&quot;&quot;&quot;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [(a, b) <span class="cf">for</span> a, b <span class="kw">in</span> product(<span class="bu">range</span>(<span class="dv">26</span>), repeat<span class="op">=</span><span class="dv">2</span>) <span class="cf">if</span> gcd(a, <span class="dv">26</span>) <span class="op">==</span> <span class="dv">1</span>]</span></code></pre></div>
+<p>Two more tools. <code>gcd(a, 26)</code> is the greatest common
+divisor of <code>a</code> and 26, which is 1 exactly when <code>a</code>
+is allowed. <code>product(range(26), repeat=2)</code> hands out every
+pair of numbers from 0 to 25: (0, 0), (0, 1), and so on up to (25, 25).
+On letters, <code>product("AB", repeat=2)</code> gives the four pairs
+AA, AB, BA and BB. Of the 676 pairs, the test keeps 312.</p>
+<p>A key is now a pair, <code>(a, b)</code>, but <code>affine</code>
+wants two separate numbers. A star in front of a pair spreads it out:
+<code>cribs.affine(t, *key)</code> means
+<code>cribs.affine(t, key[0], key[1])</code>.</p>
+<p>Worked example 1 needs only the primer’s <code>caesar</code>: all 26
+keys, one per line.</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">26</span>):</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(k, cribs.caesar(<span class="st">&quot;DVVKDVSPKYVFCUDZCC&quot;</span>, <span class="op">-</span>k))</span></code></pre></div>
+<pre class="text"><code>0 DVVKDVSPKYVFCUDZCC
+1 CUUJCUROJXUEBTCYBB
+2 BTTIBTQNIWTDASBXAA
+3 ASSHASPMHVSCZRAWZZ
+4 ZRRGZROLGURBYQZVYY
+5 YQQFYQNKFTQAXPYUXX
+6 XPPEXPMJESPZWOXTWW
+7 WOODWOLIDROYVNWSVV
+8 VNNCVNKHCQNXUMVRUU
+9 UMMBUMJGBPMWTLUQTT
+10 TLLATLIFAOLVSKTPSS
+11 SKKZSKHEZNKURJSORR
+12 RJJYRJGDYMJTQIRNQQ
+13 QIIXQIFCXLISPHQMPP
+14 PHHWPHEBWKHROGPLOO
+15 OGGVOGDAVJGQNFOKNN
+16 NFFUNFCZUIFPMENJMM
+17 MEETMEBYTHEOLDMILL
+18 LDDSLDAXSGDNKCLHKK
+19 KCCRKCZWRFCMJBKGJJ
+20 JBBQJBYVQEBLIAJFII
+21 IAAPIAXUPDAKHZIEHH
+22 HZZOHZWTOCZJGYHDGG
+23 GYYNGYVSNBYIFXGCFF
+24 FXXMFXURMAXHEWFBEE
+25 EWWLEWTQLZWGDVEADD</code></pre>
+<p>Row 17 reads <code>MEETMEBYTHEOLDMILL</code>, as in the picture. The
+reading is still your job: the computer lists, you spot the English.</p>
+<p>Worked example 2, with every affine key scored by chi-squared from
+Guide 02, then the two-letter attack as a filter:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> cribs.letters(<span class="st">&quot;&quot;&quot;HFYWY CLYHI YYHQT UQWWY HJELH YTHET QUFHG HHFYY GWHUG HYRLQ</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="st">TUHFY XYHHY LHFYH ELCFG TNHFY WHLYY HIGPG TNHYX XTERE NKOFY</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="st">LYOYG LYUEQ TU&quot;&quot;&quot;</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(cribs.affine_keys()))</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>best <span class="op">=</span> <span class="bu">min</span>(cribs.affine_keys(), key<span class="op">=</span><span class="kw">lambda</span> k: cribs.chi_squared(cribs.affine_decrypt(t, <span class="op">*</span>k)))</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(best, cribs.affine_decrypt(t, <span class="op">*</span>best))</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([k <span class="cf">for</span> k <span class="kw">in</span> cribs.affine_keys() <span class="cf">if</span> cribs.affine(<span class="st">&quot;ET&quot;</span>, <span class="op">*</span>k) <span class="op">==</span> <span class="st">&quot;YH&quot;</span>])</span></code></pre></div>
+<pre class="text"><code>312
+(11, 6) THESECRETMEETINGISSETFORTENTONIGHTATTHEEASTGATEBRINGTHELETTERTHETORCHANDTHESTREETMAPANDTELLNOBODYWHEREWEAREGOING
+[(11, 6)]</code></pre>
+<p>The brute force scores all 312 keys, and the lowest score is (11, 6):
+the key you found with two equations. The last line turns the
+two-equation attack around. Instead of solving for the key, it tries
+them all and keeps every key that sends e to Y and t to H. Only one
+does, (11, 6) again.</p>
+<p>And why no one brute-forces a substitution:</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> factorial</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(factorial(<span class="dv">26</span>))</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(factorial(<span class="dv">26</span>) <span class="op">//</span> <span class="dv">10</span><span class="op">**</span><span class="dv">9</span> <span class="op">//</span> <span class="dv">3600</span> <span class="op">//</span> <span class="dv">24</span> <span class="op">//</span> <span class="dv">365</span>, <span class="st">&quot;years at a billion keys a second&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>403291461126605635584000000
+12788288341 years at a billion keys a second</code></pre>
+<p>That is the 27-digit number from the big idea, and the 12.8 billion
+years. <code>factorial</code> counts the keys; it cannot try them.</p>
+<p><strong>Cryptography corner.</strong>
+<code>cribs.affine("THE", 11, 6)</code> gives <code>HFY</code>, as in
+the grown-up version. Pick your own allowed <code>a</code> and any
+<code>b</code> to make practice ciphertexts.</p>
+<p><strong>Your turn:</strong> change the last line of worked example 2
+to solve Try it yourself 3: which keys send e to C and t to Z? Then
+decrypt <code>GCYU</code> with <code>cribs.affine_decrypt</code>.</p>
+<p>Run all of this in the <a
+href="https://colab.research.google.com/github/thorwhalen/cryptology/blob/main/python/notebooks/book-03-keys-and-brute-force.ipynb">Guide
+03 notebook</a>. The app’s lessons <a
+href="https://apps.thorwhalen.com/cryptology/#/python/numbers">numbers</a>
+and <a
+href="https://apps.thorwhalen.com/cryptology/#/python/functions">functions</a>
+build letters as numbers and functions the slow way.</p>
 </section>
 <section id="try-it-yourself" class="level2">
 <h2>Try it yourself</h2>
@@ -671,6 +820,10 @@ y. U (20) gives
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>21</mn><mo>×</mo><mn>12</mn><mo>=</mo><mn>252</mn><mo>≡</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">21 \times 12 = 252 \equiv 18</annotation></semantics></math>,
 s. The word is “keys”.</li>
 </ol>
+<p><strong>Your turn (With Python).</strong> With <code>"CZ"</code> in
+place of <code>"YH"</code>, the filter keeps one key, (5, 8), the same
+as by hand. Decrypting <code>GCYU</code> with the key (5, 8) gives
+<code>KEYS</code>.</p>
 </section>
 <section id="words-to-know" class="level2">
 <h2>Words to know</h2>

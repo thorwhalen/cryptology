@@ -58,6 +58,7 @@ ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 WRAP = 50
 RUN_TIMEOUT_S = 20
 WORKBOOK_TIMEOUT_S = 600
+BOOK_NOTEBOOKS = "book-*.ipynb"  # the book's notebooks: guides/scripts/build_book.py writes and checks them
 PLACEHOLDER = re.compile(r"\{\{(\w+)\}\}")
 STEPS = ("predict", "run", "investigate", "modify", "make")
 
@@ -593,7 +594,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.check:
         stale = [str(p.relative_to(ROOT.parent)) for p, s in files.items() if not p.exists() or p.read_text() != s]
         written = set(files)
-        extra = [str(p.relative_to(ROOT.parent)) for p in (ROOT / "notebooks").glob("*.ipynb") if p not in written]
+        extra = [str(p.relative_to(ROOT.parent)) for p in (ROOT / "notebooks").glob("*.ipynb") if p not in written and not p.match(BOOK_NOTEBOOKS)]
         if stale or extra:
             print("Out of date (run build_python.py): " + ", ".join(stale + extra), file=sys.stderr)
             return 1
@@ -601,7 +602,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     (ROOT / "notebooks").mkdir(exist_ok=True)
     for p in (ROOT / "notebooks").glob("*.ipynb"):
-        if p not in files:
+        if p not in files and not p.match(BOOK_NOTEBOOKS):
             p.unlink()
     for p, s in files.items():
         p.write_text(s)

@@ -290,6 +290,8 @@ A good crib comes from thinking about the message; checking it at every position
 | Drag a crib along a Vigenère text | about a minute a position, for hundreds of positions | Vigenère[^g06-vigenere] | dCode[^g06-dcode-vigenere] |
 | Rebuild a keyword alphabet from the key | 10 minutes | Substitution[^g06-substitution], substitution sheet[^g06-sheet-substitution] | dCode[^g06-dcode-sub] |
 
+Each job in this table is a line or two of Python: see With Python, below.
+
 [^g06-why]: [Brain, pencil or computer?](https://apps.thorwhalen.com/cryptology/#/guides/00-brain-pencil-or-computer), the chapter before Guide 1.
 [^g06-patterns]: Pattern words, an exercise in the cryptology app: [apps.thorwhalen.com/cryptology/#/ex/patterns/1](https://apps.thorwhalen.com/cryptology/#/ex/patterns/1).
 [^g06-quipqiup]: quipqiup, a substitution solver: [quipqiup.com](https://quipqiup.com/).
@@ -298,6 +300,86 @@ A good crib comes from thinking about the message; checking it at every position
 [^g06-substitution]: Substitution, in the cryptology app: [apps.thorwhalen.com/cryptology/#/workbench/substitution](https://apps.thorwhalen.com/cryptology/#/workbench/substitution). You choose the letters; it fills in the text.
 [^g06-sheet-substitution]: Substitution key and partial decrypt, a spreadsheet: [apps.thorwhalen.com/cryptology/#/tools/sheet-substitution](https://apps.thorwhalen.com/cryptology/#/tools/sheet-substitution), to copy into Google Sheets or download for Excel.
 [^g06-dcode-sub]: dCode's substitution solver: [dcode.fr/monoalphabetic-substitution](https://www.dcode.fr/monoalphabetic-substitution).
+
+## With Python
+
+<!-- cribs-elsewhere: substitute, vigenere_decrypt -->
+
+Every job in this guide is a comparison: a word's shape against a list, a crib against each stretch of ciphertext. The computer makes the comparisons. Choosing the crib stays with you.
+
+A word's pattern starts from its different letters, in the order they first appear. Python has a neat way to get them: `dict.fromkeys(word)` makes a dictionary with one key for each different letter, in order of first appearance. So `"".join(dict.fromkeys("GUARDIAN"))` gives `GUARDIN`: the keyword with its repeat crossed out.
+
+<!-- cribs: pattern, candidates -->
+
+`pattern` keeps the list of first appearances, then writes each letter as the label of its place in that list: the first new letter is A, the next is B. `candidates` keeps the words whose pattern matches the cipher word's. That is a whole pattern list in one line, made fresh each time instead of kept on paper.
+
+<!-- cribs: WORDS -->
+
+`WORDS` is a table that comes with the package: the 5,000 commonest English words, in capitals, counted from public-domain novels. Opening a file is not codebreaking, so we skip how it is read.
+
+<!-- cribs: keyword_alphabet -->
+
+`keyword_alphabet` glues three pieces: the keyword, the alphabet from the letter after the keyword's last letter, and the start of the alphabet. `dict.fromkeys` then crosses out every repeat at once.
+
+<!-- cribs: drag -->
+
+Crib dragging needs no new arithmetic. Subtracting the crib, $k \equiv c - p$, is exactly decrypting with the crib as the key, so `drag` reuses `vigenere_decrypt` unchanged at every position.
+
+<!-- cribs: stacked_pairs -->
+
+`stacked_pairs` pairs each crib letter with the letter `width` places later: the two that sit one above the other in a grid of that width.
+
+Here is Eleanor's letter. Guesses go in lower case, so you can see what is still unsolved.
+
+```python
+import cribs
+t = """RDGB EXV, EOD TDEEDB LXF IXFWR PC IBXV EOD SDDYDB. OD OPR G
+CDAXWR TDEEDB FWRDB EOD UDTT PW EOD XTR AOGYDT. VDDE VD EODBD
+GE CDHDW GWR UBPWN G TGVY. DTDGWXB"""
+print(cribs.candidates("DTDGWXB", cribs.WORDS))
+print(cribs.candidates("SDDYDB", cribs.WORDS))
+print(cribs.substitute(t, "DTGWXBREVO", "elanordtmh"))
+print(cribs.keyword_alphabet("GUARDIAN"))
+```
+
+The signature has seven candidates, and `eleanor` is not one of them: names are not in word lists, which is why names from the story make the best cribs. `SDDYDB` gives the five words of the figure. After Steps 1 to 3 the letter is half readable, and the last line is the cipher alphabet the whole message used.
+
+Now the professor's message, dragged:
+
+```python
+import cribs
+v = cribs.letters("""FTYKB RYHPR FBKED UCEQE QVHUJ MFUSH RBJVV RJADV RBTRE JSZFP
+TUVVI DPPWA XIOGH UJCWQ QXNNS KGFYU OATVS DTVPR KOCGH UJGFC
+FQXRP VIESA EFOJS""")
+fragments = cribs.drag(v, "PROFESSOR")
+print(fragments[:12])
+print(fragments.index("CONFALCON"))
+print(cribs.vigenere_decrypt(v, "FALCON"))
+```
+
+`CONFALCON` sits at index 9, which is the guide's position 10: Python counts from 0. And the width test for the submarine message:
+
+```python
+import cribs
+s = cribs.letters("""SRIRN HTRAD RHNMW YLNTB NLAAN POTRN SLAIH CUILF EEHSF AIEAP
+ATDEH MESCR OIOEK GILNT EREAW UETRE NRBTG ADBOA""")
+for width in range(2, 8):
+    pairs = cribs.stacked_pairs("SUBMARINE", width)
+    print(width, sum(pair in s for pair in pairs), "of", len(pairs))
+```
+
+Only width 5 finds all its pairs, as in the table above.
+
+**Cryptography corner.** The same tools encrypt. Eleanor's cipher alphabet is the keyword alphabet of GUARDIAN, so this line makes the start of her letter:
+
+```python
+import cribs
+print(cribs.substitute("dear tom", cribs.ALPHABET.lower(), cribs.keyword_alphabet("GUARDIAN")))
+```
+
+**Your turn.** Once you know cipher D is plain e, keep only the `cribs.candidates("TDEEDB", cribs.WORDS)` whose second letter is `E`. How many are left, and which one does T = l pick?
+
+Run all of this in the [Colab notebook for this guide](https://colab.research.google.com/github/thorwhalen/cryptology/blob/main/python/notebooks/book-06-cribs-and-patterns.ipynb). The app's lessons [Cribs](https://apps.thorwhalen.com/cryptology/#/python/cribs) and [Partial key](https://apps.thorwhalen.com/cryptology/#/python/partial-key) build the same tools the slow way, step by step.
 
 ## Try it yourself
 
@@ -341,3 +423,5 @@ cipher:  P U M ? I N O ? R S T V W X Y ? A B C D E F ? ? J L
 2. Letters 4 to 9 of the ciphertext are `GANFAE`. Subtract `secret`: G (6) minus s (18) is $-12$, plus 26 is 14, which is O. A (0) minus e (4) is $-4 + 26 = 22$, W. N (13) minus c (2) is 11, L. Carrying on gives the fragment `OWLOWL`. It repeats after three letters, and position 4 used key letter O, so position 1 did too: the key is **OWL**. The message reads `the secret door is behind the clock`.
 3. In rows of 3, `garden` stacks as `g a r` above `d e n`, giving the pairs `GD`, `AE` and `RN`. All three are in the ciphertext. In rows of 4 the pairs are `GE` and `AN`, and neither is there. The width is **3**. (The sender added two `X`s to fill the last row, which is why the ciphertext has 42 letters.)
 4. After `N` the run goes O, then Q: so P is in the keyword, and h = **Q**. After Y comes Z, so p = **Z**. After F come G and H, so w = **G** and x = **H**. The run ends J, L, skipping K, so K is a keyword letter, and d = **K**. The keyword part is `PUMKIN`, which is **PUMPKIN** with its repeated P crossed out.
+
+**Your turn (With Python).** `[w for w in cribs.candidates("TDEEDB", cribs.WORDS) if w[1] == "E"]` leaves five of the 13: `BETTER`, `LETTER`, `BENNET` (a name from the novels), `BEGGED` and `VESSEL`. Only `LETTER` starts with L, so T = l picks **letter**.
