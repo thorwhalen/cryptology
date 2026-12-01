@@ -208,7 +208,7 @@ The true answer is 5, so Friedman's guess is rough. Look at the bottom of that f
 
 ## By hand or by computer
 
-The IoC is arithmetic on counts: a calculator's job, and a computer's when there are many of them. Do each job by hand once, on a short text, so you know what it involves; then hand it over (the chapter *Brain, pencil or computer?* explains why[^g04-why]). Times are rough, for a practiced reader and a ciphertext of about 300 letters.
+The IoC is arithmetic on counts: a calculator's job, and a computer's when there are many of them. Do each job by hand two or three times, on short texts and on different days, so you know what it involves; then hand the chore over and keep the judging (the chapter *Brain, pencil or computer?* explains why, and what each choice gains and costs[^g04-why]). Times are rough, for a practiced reader and a ciphertext of about 300 letters.
 
 | Job | By hand | Learn with | Just do it |
 |---|---|---|---|

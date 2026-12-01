@@ -175,7 +175,7 @@ The beautiful part is that only two things change from cipher to cipher: **what 
 
 ## By hand or by computer
 
-This guide is about the methods computers use, so the honest answer is: do one or two steps by hand to see the idea, then let the program run thousands. Do each job by hand once, on a short text, so you know what it involves; then hand it over (the chapter *Brain, pencil or computer?* explains why[^g08-why]). Times are rough, for a practiced reader and a ciphertext of about 300 letters.
+This guide is about the methods computers use, so the honest answer is: do one or two steps by hand to see the idea, then let the program run thousands. Do each job by hand two or three times, on short texts and on different days, so you know what it involves; then hand the chore over and keep the judging (the chapter *Brain, pencil or computer?* explains why, and what each choice gains and costs[^g08-why]). Times are rough, for a practiced reader and a ciphertext of about 300 letters.
 
 | Job | By hand | Learn with | Just do it |
 |---|---|---|---|

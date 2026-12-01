@@ -156,7 +156,7 @@ A **double transposition** does a columnar transposition and then another one on
 
 ## By hand or by computer
 
-With transposition, the counts say what you face in seconds; the rearranging is where the hours go. Do each job by hand once, on a short text, so you know what it involves; then hand it over (the chapter *Brain, pencil or computer?* explains why[^g07-why]). Times are rough, for a practiced reader and a ciphertext of about 300 letters.
+With transposition, the counts say what you face in seconds; the rearranging is where the hours go. Do each job by hand two or three times, on short texts and on different days, so you know what it involves; then hand the chore over and keep the judging (the chapter *Brain, pencil or computer?* explains why, and what each choice gains and costs[^g07-why]). Times are rough, for a practiced reader and a ciphertext of about 300 letters.
 
 | Job | By hand | Learn with | Just do it |
 |---|---|---|---|

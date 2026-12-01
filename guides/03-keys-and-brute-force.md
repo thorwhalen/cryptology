@@ -202,7 +202,7 @@ So the key is $a = 11$, $b = 6$. And 11 is on the list of allowed values, which 
 
 ## By hand or by computer
 
-Brute force is the clearest case of all: trying every key is exactly the job a machine does best. Do each job by hand once, on a short text, so you know what it involves; then hand it over (the chapter *Brain, pencil or computer?* explains why[^g03-why]). Times are rough, for a practiced reader and a ciphertext of about 300 letters.
+Brute force is the clearest case of all: trying every key is exactly the job a machine does best. Do each job by hand two or three times, on short texts and on different days, so you know what it involves; then hand the chore over and keep the judging (the chapter *Brain, pencil or computer?* explains why, and what each choice gains and costs[^g03-why]). Times are rough, for a practiced reader and a ciphertext of about 300 letters.
 
 | Job | By hand | Learn with | Just do it |
 |---|---|---|---|
