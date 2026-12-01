@@ -9,7 +9,9 @@ subtitle: "The Kasiski examination: how repeated fragments give away the length 
 
 ## The big idea
 
-A Vigenère cipher hides a message by shifting each letter by a different amount, following a keyword that repeats over and over. That sounds unbreakable, and for 300 years many people thought it was. But English repeats itself. Words like "the" and "and" come up again and again. Every so often, a repeated word happens to sit under the same part of the keyword, and then it is encrypted the same way both times. The ciphertext shows a repeat. The gap between the two copies must then be a whole number of keywords long. Collect a few gaps, find the number that divides them all, and you have the length of the key. This trick was published by the Prussian army officer Friedrich Kasiski in 1863 (Charles Babbage seems to have found it earlier but never published it), and it is called the **Kasiski examination**.
+A Vigenère cipher shifts each letter of a message by a different amount, following a keyword that repeats over and over. That sounds unbreakable, and for 300 years plenty of people thought it was. But English repeats itself. "The" and "and" turn up again and again. Every so often a repeated word happens to sit under the same part of the keyword, and then it's encrypted the same way both times. The ciphertext shows a repeat.
+
+Here's the clever part. The gap between those two copies must be a whole number of keywords long. Collect a few gaps, find the number that divides them all, and you have the length of the key. The Prussian army officer Friedrich Kasiski published this trick in 1863 (Charles Babbage seems to have found it earlier but never published it), so it's called the **Kasiski examination**.
 
 ![Three copies of the word "the" encrypted with the key BRIDGE. At letters 9 and 39 the word sits under the same key letters I, D, G, so both copies become BKK. At letter 30 it sits under E, B, R and becomes XIV. The gap 39 minus 9 is 30, which is 5 times 6, a multiple of the key length.](figures/05-why-repeats.png)
 
@@ -28,7 +30,7 @@ A Vigenère cipher hides a message by shifting each letter by a different amount
 
 ### A quick reminder of the Vigenère cipher
 
-Number the letters from A = 0 to Z = 25. To encrypt, write the keyword over and over above the message. Shift each message letter forward by the number of the key letter above it, and wrap around from Z back to A. With the key `BRIDGE`:
+Number the letters from A = 0 to Z = 25. To encrypt, write the keyword over and over above the message. Shift each message letter forward by the number of the key letter above it, wrapping around from Z back to A. With the key `BRIDGE`:
 
 ```
 key:     B R I D G E B R I D G E B R ...
@@ -36,21 +38,21 @@ plain:   m e e t m e a t t h e o l d ...
 cipher:  N V M W S I B K B K K S M U ...
 ```
 
-The first letter m (12) is shifted by B (1) to give N (13). The second letter e (4) is shifted by R (17) to give V (21). And so on. Notice that the plaintext e becomes V, then M, then I, then K: the same plaintext letter turns into different ciphertext letters. That is what makes Vigenère harder than a Caesar cipher.
+The first letter m (12) is shifted by B (1) to give N (13). The second letter e (4) is shifted by R (17) to give V (21). And so on. Now follow the e's. The first becomes V, then M, then I, then K. One plaintext letter turns into four different ciphertext letters, and that's what makes Vigenère so much harder than a Caesar cipher.
 
 ### When repeats happen
 
-The key `BRIDGE` has 6 letters, so the key letters line up again every 6 letters. Letters 1, 7, 13, 19, ... are all shifted by B. Letters 2, 8, 14, ... are all shifted by R. And so on.
+The key `BRIDGE` has 6 letters, so the key lines up again every 6 letters. Letters 1, 7, 13, 19, ... are all shifted by B. Letters 2, 8, 14, ... are all shifted by R. And so on.
 
-Now suppose the word "the" appears at letter 9 and again at letter 39. The gap is $39 - 9 = 30$, and 30 is $5 \times 6$. So both copies sit under exactly the same key letters (I, D, G), and both become `BKK`. The ciphertext shows a repeat.
+Now suppose "the" appears at letter 9 and again at letter 39. The gap is $39 - 9 = 30$, and 30 is $5 \times 6$. So both copies sit under exactly the same key letters (I, D, G), and both become `BKK`. The ciphertext shows a repeat.
 
-If "the" appears at letter 30, the gap from 9 is 21, which is not a multiple of 6. That copy sits under different key letters (E, B, R) and becomes `XIV`. No repeat.
+What if "the" appears at letter 30? The gap from 9 is 21, which isn't a multiple of 6. That copy sits under different key letters (E, B, R) and becomes `XIV`. No repeat.
 
-So the rule is: **a repeat in the ciphertext usually means the same plaintext under the same key letters, so the gap is a multiple of the key length.** "Usually", because two different pieces of plaintext can now and then produce the same three ciphertext letters by accident. We will deal with those accidents below.
+So here's the rule: **a repeat in the ciphertext usually means the same plaintext under the same key letters, so the gap is a multiple of the key length.** Why "usually"? Now and then, two different pieces of plaintext produce the same three ciphertext letters by accident. We'll deal with those accidents below.
 
 ### A pencil-and-paper experiment
 
-Write any sentence that uses "the" several times. Write the keyword `CAT` over and over above it, and encrypt only the letters of each "the". Circle the copies of "the" that come out the same. Number the letters of the sentence (ignoring spaces) and subtract the starting positions of two circled copies: every such gap will be a multiple of 3.
+Write any sentence that uses "the" several times. Write the keyword `CAT` over and over above it, and encrypt only the letters of each "the". Circle the copies that come out the same. Now number the letters of the sentence (skip the spaces) and subtract the starting positions of two circled copies. Every such gap will be a multiple of 3.
 
 > **In the app:** [Repeats](https://apps.thorwhalen.com/cryptology/#/workbench/repeats) lists the runs of letters that repeat in your text, the gaps between them, and how often each number divides a gap. Its Comb view finds the key length another way, by sliding the text against itself.
 
@@ -58,37 +60,37 @@ Write any sentence that uses "the" several times. Write the keyword `CAT` over a
 
 ### Factors and multiples
 
-A **factor** (or **divisor**) of a number is a whole number that divides it with nothing left over. The factors of 18 are 1, 2, 3, 6, 9 and 18. A **multiple** of 6 is any number you get by multiplying 6 by a whole number: 6, 12, 18, 24, 30, ...
+Eighteen cookies split evenly between 1, 2, 3, 6, 9 or 18 people. Try 4 people and two cookies are left over (cue the argument). Those six numbers are the **factors** (or **divisors**) of 18: the whole numbers that divide it with nothing left over. A **multiple** of 6 is any number you get by multiplying 6 by a whole number: 6, 12, 18, 24, 30, ...
 
-If every gap is a multiple of the key length, then the key length is a factor of every gap. So we are looking for a number that is a factor of all the gaps at once: a **common factor**.
+If every gap is a multiple of the key length, then the key length is a factor of every gap. So we're hunting for a number that's a factor of all the gaps at once: a **common factor**.
 
 ### The greatest common divisor
 
-The biggest number that divides all of a set of numbers is their **greatest common divisor**, written $\gcd$. For example:
+The biggest number that divides every number in a set is their **greatest common divisor**, written $\gcd$. For example:
 
 - Factors of 18: 1, 2, 3, **6**, 9, 18
 - Factors of 30: 1, 2, 3, 5, **6**, 10, 15, 30
 - Factors of 102: 1, 2, 3, **6**, 17, 34, 51, 102
 
-The factors that appear in all three lists are 1, 2, 3 and 6. The greatest is 6, so $\gcd(18, 30, 102) = 6$.
+Which factors appear in all three lists? 1, 2, 3 and 6. The greatest is 6, so $\gcd(18, 30, 102) = 6$.
 
 ![The divisors of 18, 30 and 102 laid out as rows of tiles. The divisors 1, 2 and 3 are yellow in every row, and 6 is pink in every row: the greatest number that divides all three.](figures/05-divisors.png)
 
-Listing factors gets slow for big numbers. Euclid, the Greek mathematician, found a faster way more than 2000 years ago: **replace the bigger number by the remainder when you divide it by the smaller one, and repeat until the remainder is 0.** The last number that is not 0 is the gcd. For 102 and 30:
+Listing factors gets slow for big numbers. More than 2000 years ago the Greek mathematician Euclid found a faster way: **replace the bigger number by the remainder when you divide it by the smaller one, and repeat until the remainder is 0.** The last number that isn't 0 is the gcd. For 102 and 30:
 
 - $102 = 3 \times 30 + 12$, so the remainder is 12. Now find $\gcd(30, 12)$.
 - $30 = 2 \times 12 + 6$, so the remainder is 6. Now find $\gcd(12, 6)$.
 - $12 = 2 \times 6 + 0$. The remainder is 0, so the answer is **6**.
 
-To find the gcd of three or more numbers, find the gcd of the first two, then the gcd of that answer with the next number, and so on.
+For three or more numbers, find the gcd of the first two, then the gcd of that answer with the next number, and so on.
 
 ### Why the gcd might be too big or too small
 
-If every gap you found happened to be a multiple of 12 while the key has 6 letters, the gcd says 12. That is harmless: the key `BRIDGEBRIDGE` still breaks the message. The real danger is the opposite: one accidental repeat can drag the gcd down to 1. So careful codebreakers do not just take the gcd of everything. They make a **factor table** and count.
+Suppose every gap you found happened to be a multiple of 12, but the key has 6 letters. The gcd says 12. That's harmless: the key `BRIDGEBRIDGE` still breaks the message. The real danger runs the other way. One accidental repeat can drag the gcd down to 1. So careful codebreakers don't just take the gcd of everything. They make a **factor table** and count.
 
 ## A worked example
 
-Here is a 218-letter ciphertext. It was made with a Vigenère cipher, and we will pretend we do not know the key.
+Here's a 218-letter ciphertext, made with a Vigenère cipher. Once again, we'll pretend we don't know the key.
 
 ```
 NVMWS IBKBK KSMUU LRPBK VLTIC IQQMX IVUDV EOUBK KPBDX WNINR
@@ -102,7 +104,7 @@ BLRCP LZHGG IKPHI EWV
 
 ### Step 1: find the repeats
 
-Look for groups of three or more letters that appear more than once. Three is a good minimum: pairs repeat by accident far too often. Number the letters from 1, and write down where each repeat starts.
+Look for groups of three or more letters that appear more than once. Why three? Pairs repeat by accident far too often. Number the letters from 1, and write down where each repeat starts.
 
 ![The ciphertext written 30 letters per row. Each repeated group has its own color: BKK in red appears four times, EOUBK in yellow twice, XIV in orange twice, WNI in green twice, KPH in blue three times, UYM in purple three times, and YMUOZFI in pink twice.](figures/05-repeats-in-ciphertext.png)
 
@@ -116,7 +118,7 @@ Look for groups of three or more letters that appear more than once. Three is a 
 | `UYM` | 91, 115, 169 | 24, 54 |
 | `YMUOZFI` | 92, 170 | 78 |
 
-Long repeats like `YMUOZFI` (7 letters) are the most trustworthy: seven letters almost never match by accident.
+Long repeats like `YMUOZFI` (7 letters) are the ones to trust most. Seven letters almost never match by accident.
 
 ### Step 2: build a factor table
 
@@ -124,25 +126,25 @@ For each gap, check which of the numbers 2 to 10 divide it. A table makes the pa
 
 ![A table with one row per gap (30, 18, 102, 162, 120, 60, 12, 132, 24, 54, 78) and one column per factor from 2 to 10. A cell says yes when the factor divides the gap. The column for 6 is pink and says yes in every row. Totals: 2 divides 11 gaps, 3 divides 11, 4 divides 5, 5 divides 3, 6 divides 11, 7 divides none, 8 divides 2, 9 divides 3, 10 divides 3.](figures/05-factor-table.png)
 
-Factors 2, 3 and 6 each divide all 11 gaps. So the key length could be 2, 3 or 6. When several factors tie, the biggest of them is the best guess, because any key length that works makes all of its own factors work too. A 6-letter key makes every gap a multiple of 2 and of 3 as well. Here, $\gcd(30, 18, 102, 162, 120, 60, 12, 132, 24, 54, 78) = 6$.
+Factors 2, 3 and 6 each divide all 11 gaps. So is the key 2, 3 or 6 letters long? When several factors tie, pick the biggest. Any key length that works makes its own factors work too: a 6-letter key makes every gap a multiple of 2 and of 3 as well. Here, $\gcd(30, 18, 102, 162, 120, 60, 12, 132, 24, 54, 78) = 6$.
 
-**Our guess: the key has 6 letters.** If you know about the index of coincidence (Guide 04), you can double-check: splitting this ciphertext into 6 columns gives an average column IoC of 0.067, like English, while 3 columns give only 0.055 and 2 columns 0.048.
+**Our guess: the key has 6 letters.** If you've read about the index of coincidence (Guide 04), you can double-check. Split this ciphertext into 6 columns and the average column IoC is 0.067, like English. Three columns give only 0.055, and two give 0.048.
 
 ### Step 3: split into columns
 
-Write the ciphertext in rows of 6. Column 1 holds letters 1, 7, 13, 19, ...; column 2 holds letters 2, 8, 14, 20, ...; and so on. Every letter in one column was shifted by the same key letter, so **each column is a Caesar cipher**. Columns 1 and 2 have 37 letters each; columns 3 to 6 have 36.
+Write the ciphertext in rows of 6. Column 1 holds letters 1, 7, 13, 19, ...; column 2 holds letters 2, 8, 14, 20, ...; and so on. The same key letter shifted every letter in a column, so **each column is a Caesar cipher**. Columns 1 and 2 have 37 letters each, and columns 3 to 6 have 36.
 
 ### Step 4: solve each column as a Caesar shift
 
-Now we use frequency analysis (Guide 02, Frequency analysis, explains it fully). In plain English, e is the most common letter, then t and a. In a Caesar column, the same pattern of tall and short bars appears, just slid along the alphabet. So slide the English pattern along until its peaks line up with the column's peaks.
+Now frequency analysis takes over (Guide 02, Frequency analysis, explains it fully). In plain English, e is the most common letter, then t and a. A Caesar column shows the same pattern of tall and short bars, slid along the alphabet. So slide the English pattern along until its peaks line up with the column's peaks.
 
-Here is column 2. Its most common letters are K (8 times), U (6) and V (5).
+Take column 2. Its most common letters are K (8 times), U (6) and V (5).
 
 ![Two bar charts of column 2's letter counts in blue, with the English letter pattern drawn as an orange line. Top: the English pattern is not slid, and its peaks miss the blue bars. Bottom: the English pattern is slid by 17 places, for key letter R, and its peaks land on the blue bars: t becomes K, e becomes V, and a becomes R.](figures/05-column-fit.png)
 
-A tempting shortcut is "the most common letter is e". That would make K = e, a shift of 6 (key letter G). But then the next most common letters U and V would stand for o and p, and p is rare in English. Try instead K = t: that is a shift of 17 (key letter R), and then U = d and V = e. All three are common. Comparing the whole pattern, not just one letter, picks R clearly. (A score called **chi-squared**, explained in Guide 02, does this comparison with numbers: for column 2 it gives 29 for R and 95 for the next best shift.)
+The tempting shortcut is "the most common letter is e". That makes K = e, a shift of 6 (key letter G). But then U and V would stand for o and p, and p is rare in English. Try K = t instead. That's a shift of 17 (key letter R), and then U = d and V = e. All three are common. Compare the whole pattern, not one letter, and R wins clearly. (A score called **chi-squared**, from Guide 02, does this comparison with numbers. For column 2 it gives 29 for R and 95 for the next best shift.)
 
-Doing this for all six columns:
+Do this for all six columns:
 
 | Column | Most common letters | Best shift | Key letter |
 |---|---|---|---|
@@ -153,23 +155,23 @@ Doing this for all six columns:
 | 5 | K (4), R (4), S (3), T (3) | 6 | **G** |
 | 6 | X (6), I (4), S (4), E (4) | 4 | **E** |
 
-The key letters spell `BRIDGE`. "Most common letter = e" would have got only four of the six columns right (columns 2 and 6 fail), which is why you compare whole patterns. Shift every letter back by its key letter and the message appears:
+The key letters spell `BRIDGE`. The shortcut "most common letter = e" would have got only four of the six columns right (columns 2 and 6 fail). That's why you compare whole patterns. Shift every letter back by its key letter and the message appears:
 
 `meet me at the old mill at nine. bring the map and the lamp. the map shows the path from the old mill to the river...`
 
-When the key letters spell a real word, you almost certainly have it right. If one column gives a strange letter (`BRIDXE`), re-check that column.
+When the key letters spell a real word, you've almost certainly got it. If one column gives a strange letter (`BRIDXE`), check that column again.
 
 > **In the app:** Once you have a key length, [Vigenère](https://apps.thorwhalen.com/cryptology/#/workbench/vigenere) splits the text into slices and lets you solve each slice as a Caesar, one at a time or all side by side.
 
 ## A variant: the Beaufort cipher
 
-The Beaufort cipher, named after Admiral Francis Beaufort (the same man as the Beaufort wind scale), uses a repeating keyword just like Vigenère, but with a different rule. Instead of "plain plus key", it is "key minus plain":
+The Beaufort cipher is named after Admiral Francis Beaufort, the same man as the Beaufort wind scale. It uses a repeating keyword just like Vigenère, but with a different rule. Instead of "plain plus key", it's "key minus plain":
 
 $$\text{cipher} = \text{key} - \text{plain}$$
 
-If the answer is below 0, add 26. For example, with key letter B (1) and plain letter t (19): $1 - 19 = -18$, and $-18 + 26 = 8$, which is I. To decrypt you do exactly the same thing, $\text{plain} = \text{key} - \text{cipher}$: $1 - 8 = -7$, and $-7 + 26 = 19$, which is t. The same operation locks and unlocks. That makes Beaufort a **reciprocal** cipher.
+If the answer is below 0, add 26. Say the key letter is B (1) and the plain letter is t (19): $1 - 19 = -18$, and $-18 + 26 = 8$, which is I. To decrypt, do exactly the same thing, $\text{plain} = \text{key} - \text{cipher}$: $1 - 8 = -7$, and $-7 + 26 = 19$, which is t. The same sum both encrypts and decrypts, which makes Beaufort a **reciprocal** cipher.
 
-Here is the same message encrypted with Beaufort and the key `BRIDGE`:
+Here's the same message encrypted with Beaufort and the key `BRIDGE`:
 
 ```
 PNEKU ABYPW CQQOW VVTBY VVTAA AAQAL UNWDR EOOPW CTBFT KZAPR
@@ -179,19 +181,19 @@ QOIHT EOOPW CRWDX SSIIK EMYJX AVPPL UOUQS LQJCW NLUNX DUPHE
 PVVGN XRZGC UYBZE EGN
 ```
 
-**Kasiski still works.** The key still repeats every 6 letters, so the same plaintext under the same key letters still gives the same ciphertext. The repeats are at the same places as before (`PWC` at letters 9, 39, 57 and 159, and so on), with the same gaps.
+Does Kasiski still work? Yes. The key still repeats every 6 letters, so the same plaintext under the same key letters still gives the same ciphertext. The repeats sit at the same places as before (`PWC` at letters 9, 39, 57 and 159, and so on), with the same gaps.
 
-**This time there are accidents.** Four extra repeats turn up that are not the same plaintext at all: `BYP` (gap 56), `VVT` (gap 5), `AAA` (gap 1) and `ZPW` (gap 26). If you took the gcd of all 15 gaps you would get 1, which is useless. The factor table saves you: 6 still divides 11 of the 15 gaps, and the loners (5 and 1) stand out as accidents. **Throw out the gaps that disagree with everything else.**
+This time, though, there are accidents. Four extra repeats turn up that aren't the same plaintext at all: `BYP` (gap 56), `VVT` (gap 5), `AAA` (gap 1) and `ZPW` (gap 26). Take the gcd of all 15 gaps and you get 1, which is useless. The factor table rescues you. 6 still divides 11 of the 15 gaps, and the loners (5 and 1) stand out as accidents. **Throw out the gaps that disagree with everything else.**
 
-**Solving a column is slightly different.** In a Beaufort column, $\text{key} = \text{cipher} + \text{plain}$. Column 2's most common letter is Y (24). If Y stands for t (19), the key letter is $24 + 19 = 43$, and $43 - 26 = 17$, which is R. Once again the key comes out as `BRIDGE`.
+Solving a column changes a little. In a Beaufort column, $\text{key} = \text{cipher} + \text{plain}$. Column 2's most common letter is Y (24). If Y stands for t (19), the key letter is $24 + 19 = 43$, and $43 - 26 = 17$, which is R. Once again the key comes out as `BRIDGE`.
 
-How do you know it is Beaufort and not Vigenère? Solve the columns with both rules: the rule whose key letters spell a word is the right one. There is also a third cousin, **variant Beaufort** ($\text{cipher} = \text{plain} - \text{key}$), which is the same as Vigenère decryption, so a Vigenère solver breaks it with a "backwards" key.
+So how do you know it's Beaufort and not Vigenère? Solve the columns with both rules. The rule whose key letters spell a word is the right one. There's also a third cousin, **variant Beaufort** ($\text{cipher} = \text{plain} - \text{key}$). It's the same as Vigenère decryption, so a Vigenère solver breaks it with a "backwards" key.
 
 ## Why autokey resists Kasiski
 
-The **autokey** cipher starts with a short keyword (the **primer**) and then uses *the message itself* as the rest of the key. With primer `BRIDGE`, the first six letters are shifted by B, R, I, D, G, E, and from then on each letter is shifted by the plaintext letter six places earlier. The key never repeats with a fixed length, so there is no length to find.
+The **autokey** cipher starts with a short keyword (the **primer**) and then uses *the message itself* as the rest of the key. With primer `BRIDGE`, the first six letters are shifted by B, R, I, D, G, E. After that, each letter is shifted by the plaintext letter six places earlier. The key never repeats with a fixed length, so there's no length to find.
 
-Here is our message in autokey:
+Here's our message in autokey:
 
 ```
 NVMWS IMXXA QSLWF PPZLW ZQYPB KVVTX IVUNV TUHFH TLNPI ALPMM
@@ -201,38 +203,38 @@ WOUJG IYGTD RNSRE SSJYV PCWRX YRFZO LUBBF MSLUU HMSMR HFIBR
 EIXNI HKMLA VNYIC CCX
 ```
 
-It has far fewer repeats: `LWFP` at 13 and 141, `FPP` at 15, 74, 80 and 143, `PPZ` at 16, 75 and 144, and `ELO` at 51 and 89. The gaps are 128, 59, 6, 63, 59, 69 and 38. Their gcd is 1, and 6 divides only one of them.
+It has far fewer repeats. `LWFP` sits at 13 and 141, and `ELO` at 51 and 89. `FPP` turns up at 15, 74, 80 and 143, and `PPZ` at 16, 75 and 144. The gaps are 128, 59, 6, 63, 59, 69 and 38. Their gcd is 1, and 6 divides only one of them.
 
 ![Three bar charts, one per cipher, showing what share of the gaps each factor from 2 to 12 divides. Vigenère: 2, 3 and 6 divide every gap. Beaufort: 6 still divides about three quarters of the gaps. Autokey: no factor divides more than about 4 in 10, and 6 divides only one gap in seven.](figures/05-three-ciphers.png)
 
-Why do any repeats appear at all? In autokey, a ciphertext repeat needs both the plaintext *and* the key under it to repeat. The key under letter 13 is the plaintext at letter 7. So `LWFP` repeats because the whole phrase "at the old mi" appears twice in the message ("meet me **at the old mi**ll" and "wait **at the old mi**ll"). The gap of 128 is just the distance between two copies of a phrase. It has nothing to do with the primer's length.
+So why do any repeats appear at all? In autokey, a ciphertext repeat needs the plaintext *and* the key under it to repeat. The key under letter 13 is the plaintext at letter 7. So `LWFP` repeats because the whole phrase "at the old mi" appears twice in the message ("meet me **at the old mi**ll" and "wait **at the old mi**ll"). The gap of 128 is just the distance between two copies of a phrase. It has nothing to do with the primer's length.
 
-So when Kasiski gives gaps with no common factor, and splitting into columns never makes the letter counts look like English, suspect autokey or a running key. Those need a different attack: guessing a probable word and working out the key it implies (see Guide 06, Cribs and patterns).
+If Kasiski gives gaps with no common factor, and no number of columns makes the letter counts look like English, suspect autokey or a running key. Those need a different attack: guess a probable word and work out the key it implies (see Guide 06, Cribs and patterns).
 
 ## When to try it
 
-- The index of coincidence of the whole message is low (between about 0.038 and 0.055): several alphabets are in play.
+- The index of coincidence of the whole message is low (between about 0.038 and 0.055), so several alphabets are in play.
 - You can see repeated groups of three or more letters by eye.
-- The message is reasonably long (150 letters or more) and the key is short compared to the message. Kasiski needs each part of the key to be reused many times.
-- You want an answer you can check by hand with a pencil, without a computer.
+- The message is reasonably long (150 letters or more) and the key is short next to it. Kasiski needs each part of the key to be reused many times.
+- You want an answer you can check with a pencil, no computer needed.
 
 ### When not to
 
-- The IoC is near 0.066. One alphabet is in play: use frequency analysis instead.
+- The IoC is near 0.066. That's one alphabet, so use frequency analysis instead.
 - The message is short and the key is long. A 60-letter message with a 12-letter key may show no true repeats at all.
-- The ciphertext has an even length, no doubled letters inside pairs, and no J: that smells like Playfair (Guide 09), which also makes repeats, but for different reasons.
+- The ciphertext has an even length, no doubled letters inside pairs, and no J. That smells like Playfair (Guide 09), which also makes repeats, for different reasons.
 
 ## Traps and tips
 
 - **Use trigrams or longer.** Two-letter repeats happen by chance all the time. Count three-letter and longer repeats, and trust long ones most.
-- **Count, do not just take the gcd.** One accidental repeat can drag the gcd down to 1. A factor table shows which factor nearly all the gaps share.
+- **Count, don't just take the gcd.** One accidental repeat can drag the gcd down to 1. A factor table shows which factor nearly all the gaps share.
 - **Prefer the largest factor that almost every gap shares**, then check it with the index of coincidence (Guide 04). If the key length is 6, the gaps are also all multiples of 2 and 3, so those small factors always score at least as well.
 - **Key letters that spell a word are your best check.** `BRIDGEBRIDGE` just means your length was double the true one.
-- **A column that will not fit** usually has too few letters. Use the neighboring columns and the half-decrypted text to guess it: if the message reads `meet me at the olX mill`, the X column is off.
+- **A column that won't fit** usually has too few letters. Use the neighboring columns and the half-decrypted text to guess it. If the message reads `meet me at the olX mill`, the X column is off.
 
 ## By hand or by computer
 
-Finding repeats by eye is slow and easy to get wrong; a program finds every one. Do each job by hand two or three times, on short texts and on different days, so you know what it involves; then hand the chore over and keep the judging (the chapter *Brain, pencil or computer?* explains why, and what each choice gains and costs[^g05-why]). Times are rough, for a practiced reader and a ciphertext of about 300 letters.
+Finding repeats by eye is slow and easy to get wrong. A program finds every one. Do each job by hand two or three times, on short texts and on different days, so you know what it involves. Then hand the chore over and keep the judging (the chapter *Brain, pencil or computer?* explains why, and what each choice gains and costs[^g05-why]). Times are rough, for a practiced reader and a ciphertext of about 300 letters.
 
 | Job | By hand | Learn with | Just do it |
 |---|---|---|---|
@@ -255,31 +257,32 @@ Each job in this table is a line or two of Python: see With Python, below.
 
 <!-- cribs-elsewhere: best_shift, vigenere, vigenere_decrypt, gcd -->
 
-If you are working with a pencil, skip this section. Here the whole Kasiski examination becomes four short functions, and solving the columns becomes one more. One difference to keep in mind: Python counts positions from 0, so where the guide says "letter 9", Python says 8. The gaps are the same.
+Working with a pencil? Skip this section. Here the whole Kasiski examination becomes four short functions, and solving the columns becomes one more. One thing to keep in mind: Python counts positions from 0, so where the guide says "letter 9", Python says 8. The gaps come out the same.
 
 <!-- cribs: where, repeats -->
 
-`where` slides along the text and keeps every position where `piece` starts. `repeats` uses a **dictionary comprehension**: a comprehension that builds a dictionary, with a key and a value for each item. `{w: len(w) for w in ["THE", "AND", "BRIDGE"]}` gives THE 3, AND 3 and BRIDGE 6. In `repeats`, the keys are the runs of `n` letters that `Counter` saw more than once, and each value is the list of places where that run starts.
+`where` slides along the text and keeps every position where `piece` starts. `repeats` uses a **dictionary comprehension**, which is a comprehension that builds a dictionary, with a key and a value for each item. `{w: len(w) for w in ["THE", "AND", "BRIDGE"]}` gives THE 3, AND 3 and BRIDGE 6. In `repeats`, the keys are the runs of `n` letters that `Counter` saw more than once, and each value is the list of places where that run starts.
 
 <!-- cribs: gaps, factor_table -->
 
-`gaps` takes each list of places and subtracts neighbors: `zip(places, places[1:])` pairs each place with the next one. `factor_table` is Step 2's table, turned on its side: for each `d` from 2 to 12, `sum` counts the gaps that `d` divides.
+`gaps` takes each list of places and subtracts neighbors. `zip(places, places[1:])` pairs each place with the next one. `factor_table` is Step 2's table turned on its side: for each `d` from 2 to 12, `sum` counts the gaps that `d` divides.
 
 <!-- cribs: find_key -->
 
-Steps 3 and 4 in one line: cut the text into `n` columns, solve each one as a Caesar with Guide 02's `best_shift`, and turn the shifts into key letters.
+That's Steps 3 and 4 in one line. Guide 02's `best_shift` solves each of the `n` columns as a Caesar, and the shifts become key letters.
 
 <!-- cribs: beaufort, autokey_decrypt -->
 
-`beaufort` is key minus letter, so one call both encrypts and decrypts. `autokey_decrypt` cannot be a one-liner, because each key letter is a plain letter it has only just found. So a loop grows `plain` one letter at a time, and the key letter for the next one is `(primer + plain)[len(plain)]`.
+`beaufort` is key minus letter, so one call both encrypts and decrypts. `autokey_decrypt` can't be a one-liner, because each key letter is a plain letter it has only just found. So a loop grows `plain` one letter at a time, and the key letter for the next one is `(primer + plain)[len(plain)]`.
 
-The worked example, by computer. `gcd` from Python's `math` module takes the greatest common divisor of any number of numbers, and the star spreads the list of gaps into it:
+Here's the worked example, by computer. `gcd` from Python's `math` module takes the greatest common divisor of any number of numbers, and the star spreads the list of gaps into it:
 
 ```python
 import cribs
 from math import gcd
 
-v = cribs.letters("""NVMWS IBKBK KSMUU LRPBK VLTIC IQQMX IVUDV EOUBK KPBDX WNINR
+v = cribs.letters("""
+NVMWS IBKBK KSMUU LRPBK VLTIC IQQMX IVUDV EOUBK KPBDX WNINR
 XVNSX JBKKT BKPIX SNKPH UPEDQ ORXPK PHXMW VZDTH UYMUO ZFITH
 GHTKW WNIDR DHOJU YMSGX IZAIR SPUMG CEJKI WZLFF TGSMM CCQZM
 MUIZT EOUBK KRGFT OUAUY MUOZF IVRXX IUWQU XMZOK ZXIVT DSTVE
@@ -287,11 +290,12 @@ BLRCP LZHGG IKPHI EWV""")
 for run, places in cribs.repeats(v).items():
     print(run, places)
 g = cribs.gaps(v)
-print(g, gcd(*g))
+print(*g)
+print(gcd(*g))
 print(cribs.factor_table(g))
 ```
 
-The code counts every run of three letters, so it sees the long repeats in pieces. `EOUBK` shows up as three repeats, `EOU`, `OUB` and `UBK`, each with the gap 120, and `YMUOZFI` as five, each with the gap 78. That makes 17 gaps where the guide's table has 11. The extra gaps are copies, not accidents, so the verdict is the same: 2, 3 and 6 divide all 17, and the gcd is 6. Now the key:
+The code counts every run of three letters, so it sees the long repeats in pieces. `EOUBK` shows up as three repeats (`EOU`, `OUB` and `UBK`), each with the gap 120, and `YMUOZFI` as five, each with the gap 78. That makes 17 gaps where the guide's table has 11. The extra gaps are copies, not accidents, so the verdict doesn't change: 2, 3 and 6 divide all 17, and the gcd is 6. Now the key:
 
 ```python
 import cribs
@@ -302,7 +306,7 @@ print(key, cribs.vigenere_decrypt(v, key)[:60])
 
 `BRIDGE`, and the meeting at the old mill.
 
-**Cryptography corner.** Make the Beaufort and autokey versions from the plaintext. Autokey encryption needs no new function: it is a Vigenère cipher whose key is the primer followed by the message itself, `vigenere(plain, "BRIDGE" + plain)`, and `zip` stops when the message runs out.
+**Cryptography corner.** Make the Beaufort and autokey versions from the plaintext. Autokey encryption needs no new function. It's a Vigenère cipher whose key is the primer followed by the message itself, `vigenere(plain, "BRIDGE" + plain)`, and `zip` stops when the message runs out.
 
 ```python
 import cribs
@@ -313,12 +317,13 @@ b = cribs.beaufort(plain, "BRIDGE")
 a = cribs.vigenere(plain, "BRIDGE" + plain)
 for t in [v, b, a]:
     g = cribs.gaps(t)
-    print(len(g), gcd(*g), cribs.factor_table(g))
+    print(len(g), gcd(*g))
+    print(cribs.factor_table(g))
 print(cribs.find_key(b, 6), cribs.beaufort(b, "BRIDGE")[:30])
 print(cribs.autokey_decrypt(a, "BRIDGE")[:30])
 ```
 
-`b` and `a` are exactly the Beaufort and autokey ciphertexts printed above. For Beaufort the code finds 21 gaps where the guide lists 15 (the long repeats again, in pieces). The accidents drag the gcd down to 1, yet 6 still divides 17 of the 21. For autokey it finds 8 gaps (`LWFP` counts twice, as `LWF` and `WFP`), the gcd is 1, and 6 divides just one. The last line shows the test for the right rule: `find_key` solves columns the Vigenère way, so on the Beaufort text its key letters spell nothing, while `beaufort` with `BRIDGE` reads the message.
+`b` and `a` are exactly the Beaufort and autokey ciphertexts printed above. For Beaufort the code finds 21 gaps where the guide lists 15 (the long repeats again, in pieces). The accidents drag the gcd down to 1, yet 6 still divides 17 of the 21. For autokey it finds 8 gaps (`LWFP` counts twice, as `LWF` and `WFP`), the gcd is 1, and 6 divides just one. The last line shows how to tell the two rules apart. `find_key` solves columns the Vigenère way, so on the Beaufort text its key letters spell nothing, while `beaufort` with `BRIDGE` reads the message.
 
 **Your turn:** run `cribs.find_key(v, 12)` and `cribs.find_key(v, 3)`. What do you get, and why does one of them still read the message?
 

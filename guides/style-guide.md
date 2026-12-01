@@ -9,6 +9,14 @@ These guides teach cryptanalysis (breaking ciphers) to very smart 11 to 13 year 
 - Short sentences. Active voice. Second person ("you count the letters").
 - **US spelling throughout** (color, analyze, practice, center, favorite, behavior).
 
+## The voice
+
+Write like a person who loves the subject explaining it to a bright kid, never like a machine summarizing it. The voices to learn from are Randall Munroe's *What If?* (the answer first, sizes made physical, a deadpan ending), Ben Orlin's *Math with Bad Drawings* (short sentences, questions, a ladder of worked steps) and Simon Singh's codebreaking writing (the story and the people behind each method). Concrete before abstract; mix short sentences with longer ones; a question or a joke where it helps; everyday comparisons. No padding, no tidy triplets, no "not X but Y" reflexes, no throat-clearing, no closing sentence that repeats the paragraph. These are clever readers, but they are kids: one new idea at a time.
+
+**Before a chapter lands, it gets a style edit**: gauge it for machine-like wording, rewrite those passages in the voice above, and measure it against the blend of those authors (the fleet's `ductus`, `deslop` and `penlike` tools do the three steps). A chapter written or revised by an AI is not done until it has had this edit.
+
+**Code**: every code and output line is at most 72 characters, so a block copied from the PDF runs as written (the build checks it).
+
 ## The shape of every guide
 
 1. **Title and a one-line promise** ("By the end you can tell, from counting letters alone, whether a message uses one alphabet or several.")

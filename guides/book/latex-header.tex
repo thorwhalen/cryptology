@@ -5,6 +5,17 @@
 \usepackage[most]{tcolorbox}
 \definecolor{appgreen}{HTML}{1F9D55}
 \newtcolorbox{appbox}{enhanced, breakable, colback=appgreen!7, colframe=appgreen, boxrule=0pt, leftrule=3pt, arc=2pt, left=8pt, right=8pt, top=5pt, bottom=5pt, before skip=10pt, after skip=10pt}
-% Long lines of code wrap instead of running off the page (pandoc's highlighted code blocks).
+% Code and its output look different (scripts/app_links.lua puts each block in its box):
+% Python in a shaded box labelled "Python", the output it prints in a white box with a
+% colored left rule labelled "Output". Both are set a size smaller, so a line of 72
+% characters (the book's limit, checked by scripts/book_python.py) fits inside the box.
+\definecolor{codeback}{HTML}{EEF1F5}
+\definecolor{codelabel}{HTML}{5B6573}
+\definecolor{outputrule}{HTML}{C2410C}
+\tcbset{codelabel/.style={fonttitle=\sffamily\scriptsize\bfseries, toptitle=3pt, bottomtitle=-1pt, titlerule=0pt}}
+\newtcolorbox{codebox}{enhanced, breakable, codelabel, title=Python, colback=codeback, colframe=codeback, colbacktitle=codeback, coltitle=codelabel, boxrule=0pt, arc=2pt, left=8pt, right=8pt, top=1pt, bottom=3pt, before skip=10pt, after skip=10pt, fontupper=\small}
+\newtcolorbox{outputbox}{enhanced, breakable, codelabel, title=Output, colback=white, colframe=outputrule, colbacktitle=white, coltitle=outputrule, boxrule=0.4pt, leftrule=3pt, arc=0pt, left=8pt, right=8pt, top=1pt, bottom=3pt, before={\par\vspace{-6pt}\noindent}, after skip=10pt, fontupper=\small}
+% A line too long for the page still wraps (with a small arrow) rather than run off it, but
+% the build fails if the arrow shows up in a PDF: a wrapped line breaks when pasted.
 \usepackage{fvextra}
 \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\}}

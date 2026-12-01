@@ -2,7 +2,7 @@
 <h1>Cribs and patterns</h1>
 <p><em>Guess a word, pin it to the ciphertext, and let the cipher give
 itself away</em></p>
-<p><strong>By the end you can use one guessed word to unlock a
+<p><strong>By the end you can use one guessed word to crack a
 substitution, rebuild a keyword alphabet, find a Vigenère key, and
 measure the width of a transposition.</strong></p>
 <section id="the-big-idea" class="level2">
@@ -11,9 +11,9 @@ measure the width of a transposition.</strong></p>
 a greeting. A report probably mentions the weather. A message in a story
 probably names someone you met in the last message. A word you expect to
 find in the plaintext is called a <strong>crib</strong> (or a
-<strong>probable word</strong>). If you can guess where the crib sits in
-the ciphertext, you can line the two up and read off part of the key.
-And part of the key is usually enough to get the rest.</p>
+<strong>probable word</strong>). Guess where the crib sits in the
+ciphertext, line the two up, and you can read off part of the key. Part
+of the key is usually enough to get the rest.</p>
 <figure>
 <img width="1340" height="989" src="figures/06-crib-idea.png"
 alt="A substitution ciphertext drawn as word tiles. Three cribs are written under their tiles: “dear tom” at the start (a greeting), “the” under the commonest three-letter word, and “eleanor” under the last word (a name from an earlier message)." />
@@ -26,8 +26,8 @@ message).</figcaption>
 </section>
 <section id="which-ciphers-it-breaks" class="level2">
 <h2>Which ciphers it breaks</h2>
-<p>Cribs are the most general tool in this whole series. What changes
-from cipher to cipher is how you “line up” the crib.</p>
+<p>Cribs are the most general tool in this whole series. The only thing
+that changes from cipher to cipher is how you “line up” the crib.</p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -100,8 +100,8 @@ section).</td>
 </section>
 <section id="where-good-cribs-come-from" class="level2">
 <h2>Where good cribs come from</h2>
-<p>A crib is only useful if it is likely to be right. Good sources, from
-strongest to weakest:</p>
+<p>A crib is only useful if it’s likely to be right. Here are good
+sources, strongest first:</p>
 <ul>
 <li><strong>Names and words from earlier messages.</strong> In a puzzle
 series, characters, places and objects come back. If the last message
@@ -112,15 +112,15 @@ and end with a name. Reports start with a date or a place.</li>
 stolen painting probably contains <code>painting</code>,
 <code>museum</code> or <code>gallery</code>.</li>
 <li><strong>The commonest words.</strong> <code>the</code>,
-<code>and</code>, <code>that</code>, <code>of</code>. Weak on their own,
-because they fit almost anywhere, but strong once you have a few other
-letters.</li>
+<code>and</code>, <code>that</code>, <code>of</code>. On their own
+they’re weak, because they fit almost anywhere. Once you have a few
+other letters, they get strong.</li>
 <li><strong>Habits of the sender.</strong> Spelled-out numbers, a
 favorite sign-off, the same phrase at the start of every message.</li>
 </ul>
 <p>A long crib beats a short one. A crib with repeated letters (like
 <code>letter</code> or <code>keeper</code>) beats one without, because
-repeats show up in the ciphertext as a pattern you can spot.</p>
+the repeats show up in the ciphertext as a pattern you can spot.</p>
 </section>
 <section id="why-it-works-word-patterns" class="level2">
 <h2>Why it works: word patterns</h2>
@@ -128,10 +128,10 @@ repeats show up in the ciphertext as a pattern you can spot.</p>
 <h3>Patterns survive substitution</h3>
 <p>A substitution cipher replaces each letter with another letter,
 always the same one. So if a word has two letters the same, its
-ciphertext also has two letters the same, in the same places. The
-letters change; the <strong>shape</strong> does not.</p>
+ciphertext has two letters the same too, in the same places. The letters
+change. The <strong>shape</strong> doesn’t.</p>
 <p>To write that shape down, label the letters of a word in the order
-they first appear: the first new letter is A, the next new letter is B,
+they first appear. The first new letter is A, the next new letter is B,
 and so on. A letter that comes back gets its old label again.</p>
 <ul>
 <li><code>that</code>: t is A, h is B, a is C, and t comes back as A.
@@ -203,8 +203,8 @@ large collection of books):</p>
 </tbody>
 </table>
 <p>So a ciphertext word with pattern ABBCBD has only five common
-candidates. Once you know even one or two of its letters, usually only
-one candidate survives.</p>
+candidates. Know even one or two of its letters and usually just one
+survives.</p>
 <figure>
 <img width="1340" height="955" src="figures/06-pattern-lookup.png"
 alt="The ciphertext word SDDYDB, with e, e, e and r already known. Its pattern ABBCBD has five common words. Seemed, assist and peered have the wrong letters, deeper needs a d that is already used, and keeper fits." />
@@ -223,17 +223,17 @@ letters.</p>
 </section>
 <section id="a-worked-example-a-keyword-substitution" class="level2">
 <h2>A worked example: a keyword substitution</h2>
-<p>Here is a message, with its word breaks kept. In the previous puzzle,
-a girl called Eleanor wrote to her friend Tom.</p>
+<p>Here’s a message with its word breaks kept. In the previous puzzle, a
+girl called Eleanor wrote to her friend Tom.</p>
 <pre><code>RDGB EXV, EOD TDEEDB LXF IXFWR PC IBXV EOD SDDYDB. OD OPR G
 CDAXWR TDEEDB FWRDB EOD UDTT PW EOD XTR AOGYDT. VDDE VD EODBD
 GE CDHDW GWR UBPWN G TGVY. DTDGWXB</code></pre>
 <section id="step-1-the-name" class="level3">
 <h3>Step 1: the name</h3>
 <p>The last word, <code>DTDGWXB</code>, stands alone after the final
-full stop, just where a signature goes. Its pattern is ABACDEF, and so
-is the pattern of <code>eleanor</code>. Try it. That gives six letters
-at once: cipher D = e, T = l, G = a, W = n, X = o, B = r.</p>
+period, right where a signature goes. Its pattern is ABACDEF. So is the
+pattern of <code>eleanor</code>. Try it. Six letters at once: cipher D =
+e, T = l, G = a, W = n, X = o, B = r.</p>
 </section>
 <section id="step-2-the-greeting" class="level3">
 <h3>Step 2: the greeting</h3>
@@ -245,29 +245,29 @@ d. The second word <code>EXV</code> reads <code>?o?</code>, and
 <section id="step-3-the-commonest-word" class="level3">
 <h3>Step 3: the commonest word</h3>
 <p><code>EOD</code> appears four times. With E = t and D = e it reads
-<code>t?e</code>, which must be <code>the</code>. So O = h.</p>
+<code>t?e</code>. What else could that be but <code>the</code>? So O =
+h.</p>
 </section>
 <section id="step-4-patterns-check-the-guesses" class="level3">
 <h3>Step 4: patterns check the guesses</h3>
-<p><code>TDEEDB</code> now reads <code>letter</code>. It has pattern
-ABCCBD, as <code>letter</code> should, so the guesses agree with each
-other. <code>SDDYDB</code> reads <code>?ee?er</code>. Its pattern is
-ABBCBD, and of the five common words with that pattern only
-<code>deeper</code> and <code>keeper</code> match <code>?ee?er</code>.
-But plain d is already taken (cipher R), so it is <code>keeper</code>: S
-= k, Y = p.</p>
+<p><code>TDEEDB</code> now reads <code>letter</code>, and its pattern is
+ABCCBD, as it should be. The guesses agree with each other.
+<code>SDDYDB</code> reads <code>?ee?er</code>. Its pattern is ABBCBD,
+and of the five common words with that pattern only <code>deeper</code>
+and <code>keeper</code> match <code>?ee?er</code>. But plain d is
+already taken (cipher R), so it’s <code>keeper</code>: S = k, Y = p.</p>
 </section>
 <section id="step-5-the-rest-falls-out" class="level3">
 <h3>Step 5: the rest falls out</h3>
-<p>With 12 letters known, every word is nearly readable:
+<p>With 12 letters known, every word is nearly readable.
 <code>LXF</code> is <code>you</code>, <code>IBXV</code> is
 <code>from</code>, <code>CDAXWR</code> is <code>second</code>,
 <code>CDHDW</code> is <code>seven</code>, and so on. The message is:</p>
 <p><code>dear tom, the letter you found is from the keeper. he hid a second letter under the bell in the old chapel. meet me there at seven and bring a lamp. eleanor</code></p>
-<p>You have now found 21 of the 26 letters of the cipher alphabet. The
+<p>You’ve now found 21 of the 26 letters of the cipher alphabet. The
 message never used j, q, w, x or z, so those five are still missing. For
-this message that does not matter, but if the next message uses the same
-key, it will. That is where the keyword comes in.</p>
+this message that doesn’t matter. If the next message uses the same key,
+it will. That’s where the keyword comes in.</p>
 </section>
 </section>
 <section id="rebuilding-a-keyword-alphabet" class="level2">
@@ -277,15 +277,15 @@ key, it will. That is where the keyword comes in.</p>
 <p>A random cipher alphabet is hard to remember, so people build one
 from a <strong>keyword</strong>:</p>
 <ol type="1">
-<li>Write the keyword, crossing out any letter you have already written.
+<li>Write the keyword, crossing out any letter you’ve already written.
 <code>GUARDIAN</code> becomes <code>GUARDIN</code>.</li>
 <li>Carry on with the rest of the alphabet in order, starting from the
 letter after the keyword’s last letter, skipping letters already used,
-and wrapping round from Z to A.</li>
+and wrapping around from Z to A.</li>
 </ol>
 <p>After <code>GUARDIN</code> the alphabet carries on from O: O, P, Q,
-(R is used), S, T, (U is used), V, W, X, Y, Z, then round to (A is used)
-B, C, (D is used) E, F, (G is used) H, (I is used) J, K, L, M.</p>
+(R is used), S, T, (U is used), V, W, X, Y, Z, then around to (A is
+used) B, C, (D is used) E, F, (G is used) H, (I is used) J, K, L, M.</p>
 <pre><code>plain:   a b c d e f g h i j k l m n o p q r s t u v w x y z
 cipher:  G U A R D I N O P Q S T V W X Y Z B C E F H J K L M</code></pre>
 <p>Some puzzle makers start the second part from A instead of from the
@@ -295,18 +295,15 @@ Either way, the idea below works.</p>
 <section id="seeing-part-of-it-is-enough" class="level3">
 <h3>Seeing part of it is enough</h3>
 <p>Write the 21 letters you found under the plain alphabet, with a
-<code>?</code> for the five you are missing:</p>
+<code>?</code> for the five you’re missing:</p>
 <pre><code>plain:   a b c d e f g h i j k l m n o p q r s t u v w x y z
 found:   G U A R D I N O P ? S T V W X Y ? B C E F H ? ? L ?</code></pre>
-<p>Two things jump out:</p>
-<ul>
-<li><strong>The start spells a word.</strong> G U A R D I N looks like
-<code>guardian</code> with its repeated A crossed out.</li>
-<li><strong>The rest is in alphabetical order.</strong> From O onward
-the found letters climb through the alphabet: O P ? S T V W X Y ? B C E
-F H ? ? L ?. The only letters that ever get skipped are letters of the
-keyword.</li>
-</ul>
+<p>Two things jump out. First, the start spells a word: G U A R D I N
+looks like <code>guardian</code> with its repeated A crossed out.
+Second, the rest is in alphabetical order. From O onward the found
+letters climb through the alphabet: O P ? S T V W X Y ? B C E F H ? ? L
+?. The only letters that ever get skipped are letters of the
+keyword.</p>
 <p>So the gaps fill themselves. Between P and S the only unused letter
 is Q, so j = Q. After Y comes Z, so q = Z. Between H and L the unused
 letters are J and K, so w = J and x = K. After L the only letter left is
@@ -339,9 +336,9 @@ substitution</a>.</p>
 <h3>Letters as numbers</h3>
 <p>To work with the Vigenère cipher you need letters as numbers: A = 0,
 B = 1, C = 2, and so on up to Z = 25. Encryption <strong>adds</strong>
-the key letter to the plain letter. If the sum goes past 25, you take
-away 26 so that it wraps back round to the start of the alphabet.</p>
-<p>Mathematicians write “wrap round after 26” as
+the key letter to the plain letter. If the sum goes past 25, take away
+26 so it wraps back around to the start of the alphabet.</p>
+<p>Mathematicians write “wrap around after 26” as
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mn>26</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\pmod{26}</annotation></semantics></math>,
 read “modulo 26” or “mod 26”. The Vigenère rule is</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>≡</mo><mi>p</mi><mo>+</mo><mi>k</mi><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mn>26</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">c \equiv p + k \pmod{26}</annotation></semantics></math></p>
@@ -353,7 +350,7 @@ the key letter and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
 the cipher letter. The sign
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≡</mo><annotation encoding="application/x-tex">\equiv</annotation></semantics></math>
-means “is the same, once you have wrapped round”. For example, plain s
+means “is the same, once you’ve wrapped around”. For example, plain s
 (18) with key letter L (11) gives
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><mo>+</mo><mn>11</mn><mo>=</mo><mn>29</mn></mrow><annotation encoding="application/x-tex">18 + 11 = 29</annotation></semantics></math>,
 and
@@ -362,7 +359,7 @@ which is D.</p>
 </section>
 <section id="turning-the-rule-round" class="level3">
 <h3>Turning the rule round</h3>
-<p>If you know the cipher letter and you have <em>guessed</em> the plain
+<p>If you know the cipher letter and you’ve <em>guessed</em> the plain
 letter, you can work out the key letter by subtracting:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≡</mo><mi>c</mi><mo>−</mo><mi>p</mi><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mn>26</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">k \equiv c - p \pmod{26}</annotation></semantics></math></p>
 <p>If the answer is negative, add 26. That one line is the whole of crib
@@ -376,19 +373,19 @@ Same method, different sum.</p>
 </section>
 <section id="a-worked-example-crib-dragging-a-vigenère" class="level2">
 <h2>A worked example: crib dragging a Vigenère</h2>
-<p>Here is a 115-letter Vigenère ciphertext. The story tells us it is
+<p>Here’s a 115-letter Vigenère ciphertext. The story tells us it’s
 about a professor, so <code>professor</code> is a good crib.</p>
 <pre><code>FTYKB RYHPR FBKED UCEQE QVHUJ MFUSH RBJVV RJADV RBTRE JSZFP
 TUVVI DPPWA XIOGH UJCWQ QXNNS KGFYU OATVS DTVPR KOCGH UJGFC
 FQXRP VIESA EFOJS</code></pre>
-<p>(The groups of five are only for reading. They are not word
+<p>(The groups of five are only for reading. They aren’t word
 breaks.)</p>
 <section id="step-1-slide-and-subtract" class="level3">
 <h3>Step 1: slide and subtract</h3>
 <p>Put the crib under the first nine ciphertext letters and subtract,
 letter by letter. Then move the crib one place to the right and do it
-again. At each position you get a nine-letter “key fragment”. At a wrong
-position the fragment is gibberish. At the right position it is a piece
+again. Each position gives you a nine-letter “key fragment”. At a wrong
+position the fragment is gibberish. At the right position it’s a piece
 of the real key, so it should look like part of a word, or a word
 repeating.</p>
 <figure>
@@ -493,7 +490,7 @@ steps.</figcaption>
 <section id="step-2-read-the-key" class="level3">
 <h3>Step 2: read the key</h3>
 <p><code>CONFALCON</code> is the word <code>falcon</code>, starting
-partway through and going round again. The fragment repeats after six
+partway through and going around again. The fragment repeats after six
 letters (C O N F A L, then C O N), so the key has <strong>6</strong>
 letters. Position 10 used key letter C. Counting back, position 9 used
 L, 8 used A, 7 used F, and position 1 used the same key letter as
@@ -503,24 +500,24 @@ position 7. So the key, read from the start, is <code>FALCON</code>.</p>
 <h3>Step 3: check</h3>
 <p>Decrypt the whole message with <code>FALCON</code>:
 <code>at nine the professor left the museum by the east door. the map is hidden inside the clock in his study. find it before the guards return at dawn</code>.
-Done, and you never needed to find the key length first.</p>
+Done. You never even needed the key length.</p>
 </section>
 <section id="why-a-short-crib-is-risky" class="level3">
 <h3>Why a short crib is risky</h3>
 <p>Try the same thing with the crib <code>the</code>. There are 113
 positions, and only one gives a common three-letter word as its
-fragment: position 4 gives <code>RUN</code>. But that is a false alarm!
-The first real <code>the</code> is at position 7, and its fragment is
-<code>FAL</code>, which is not a word at all, just the start of
-<code>falcon</code>. Short cribs give too many accidents and too few
-clues. Use the longest crib you trust.</p>
+fragment: position 4 gives <code>RUN</code>. Got it? Sadly, no.
+<code>RUN</code> is a false alarm. The first real <code>the</code> is at
+position 7, and its fragment is <code>FAL</code>, which isn’t a word at
+all, just the start of <code>falcon</code>. Short cribs give too many
+accidents and too few clues. Use the longest crib you trust.</p>
 </section>
 </section>
 <section id="cribs-for-transposition" class="level2">
 <h2>Cribs for transposition</h2>
-<p>A transposition keeps every letter and only moves them. So you cannot
-subtract anything. Instead, a crib tells you <strong>where letters must
-end up next to each other</strong>.</p>
+<p>A transposition keeps every letter and only moves them. So there’s
+nothing to subtract. Instead, a crib tells you <strong>where letters
+must end up next to each other</strong>.</p>
 <p>In a columnar transposition with
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
 columns, you write the message in rows of
@@ -535,8 +532,8 @@ the width is
 then for every letter of the crib, the letter
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
 places later must appear right after it somewhere in the ciphertext.</p>
-<p>Here is a 90-letter columnar transposition. The story says a
-submarine is involved.</p>
+<p>Here’s a 90-letter columnar transposition. The story says a submarine
+is involved.</p>
 <pre><code>SRIRN HTRAD RHNMW YLNTB NLAAN POTRN SLAIH CUILF EEHSF AIEAP
 ATDEH MESCR OIOEK GILNT EREAW UETRE NRBTG ADBOA</code></pre>
 <p>(Again, the groups of five are only for reading. A pair can be split
@@ -546,9 +543,9 @@ above <code>r i n e</code>. The stacked pairs are <code>SR</code>,
 <code>UI</code>, <code>BN</code> and <code>ME</code>. All four appear in
 the ciphertext (it even starts with <code>SR</code>). In rows of 4 the
 stacked pairs are <code>SA</code>, <code>UR</code>, <code>BI</code>,
-<code>MN</code>, <code>AE</code>, and none of them appears. Notice that
-it does not matter where in the message the crib starts: the pairs are
-the same.</p>
+<code>MN</code>, <code>AE</code>, and none of them appears. It doesn’t
+even matter where in the message the crib starts. The pairs are the
+same.</p>
 <figure>
 <img width="1563" height="845" src="figures/06-transposition-grids.png"
 alt="The crib SUBMARINE written in rows of 3, 4 and 5. Bars join the letters stacked in each column: green if that pair appears in the ciphertext, red if not. Width 3 has 2 of 6 pairs, width 4 has 0 of 5, width 5 has 4 of 4." />
@@ -557,7 +554,7 @@ alt="The crib SUBMARINE written in rows of 3, 4 and 5. Bars join the letters sta
 pair appears in the ciphertext, red if not. Width 3 has 2 of 6 pairs,
 width 4 has 0 of 5, width 5 has 4 of 4.</figcaption>
 </figure>
-<p>Do this for every width you think possible and compare the share of
+<p>Try this for every width you think possible, and compare the share of
 pairs found:</p>
 <table style="width:100%;">
 <colgroup>
@@ -602,32 +599,33 @@ test.</figcaption>
 </figure>
 <p>Only width 5 finds every pair. Some wrong widths find a few pairs by
 luck, because common pairs like <code>AN</code> and <code>RE</code> turn
-up anywhere. Then the crib helps again: the pairs tell you which
+up anywhere. Then the crib helps again. The pairs tell you which
 ciphertext columns hold which plaintext letters, and that helps you put
 the columns in order. Guide 07, Transposition detective work, finishes
 the job.</p>
 </section>
 <section id="history-cribs-at-bletchley-park" class="level2">
 <h2>History: cribs at Bletchley Park</h2>
-<p>During the Second World War the German armed forces encrypted their
+<p>During the Second World War, the German armed forces encrypted their
 radio messages with <strong>Enigma</strong>, an electric machine with
 rotating wheels. Polish mathematicians Marian Rejewski, Jerzy Różycki
-and Henryk Zygalski first broke it in the 1930s and, in July 1939,
+and Henryk Zygalski first broke it in the 1930s. In July 1939 they
 shared their methods with Britain and France. At Bletchley Park, the
 British codebreaking center, Alan Turing designed an electro-mechanical
 machine called the <strong>bombe</strong> to search for the day’s Enigma
-settings, and Gordon Welchman improved it. Bombes were working from
+settings. Gordon Welchman improved it, and bombes were working from
 1940.</p>
-<p>A bombe could not start from nothing. It needed a crib: a guess at a
-stretch of plaintext and where it sat in the message. Military messages
-were full of routine. Weather reports contained words like
-<code>WETTERVORHERSAGE</code> (“weather forecast”). Some stations sent
-“nothing special to report” day after day. When the routine was not
-enough, the RAF sometimes laid mines in a chosen spot, so that German
-warnings would name that spot. This was called “gardening”.</p>
+<p>A bombe couldn’t start from nothing. It needed a crib: a guess at a
+stretch of plaintext and where it sat in the message. Luckily for
+Bletchley, military messages were full of routine. Weather reports
+contained words like <code>WETTERVORHERSAGE</code> (“weather forecast”).
+Some stations sent “nothing special to report” day after day. And when
+the routine wasn’t enough, the RAF sometimes laid mines in a chosen
+spot, so that German warnings would name that spot. This was called
+“gardening”: plant the mines, harvest the cribs.</p>
 <p>One quirk of Enigma made placing a crib much easier: <strong>it never
-turned a letter into itself</strong>. So if you slide a crib along a
-ciphertext and any crib letter lands on the same ciphertext letter, that
+turned a letter into itself</strong>. Slide a crib along a ciphertext,
+and if any crib letter lands on the same ciphertext letter, that
 position is impossible.</p>
 <figure>
 <img width="1434" height="1307" src="figures/06-enigma-slide.png"
@@ -653,10 +651,10 @@ first.</li>
 <li><strong>A substitution is half solved.</strong> Write out the cipher
 alphabet in plain-alphabet order and look for a keyword and an
 alphabetical run.</li>
-<li><strong>You know it is a Vigenère but the key length is
+<li><strong>You know it’s a Vigenère but the key length is
 unclear.</strong> A good crib finds the key without Kasiski or the index
 of coincidence (Guides 04 and 05).</li>
-<li><strong>You know it is a transposition</strong> (the letter counts
+<li><strong>You know it’s a transposition</strong> (the letter counts
 look like English, but nothing reads). A crib finds the width.</li>
 </ul>
 <section id="when-not-to" class="level3">
@@ -676,9 +674,9 @@ anything else.</li>
 <section id="traps-and-tips" class="level2">
 <h2>Traps and tips</h2>
 <ul>
-<li><strong>Test, do not trust.</strong> A crib is a guess. Every guess
-must agree with every other: if two cribs give two different cipher
-letters for the same plain letter, one of them is wrong.</li>
+<li><strong>Test, don’t trust.</strong> A crib is a guess, and every
+guess must agree with every other. If two cribs give two different
+cipher letters for the same plain letter, one of them is wrong.</li>
 <li><strong>Short cribs give false alarms.</strong> Dragging
 <code>the</code> along 115 letters produced <code>RUN</code> by
 accident, while the real position gave <code>FAL</code>. Prefer cribs of
@@ -691,25 +689,25 @@ along the text. For <code>letter</code>, look for any six letters where
 the 3rd and 4th match and the 2nd and 5th match. Rare patterns are found
 quickly this way.</li>
 <li><strong>Names and odd words.</strong> A name like
-<code>eleanor</code> is not in a word list, so a pattern list will not
-suggest it. That is exactly why names from earlier messages make such
+<code>eleanor</code> isn’t in a word list, so a pattern list won’t
+suggest it. That’s exactly why names from earlier messages make such
 good cribs.</li>
 <li><strong>Two keyword conventions.</strong> If the alphabetical run
 seems to break oddly, the second part of the alphabet may start from A
 instead of after the keyword. Try both.</li>
-<li><strong>Which way round?</strong> Some puzzles write the keyword
+<li><strong>Which way around?</strong> Some puzzles write the keyword
 alphabet as the <em>plain</em> row instead of the cipher row. If no
 keyword appears in the cipher row, look in the other direction.</li>
 <li><strong>Padding in transpositions.</strong> Extra letters like
-<code>X</code> at the end can create stray pairs. Do not let a single
+<code>X</code> at the end can create stray pairs. Don’t let a single
 pair decide the width.</li>
 </ul>
 </section>
 <section id="by-hand-or-by-computer" class="level2">
 <h2>By hand or by computer</h2>
-<p>A good crib comes from thinking about the message; checking it at
+<p>A good crib comes from thinking about the message. Checking it at
 every position is mechanical. Do each job by hand two or three times, on
-short texts and on different days, so you know what it involves; then
+short texts and on different days, so you know what it involves. Then
 hand the chore over and keep the judging (the chapter <em>Brain, pencil
 or computer?</em> explains why, and what each choice gains and costs<a
 href="#fn1" class="footnote-ref" id="fnref1"
@@ -767,8 +765,8 @@ below.</p>
 <div class="in-app elsewhere">
 <p><strong>Tools from elsewhere</strong></p>
 <ul>
-<li><code>substitute</code>: text with each letter of old swapped for
-the letter of new in the same place. <a
+<li><code>substitute</code>: Each letter of old swapped for the letter
+of new in its place. <a
 href="https://apps.thorwhalen.com/cryptology/#/guides/02-frequency-analysis">Guide
 02, With Python</a></li>
 <li><code>vigenere_decrypt</code>: Undo vigenere(text, key): shift back
@@ -784,11 +782,11 @@ for codebreakers</a>, the primer.</li>
 list, a crib against each stretch of ciphertext. The computer makes the
 comparisons. Choosing the crib stays with you.</p>
 <p>A word’s pattern starts from its different letters, in the order they
-first appear. Python has a neat way to get them:
+first appear. Python has a neat way to get them.
 <code>dict.fromkeys(word)</code> makes a dictionary with one key for
 each different letter, in order of first appearance. So
 <code>"".join(dict.fromkeys("GUARDIAN"))</code> gives
-<code>GUARDIN</code>: the keyword with its repeat crossed out.</p>
+<code>GUARDIN</code>, the keyword with its repeat crossed out.</p>
 <div class="sourceCode" id="cb6"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> ALPHABET</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -801,9 +799,9 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a hr
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The words with the same pattern as cipher_word.&quot;&quot;&quot;</span></span>
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [w <span class="cf">for</span> w <span class="kw">in</span> words <span class="cf">if</span> pattern(w) <span class="op">==</span> pattern(cipher_word)]</span></code></pre></div>
 <p><code>pattern</code> keeps the list of first appearances, then writes
-each letter as the label of its place in that list: the first new letter
-is A, the next is B. <code>candidates</code> keeps the words whose
-pattern matches the cipher word’s. That is a whole pattern list in one
+each letter as the label of its place in that list (the first new letter
+is A, the next is B). <code>candidates</code> keeps the words whose
+pattern matches the cipher word’s. That’s a whole pattern list in one
 line, made fresh each time instead of kept on paper.</p>
 <div class="sourceCode" id="cb7"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tables that come with the package, counted from public-domain novels:</span></span>
@@ -811,81 +809,101 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a hr
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> WORDS</span></code></pre></div>
 <p><code>WORDS</code> is a table that comes with the package: the 5,000
 commonest English words, in capitals, counted from public-domain novels.
-Opening a file is not codebreaking, so we skip how it is read.</p>
+Opening a file isn’t codebreaking, so we’ll skip how it’s read.</p>
 <div class="sourceCode" id="cb8"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> ALPHABET</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> keyword_alphabet(keyword):</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;A cipher alphabet from a keyword: its letters once, then on from its last letter.&quot;&quot;&quot;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The keyword&#39;s letters once, then on from its last letter.&quot;&quot;&quot;</span></span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    rest <span class="op">=</span> ALPHABET.index(keyword[<span class="op">-</span><span class="dv">1</span>]) <span class="op">+</span> <span class="dv">1</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(<span class="bu">dict</span>.fromkeys(keyword <span class="op">+</span> ALPHABET[rest:] <span class="op">+</span> ALPHABET[:rest]))</span></code></pre></div>
-<p><code>keyword_alphabet</code> glues three pieces: the keyword, the
-alphabet from the letter after the keyword’s last letter, and the start
-of the alphabet. <code>dict.fromkeys</code> then crosses out every
-repeat at once.</p>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    order <span class="op">=</span> keyword <span class="op">+</span> ALPHABET[rest:] <span class="op">+</span> ALPHABET[:rest]</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(<span class="bu">dict</span>.fromkeys(order))</span></code></pre></div>
+<p><code>keyword_alphabet</code> writes the keyword, then the alphabet
+from the letter after the keyword’s last letter, then the start of the
+alphabet again. That’s far too many letters, with repeats everywhere.
+<code>dict.fromkeys</code> crosses out every repeat at once.</p>
 <div class="sourceCode" id="cb9"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> vigenere_decrypt</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> drag(text, crib):</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The key fragment the crib gives at every position of a Vigenère text.&quot;&quot;&quot;</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [vigenere_decrypt(text[i:i <span class="op">+</span> <span class="bu">len</span>(crib)], crib) <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(text) <span class="op">-</span> <span class="bu">len</span>(crib) <span class="op">+</span> <span class="dv">1</span>)]</span></code></pre></div>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The key fragment the crib gives at each place in the text.&quot;&quot;&quot;</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="bu">len</span>(crib)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [vigenere_decrypt(text[i:i <span class="op">+</span> n], crib)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(text) <span class="op">-</span> n <span class="op">+</span> <span class="dv">1</span>)]</span></code></pre></div>
 <p>Crib dragging needs no new arithmetic. Subtracting the crib,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≡</mo><mi>c</mi><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">k \equiv c - p</annotation></semantics></math>,
 is exactly decrypting with the crib as the key, so <code>drag</code>
 reuses <code>vigenere_decrypt</code> unchanged at every position.</p>
 <div class="sourceCode" id="cb10"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> stacked_pairs(crib, width):</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The pairs a columnar transposition of this width puts side by side.&quot;&quot;&quot;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The pairs that end up side by side in columns of this width.&quot;&quot;&quot;</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [a <span class="op">+</span> b <span class="cf">for</span> a, b <span class="kw">in</span> <span class="bu">zip</span>(crib, crib[width:])]</span></code></pre></div>
 <p><code>stacked_pairs</code> pairs each crib letter with the letter
-<code>width</code> places later: the two that sit one above the other in
+<code>width</code> places later, the two that sit one above the other in
 a grid of that width.</p>
-<p>Here is Eleanor’s letter. Guesses go in lower case, so you can see
-what is still unsolved.</p>
+<p>Here’s Eleanor’s letter. Guesses go in lower case, so you can see
+what’s still unsolved.</p>
 <div class="sourceCode" id="cb11"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="st">&quot;&quot;&quot;RDGB EXV, EOD TDEEDB LXF IXFWR PC IBXV EOD SDDYDB. OD OPR G</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="st">CDAXWR TDEEDB FWRDB EOD UDTT PW EOD XTR AOGYDT. VDDE VD EODBD</span></span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="st">GE CDHDW GWR UBPWN G TGVY. DTDGWXB&quot;&quot;&quot;</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.candidates(<span class="st">&quot;DTDGWXB&quot;</span>, cribs.WORDS))</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.candidates(<span class="st">&quot;SDDYDB&quot;</span>, cribs.WORDS))</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="op">*</span>cribs.candidates(<span class="st">&quot;DTDGWXB&quot;</span>, cribs.WORDS))</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="op">*</span>cribs.candidates(<span class="st">&quot;SDDYDB&quot;</span>, cribs.WORDS))</span>
 <span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.substitute(t, <span class="st">&quot;DTGWXBREVO&quot;</span>, <span class="st">&quot;elanordtmh&quot;</span>))</span>
 <span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.keyword_alphabet(<span class="st">&quot;GUARDIAN&quot;</span>))</span></code></pre></div>
-<pre class="text"><code>[&#39;AGAINST&#39;, &#39;MOMENTS&#39;, &#39;SUSPECT&#39;, &#39;ALARMED&#39;, &#39;ELEGANT&#39;, &#39;POPULAR&#39;, &#39;EYELIDS&#39;]
-[&#39;SEEMED&#39;, &#39;ASSIST&#39;, &#39;DEEPER&#39;, &#39;KEEPER&#39;, &#39;PEERED&#39;]
+<pre class="output"><code>AGAINST MOMENTS SUSPECT ALARMED ELEGANT POPULAR EYELIDS
+SEEMED ASSIST DEEPER KEEPER PEERED
 dear tom, the letter LoF IoFnd PC Irom the SeeYer. he hPd a
 CeAond letter Fnder the Uell Pn the old AhaYel. meet me there
 at CeHen and UrPnN a lamY. eleanor
 GUARDINOPQSTVWXYZBCEFHJKLM</code></pre>
-<p>The signature has seven candidates, and <code>eleanor</code> is not
-one of them: names are not in word lists, which is why names from the
+<p>The signature has seven candidates, and <code>eleanor</code> isn’t
+one of them. Names aren’t in word lists, which is why names from the
 story make the best cribs. <code>SDDYDB</code> gives the five words of
 the figure. After Steps 1 to 3 the letter is half readable, and the last
 line is the cipher alphabet the whole message used.</p>
 <p>Now the professor’s message, dragged:</p>
 <div class="sourceCode" id="cb13"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> cribs.letters(<span class="st">&quot;&quot;&quot;FTYKB RYHPR FBKED UCEQE QVHUJ MFUSH RBJVV RJADV RBTRE JSZFP</span></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="st">TUVVI DPPWA XIOGH UJCWQ QXNNS KGFYU OATVS DTVPR KOCGH UJGFC</span></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="st">FQXRP VIESA EFOJS&quot;&quot;&quot;</span>)</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>fragments <span class="op">=</span> cribs.drag(v, <span class="st">&quot;PROFESSOR&quot;</span>)</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fragments[:<span class="dv">12</span>])</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fragments.index(<span class="st">&quot;CONFALCON&quot;</span>))</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.vigenere_decrypt(v, <span class="st">&quot;FALCON&quot;</span>))</span></code></pre></div>
-<pre class="text"><code>[&#39;QCKFXZGTY&#39;, &#39;EHWWNGPBA&#39;, &#39;JTNMUPXDO&#39;, &#39;VKDTDXZRK&#39;, &#39;MAKCLZNNT&#39;, &#39;CHTKNNJWN&#39;, &#39;JQBMBJSQM&#39;, &#39;SYDAXSMPD&#39;, &#39;AARWGMLGL&#39;, &#39;CONFALCON&#39;, &#39;QKWZZCKQZ&#39;, &#39;MTQYQKMCN&#39;]
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> cribs.letters(<span class="st">&quot;&quot;&quot;</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="st">FTYKB RYHPR FBKED UCEQE QVHUJ MFUSH RBJVV RJADV RBTRE JSZFP</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="st">TUVVI DPPWA XIOGH UJCWQ QXNNS KGFYU OATVS DTVPR KOCGH UJGFC</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="st">FQXRP VIESA EFOJS&quot;&quot;&quot;</span>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>fragments <span class="op">=</span> cribs.drag(v, <span class="st">&quot;PROFESSOR&quot;</span>)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, fragment <span class="kw">in</span> <span class="bu">enumerate</span>(fragments[:<span class="dv">12</span>]):</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(i, fragment)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fragments.index(<span class="st">&quot;CONFALCON&quot;</span>))</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>plain <span class="op">=</span> cribs.vigenere_decrypt(v, <span class="st">&quot;FALCON&quot;</span>)</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> line <span class="kw">in</span> cribs.chunks(plain, <span class="dv">60</span>):</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(line)</span></code></pre></div>
+<pre class="output"><code>0 QCKFXZGTY
+1 EHWWNGPBA
+2 JTNMUPXDO
+3 VKDTDXZRK
+4 MAKCLZNNT
+5 CHTKNNJWN
+6 JQBMBJSQM
+7 SYDAXSMPD
+8 AARWGMLGL
+9 CONFALCON
+10 QKWZZCKQZ
+11 MTQYQKMCN
 9
-ATNINETHEPROFESSORLEFTTHEMUSEUMBYTHEEASTDOORTHEMAPISHIDDENINSIDETHECLOCKINHISSTUDYFINDITBEFORETHEGUARDSRETURNATDAWN</code></pre>
+ATNINETHEPROFESSORLEFTTHEMUSEUMBYTHEEASTDOORTHEMAPISHIDDENIN
+SIDETHECLOCKINHISSTUDYFINDITBEFORETHEGUARDSRETURNATDAWN</code></pre>
 <p><code>CONFALCON</code> sits at index 9, which is the guide’s position
-10: Python counts from 0. And the width test for the submarine
-message:</p>
+10, because Python counts from 0. And here’s the width test for the
+submarine message:</p>
 <div class="sourceCode" id="cb15"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> cribs.letters(<span class="st">&quot;&quot;&quot;SRIRN HTRAD RHNMW YLNTB NLAAN POTRN SLAIH CUILF EEHSF AIEAP</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="st">ATDEH MESCR OIOEK GILNT EREAW UETRE NRBTG ADBOA&quot;&quot;&quot;</span>)</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> width <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">8</span>):</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    pairs <span class="op">=</span> cribs.stacked_pairs(<span class="st">&quot;SUBMARINE&quot;</span>, width)</span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(width, <span class="bu">sum</span>(pair <span class="kw">in</span> s <span class="cf">for</span> pair <span class="kw">in</span> pairs), <span class="st">&quot;of&quot;</span>, <span class="bu">len</span>(pairs))</span></code></pre></div>
-<pre class="text"><code>2 3 of 7
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> cribs.letters(<span class="st">&quot;&quot;&quot;</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="st">SRIRN HTRAD RHNMW YLNTB NLAAN POTRN SLAIH CUILF EEHSF AIEAP</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="st">ATDEH MESCR OIOEK GILNT EREAW UETRE NRBTG ADBOA&quot;&quot;&quot;</span>)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> width <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">8</span>):</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    pairs <span class="op">=</span> cribs.stacked_pairs(<span class="st">&quot;SUBMARINE&quot;</span>, width)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(width, <span class="bu">sum</span>(pair <span class="kw">in</span> s <span class="cf">for</span> pair <span class="kw">in</span> pairs), <span class="st">&quot;of&quot;</span>, <span class="bu">len</span>(pairs))</span></code></pre></div>
+<pre class="output"><code>2 3 of 7
 3 2 of 6
 4 0 of 5
 5 4 of 4
@@ -897,8 +915,9 @@ Eleanor’s cipher alphabet is the keyword alphabet of GUARDIAN, so this
 line makes the start of her letter:</p>
 <div class="sourceCode" id="cb17"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.substitute(<span class="st">&quot;dear tom&quot;</span>, cribs.ALPHABET.lower(), cribs.keyword_alphabet(<span class="st">&quot;GUARDIAN&quot;</span>)))</span></code></pre></div>
-<pre class="text"><code>RDGB EXV</code></pre>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>key <span class="op">=</span> cribs.keyword_alphabet(<span class="st">&quot;GUARDIAN&quot;</span>)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.substitute(<span class="st">&quot;dear tom&quot;</span>, cribs.ALPHABET.lower(), key))</span></code></pre></div>
+<pre class="output"><code>RDGB EXV</code></pre>
 <p><strong>Your turn.</strong> Once you know cipher D is plain e, keep
 only the <code>cribs.candidates("TDEEDB", cribs.WORDS)</code> whose
 second letter is <code>E</code>. How many are left, and which one does T
@@ -955,7 +974,7 @@ key.</li>
 subtracting a crib from the ciphertext.</li>
 <li><strong>Modulo 26</strong>
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mn>26</mn></mrow><annotation encoding="application/x-tex">\bmod 26</annotation></semantics></math>):
-wrapping round the alphabet, so that 26 counts as 0 again.</li>
+wrapping around the alphabet, so that 26 counts as 0 again.</li>
 <li><strong>Bombe</strong>: the machine designed by Alan Turing at
 Bletchley Park that used cribs to find Enigma settings.</li>
 </ul>

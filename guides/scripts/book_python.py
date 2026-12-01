@@ -8,7 +8,13 @@ The contract (also in guides/style-guide.md) has three markers, each on a line o
   line per name (its docstring's first line) linking to its home in the app, then the primer.
 - A ``python`` block whose first line is ``import cribs`` is an **example**: it is run at build
   time (each chapter in a fresh namespace, ``random`` seeded, in book order) and its printed
-  output is inserted after it as a ``text`` block.
+  output is inserted after it as an ``output`` block (```` ```output ````), which the PDF draws
+  in its own box and the web edition gets as ``<pre class="output">``.
+
+Every line of every code block of the expanded book (examples, spelled-out homes, outputs,
+and any other fenced block) is at most ``MAX_LINE`` (72) characters, so it fits the PDF's code
+boxes and pastes as written: a longer line would wrap there, and a wrapped line breaks when
+copied. The check names the ``file:line`` of the block, or the marker for a home.
 
 ``expand_book`` does all three for every chapter and runs the checks; it raises ``BookError``
 listing every problem as ``file:line: message``. The PDF, the web edition, the per-guide PDFs
@@ -40,6 +46,8 @@ NOTEBOOK_PREFIX = "book-"  # python/scripts/build_python.py leaves book-*.ipynb 
 EXAMPLE_FIRST_LINE = "import cribs"
 DATA_MODULE = "cribs.data"  # its tables are imported, never spelled out (the design's exception E1)
 SEED = 2026  # every chapter's examples start from the same random state, so builds repeat
+OUTPUT = "output"  # the info string of a pasted output block: ```output
+MAX_LINE = 72  # characters in any line of a code block: what fits the PDF's code boxes
 
 HOME = re.compile(r"^<!--\s*cribs:\s*(.*?)\s*-->\s*$")
 ELSEWHERE = re.compile(r"^<!--\s*cribs-elsewhere:\s*(.*?)\s*-->\s*$")
@@ -427,6 +435,8 @@ def expand_chapter(ch: Chapter, homes, by_id, cribs, problems: list[str], root: 
     while i < len(lines):
         line, block = lines[i], blocks.get(i)
         if block:
+            for k, n in _long_lines(block.code):
+                problems.append(f"{_where(ch, block.start + 1 + k, root)}: a code line of {n} characters (at most {MAX_LINE}, so it can be copied from the PDF): break it inside brackets, or name a value first")
             out += lines[block.start:block.end + 1]
             if block.example:
                 out += _example_output(ch, block, namespace, problems, root, lines)
@@ -434,7 +444,10 @@ def expand_chapter(ch: Chapter, homes, by_id, cribs, problems: list[str], root: 
             continue
         home, other = HOME.match(line.strip()), ELSEWHERE.match(line.strip())
         if home and all(n in homes and homes[n] is ch for n in names_in(home.group(1))):
-            out += ["```python", spelled_out(names_in(home.group(1)), cribs), "```"]
+            code = spelled_out(names_in(home.group(1)), cribs)
+            for k, n in _long_lines(code):
+                problems.append(f"{_where(ch, i, root)}: line {k + 1} of the spelled-out {home.group(1)} has {n} characters (at most {MAX_LINE}): shorten it in the cribs package")
+            out += ["```python", code, "```"]
         elif other:
             known = [n for n in names_in(other.group(1)) if n in homes or n in STDLIB]
             out.append(elsewhere_box(known, homes, by_id, cribs))
@@ -446,7 +459,7 @@ def expand_chapter(ch: Chapter, homes, by_id, cribs, problems: list[str], root: 
 
 def _example_output(ch, block, namespace, problems, root, lines) -> list[str]:
     after = next((l for l in lines[block.end + 1:] if l.strip()), "")
-    if FENCE.match(after) and FENCE.match(after).group(2) == "text":
+    if FENCE.match(after) and FENCE.match(after).group(2) in ("text", OUTPUT):
         problems.append(f"{_where(ch, block.start, root)}: a text block right after an example: outputs are inserted by the build, so remove the typed one")
     try:
         printed = run_example(block.code, namespace)
@@ -455,7 +468,15 @@ def _example_output(ch, block, namespace, problems, root, lines) -> list[str]:
         line = next((f.lineno for f in reversed(tb) if f.filename == "<example>"), 0)
         problems.append(f"{_where(ch, block.start + line, root)}: the example block starting at line {block.start + 1} raised {type(e).__name__}: {e}")
         return []
-    return ["", "```text", printed.rstrip("\n"), "```"] if printed.strip() else []
+    printed = printed.rstrip("\n")
+    for k, n in _long_lines(printed):
+        problems.append(f"{_where(ch, block.start, root)}: line {k + 1} of this example's output has {n} characters (at most {MAX_LINE}): print less per line, as a slice, with cribs.chunks, or one item per line")
+    return ["", f"```{OUTPUT}", printed, "```"] if printed.strip() else []
+
+
+def _long_lines(code: str) -> list[tuple[int, int]]:
+    """Each line over MAX_LINE characters, as (its index in code, its length)."""
+    return [(k, len(line)) for k, line in enumerate(code.split("\n")) if len(line) > MAX_LINE]
 
 
 def expand_book(chapters: list[Chapter], cribs=None, *, root: Path | None = None) -> dict[str, str]:
@@ -506,7 +527,7 @@ def notebook(ch: Chapter, expanded: str) -> dict | None:
             cells.append(_code_cell(b.code))
             i = b.end + 1
             continue
-        if b and b.info == "text" and previous_example:
+        if b and b.info == OUTPUT and previous_example:
             previous_example, i = False, b.end + 1  # the output: the notebook prints its own
             continue
         if lines[i].strip():
@@ -584,7 +605,7 @@ def self_check(cribs=None) -> list[str]:
     guide = Chapter("04-index-of-coincidence", Path("04.md"), FIXTURE_GUIDE, "Index of coincidence")
     out = expand_book([primer, other, guide], tiny)
     expect = {
-        PRIMER_ID: ['ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"', "def caesar(text, k):", "```text\nIBM\n```"],
+        PRIMER_ID: ['ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"', "def caesar(text, k):", "```output\nIBM\n```"],
         "04-index-of-coincidence": ["from itertools import cycle\nfrom cribs import shift, to_number\n\ndef vigenere", "> **Tools from elsewhere**", f"({APP_GUIDES}01-reading-the-clues)", "LXFOPV 0.333"],
     }
     for cid, pieces in expect.items():
@@ -598,6 +619,8 @@ def self_check(cribs=None) -> list[str]:
         "a listed name not used": (FIXTURE_GUIDE.replace("cribs-elsewhere: ioc", "cribs-elsewhere: ioc, gcd"), "gcd is listed"),
         "cribs code outside With Python": (FIXTURE_GUIDE.replace("No Python here.", "```python\nimport cribs\n```"), "outside the primer"),
         "a broken marker": (FIXTURE_GUIDE.replace("<!-- cribs: vigenere -->", "<!-- cribs vigenere -->"), "must be alone on its line"),
+        "a code line too long to copy": (FIXTURE_GUIDE.replace('import cribs\nprint(', 'import cribs\n' + "x = 1  # " + "-" * MAX_LINE + "\nprint("), "a code line of"),
+        "an output line too long to copy": (FIXTURE_GUIDE.replace('"ATTACK"', '"ATTACK" * 20'), "of this example's output"),
     }
     for what, (text, message) in bad_cases.items():
         try:

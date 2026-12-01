@@ -7,15 +7,15 @@ chart, score how English a text looks with one number, and crack a full
 substitution cipher using letter counts and common words.</strong></p>
 <section id="the-big-idea" class="level2">
 <h2>The big idea</h2>
-<p>In English, letters do not appear equally often. E turns up about
-once in every eight letters. Z turns up about once in every 1,300. A
-simple cipher swaps each letter for another, but it swaps it the same
-way every time. So if E was the commonest letter in the message, then
-whatever E turned into is now the commonest letter in the ciphertext.
-Count the letters in the ciphertext, compare the counts with English,
-and the disguise starts to slip. This is <strong>frequency
-analysis</strong>, and it is the oldest serious codebreaking method
-there is.</p>
+<p>Count the letters, and a simple cipher gives itself away. Here’s why.
+In English, letters don’t turn up equally often. E appears about once in
+every eight letters. Z appears about once in every 1,300. A simple
+cipher swaps each letter for another, and it swaps it the same way every
+time. So if E was the commonest letter in the message, whatever E turned
+into is now the commonest letter in the ciphertext. Count the
+ciphertext’s letters, compare the counts with English, and the disguise
+starts to slip. This is <strong>frequency analysis</strong>, the oldest
+serious codebreaking method there is.</p>
 <figure>
 <img width="1923" height="1067" src="figures/02-english-frequencies.png"
 alt="A bar chart of how often each letter appears in English. E is tallest at 12.7 percent, followed by T, A, O, I and N, highlighted in orange. J, Q, X and Z are almost zero." />
@@ -27,14 +27,14 @@ zero.</figcaption>
 </section>
 <section id="a-thousand-years-ago-in-baghdad" class="level2">
 <h2>A thousand years ago in Baghdad</h2>
-<p>The first person known to have written this method down was
+<p>The first person known to have written the method down was
 <strong>al-Kindi</strong>, a scholar who worked in Baghdad in the 800s.
 His book, <em>A Manuscript on Deciphering Cryptographic Messages</em>,
-was lost for centuries and rediscovered in an archive in Istanbul in
-1987. His instructions were roughly: take a long text in the same
-language, count how often each letter appears, then count the letters of
-the secret message, and match the commonest with the commonest, the
-second with the second, and so on. That idea broke every simple
+was lost for centuries, then turned up again in an archive in Istanbul
+in 1987. His recipe went roughly like this. Take a long text in the same
+language and count how often each letter appears. Count the letters of
+the secret message too. Then match the commonest with the commonest, the
+second with the second, and so on. That one idea broke every simple
 substitution cipher for the next several hundred years.</p>
 </section>
 <section id="which-ciphers-it-breaks" class="level2">
@@ -117,21 +117,21 @@ substitution</a>.</p>
 </section>
 <section id="why-it-works" class="level2">
 <h2>Why it works</h2>
-<p>Try this experiment. Take a page of any book and count every letter
-on it, making a tally mark under A, B, C and so on. It takes about
-twenty minutes. Then do the same with a different page from a different
-book. The two tallies will look remarkably alike. E will be at or near
-the top. T, A, O, I and N will follow. J, Q, X and Z will have only a
-few marks. Codebreakers remember the order of the top dozen as a
-nonsense phrase: <strong>ETAOIN SHRDLU</strong>.</p>
-<p>Now imagine the page had been put through a substitution cipher,
-where every e was written as F, every t as V, and so on. Your tally for
-the ciphertext would have the same tall bars and short bars. They would
-just be standing over different letters. The tall bar over F is the clue
-that F means e.</p>
-<p>This works because a simple substitution is
-<strong>consistent</strong>: the same plaintext letter always becomes
-the same ciphertext letter. That consistency is the weakness.</p>
+<p>Try this. Take a page of any book and count every letter on it, with
+a tally mark under A, B, C and so on. It takes about twenty minutes.
+Then do the same with a page from a different book. The two tallies will
+look remarkably alike. E will sit at or near the top, with T, A, O, I
+and N close behind, and J, Q, X and Z will get only a few marks each.
+Codebreakers remember the order of the top dozen as a nonsense phrase:
+<strong>ETAOIN SHRDLU</strong>. (Say it out loud. It sounds like a
+wizard sneezing.)</p>
+<p>Now imagine the page went through a substitution cipher, with every e
+written as F, every t as V, and so on. Your tally of the ciphertext
+would have the same tall bars and short bars, just standing over
+different letters. The tall bar over F is the clue that F means e.</p>
+<p>Why does this work? Because a simple substitution is
+<strong>consistent</strong>. The same plaintext letter always becomes
+the same ciphertext letter, and that consistency is its weakness.</p>
 </section>
 <section id="the-grown-up-version" class="level2">
 <h2>The grown-up version</h2>
@@ -145,26 +145,25 @@ or 11.8%. (The sign
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≈</mo><annotation encoding="application/x-tex">\approx</annotation></semantics></math>
 means “approximately equal to”.)</p>
 <p>The <strong>expected count</strong> of a letter is how many times it
-would appear if the text were perfectly average English. If English uses
-e 12.7% of the time, then in 152 letters you would expect
+would appear if the text were perfectly average English. English uses e
+12.7% of the time, so in 152 letters you’d expect
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>152</mn><mo>×</mo><mn>0.127</mn><mo>≈</mo><mn>19.3</mn></mrow><annotation encoding="application/x-tex">152 \times 0.127 \approx 19.3</annotation></semantics></math>
 copies of e.</p>
 </section>
 <section id="fitting-a-caesar-shift" class="level3">
 <h3>Fitting a Caesar shift</h3>
 <p>A Caesar cipher slides every letter the same number of places along
-the alphabet. So its bar chart is the English bar chart slid along by
-the same number of places. To find the shift, slide the ciphertext’s bar
-chart back one place at a time until its tall bars sit on top of
-English’s tall bars. With paper, you can draw the ciphertext’s counts on
-a strip and literally slide it along a printed English chart.</p>
+the alphabet. So its bar chart is English’s bar chart, slid along by
+that same number. To find the shift, slide the ciphertext’s chart back
+one place at a time until its tall bars sit on English’s tall bars. On
+paper, you can draw the ciphertext’s counts on a strip and actually
+slide it along a printed English chart.</p>
 </section>
 <section id="chi-squared-how-english-is-this" class="level3">
 <h3>Chi-squared: how English is this?</h3>
-<p>Looking at two bar charts and saying “those match well” is a
-judgment. A computer, or a tired codebreaker at midnight, needs a
-number. The standard one is called <strong>chi-squared</strong> (say
-“kai squared”;
+<p>Looking at two bar charts and saying “those match well” is a judgment
+call. A computer, or a tired codebreaker at midnight, needs a number.
+The standard one is <strong>chi-squared</strong> (say “kai squared”;
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>χ</mi><annotation encoding="application/x-tex">\chi</annotation></semantics></math>
 is the Greek letter chi).</p>
 <p>For each letter, compare the count you <strong>observed</strong>
@@ -191,12 +190,12 @@ is a huge one.</li>
 (capital sigma) means “add this up over all 26 letters”.</li>
 </ul>
 <p>A <strong>low</strong> score means the counts look like English. A
-<strong>high</strong> score means they do not. A perfect, impossible
-match would score 0. The exact value of a good score depends on the
-length of the text; what matters is that the right answer scores far
+<strong>high</strong> score means they don’t. A perfect match, which
+never happens, would score 0. What counts as a good score depends on the
+length of the text. What matters is that the right answer scores far
 lower than all the wrong ones.</p>
 <p>To use it on a Caesar cipher, try all 26 shifts. For each one, shift
-the ciphertext back, count the letters, and work out
+the ciphertext back, count the letters and work out
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math>.
 The shift with the lowest score is almost always the key.</p>
 <div class="in-app">
@@ -211,7 +210,7 @@ would.</p>
 <section id="worked-example-1-a-caesar-cipher-by-sliding-and-by-scoring"
 class="level2">
 <h2>Worked example 1: a Caesar cipher, by sliding and by scoring</h2>
-<p>Here is a ciphertext I made from an original sentence:</p>
+<p>Here’s a ciphertext I made from an original sentence:</p>
 <pre class="text"><code>PGPCJ XZCYT YRESP MLVPC ZYZFC DECPP EDPWW DESPQ TCDEW ZLQZQ
 ESPOL JEZLW LCRPM WLNVN CZHES PNCZH HLTED ZYESP HTYOZ HDTWW
 LYOAL JDHTE SLDST YJMFE EZYES LETEQ ZFYOD ZXPHS PCPTY ESPEZ
@@ -221,17 +220,16 @@ are E (18 times), P (16), Z (14), then Y, L (11 each), and C, S (10
 each).</p>
 <p><strong>Step 2: the obvious guess, and why it fails.</strong> The
 commonest ciphertext letter is E. If E stands for e, the shift is 0, and
-the ciphertext would already be English. It is not. So in this message,
-e is not the commonest letter. That happens in short texts: here, as you
-will see, the message has more t’s than e’s.</p>
+the ciphertext would already be English. It isn’t. So in this message, e
+isn’t the commonest letter. Short texts do that. This one, as you’ll
+see, has more t’s than e’s.</p>
 <p><strong>Step 3: try the next guess.</strong> Suppose P stands for e.
 From e to P is 11 places (f, g, h, i, j, k, l, m, n, o, P). Then E would
-stand for the letter 11 places before E, which is t. And Z would stand
-for o. Commonest letters t, e, o: that sounds like English.</p>
+stand for the letter 11 places before E, which is t, and Z would stand
+for o. Commonest letters t, e, o? That sounds like English.</p>
 <p><strong>Step 4: check with the bar charts.</strong> The picture below
-shows the ciphertext moved back by 0, 4 and 11 places, laid over
-English. Only the shift of 11 puts the ciphertext’s tall bars on
-English’s tall bars.</p>
+lays the ciphertext over English, moved back by 0, 4 and 11 places. Only
+the shift of 11 puts the tall bars on the tall bars.</p>
 <figure>
 <img width="2215" height="2249" src="figures/02-caesar-slide.png"
 alt="Three bar charts. In each, light blue bars show English letter frequencies and solid bars show the ciphertext moved back by some shift. At shift 0 and shift 4 the solid bars miss the blue ones, with chi-squared scores of 2037.9 and 962.8. At shift 11 they line up closely, with a chi-squared score of 14.6." />
@@ -241,9 +239,9 @@ moved back by some shift. At shift 0 and shift 4 the solid bars miss the
 blue ones, with chi-squared scores of 2037.9 and 962.8. At shift 11 they
 line up closely, with a chi-squared score of 14.6.</figcaption>
 </figure>
-<p><strong>Step 5: score every shift.</strong> Here is the chi-squared
+<p><strong>Step 5: score every shift.</strong> Here’s the chi-squared
 calculation for the shift of 11, letter by letter. The text has 152
-letters, so the expected count of each letter is 152 times its English
+letters, so each letter’s expected count is 152 times its English
 frequency.</p>
 <table>
 <thead>
@@ -417,18 +415,18 @@ frequency.</p>
 </table>
 <p>The last column adds up to 14.58, which rounds to
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup><mo>≈</mo><mn>14.6</mn></mrow><annotation encoding="application/x-tex">\chi^2 \approx 14.6</annotation></semantics></math>.
-The biggest single contribution is w (5.19): this message happens to
-mention a crow, a windowsill and somewhere, so it has more w’s than
-average English.</p>
-<p>Compare the shift of 0. Then the ciphertext letter Z, which appears
-14 times, would have to be the plaintext letter z, which English expects
-only
+The biggest single piece is w (5.19). Blame the story: it mentions a
+crow, a windowsill and somewhere, so it has more w’s than average
+English.</p>
+<p>Now compare the shift of 0. There, the ciphertext letter Z, which
+appears 14 times, would have to be the plaintext letter z. English
+expects only
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>152</mn><mo>×</mo><mn>0.00074</mn><mo>≈</mo><mn>0.11</mn></mrow><annotation encoding="application/x-tex">152 \times 0.00074 \approx 0.11</annotation></semantics></math>
-times in a text this long. That one letter contributes
+z’s in a text this long. That one letter adds
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>14</mn><mo>−</mo><mn>0.11</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>/</mi><mn>0.11</mn><mo>≈</mo><mn>1715</mn></mrow><annotation encoding="application/x-tex">(14 - 0.11)^2 / 0.11 \approx 1715</annotation></semantics></math>
-to the score. Wrong shifts are punished hard.</p>
-<p>Doing this for all 26 shifts gives the chart below. Shift 11 scores
-14.6. The next-best shift, 22, scores 586.9. It is not close.</p>
+to the score. Wrong shifts get punished hard.</p>
+<p>Do this for all 26 shifts and you get the chart below. Shift 11
+scores 14.6. The runner-up, shift 22, scores 586.9. It isn’t close.</p>
 <figure>
 <img width="1972" height="1153" src="figures/02-chi-squared-by-shift.png"
 alt="A bar chart of the chi-squared score for each of the 26 Caesar shifts. Most scores are between about 600 and 3,650. Shift 11 has an almost invisible bar with a score of 14.6, marked as the lowest and most English." />
@@ -446,12 +444,12 @@ id="worked-example-2-a-substitution-cipher-by-counts-and-common-words"
 class="level2">
 <h2>Worked example 2: a substitution cipher, by counts and common
 words</h2>
-<p>A keyword substitution scrambles the alphabet, so there is no single
-shift to find: each letter has its own disguise. There are far too many
-possible keys to try them all (Guide 03 explains just how many).
-Frequency analysis lets you find them one letter at a time. Here is a
-ciphertext that kept its spaces and punctuation, which makes it a good
-first one to break:</p>
+<p>A keyword substitution scrambles the alphabet, so there’s no single
+shift to find. Each letter has its own disguise. There are far too many
+possible keys to try them all (Guide 03 explains just how many), so
+frequency analysis finds the key one letter at a time. Here’s a
+ciphertext that kept its spaces and punctuation, which makes it a
+friendly first one to break:</p>
 <pre class="text"><code>EV ZSU S OPIW SMW RXEFV MEAKV ZKFM VKF PIW OIPOH EM VKF VPZFT
 UVPQQFW SV FBSOVIC MEMF. MPNPWC EM VKF YEIISAF OPXIW TFJFJNFT S
 VEJF ZKFM VKF OIPOH KSW NFFM ZTPMA, UP VKF QFPQIF ASVKFTFW EM VKF
@@ -465,8 +463,8 @@ The ten commonest are F (57), V (50), S (34), K (29), M (24), E (22), P
 (22), I (21), W (18) and T (18). The letter G never appears.</p>
 <p><strong>Step 2: match by rank, but only as a first guess.</strong>
 English’s commonest letters are e, t, a, o, i, n. So F is probably e, V
-is probably t, S might be a. Beyond the top three, the ranks get
-unreliable: in a few hundred letters, letters with similar frequencies
+is probably t, and S might be a. Below the top three, ranks get
+unreliable. In a few hundred letters, letters with similar frequencies
 easily swap places. The picture shows how the true answers line up. The
 top three match exactly; the rest are close but shuffled.</p>
 <figure>
@@ -480,12 +478,13 @@ A. Red arrows show the rest cross over: K goes to H, M to N, E to I, P
 to O.</figcaption>
 </figure>
 <p><strong>Step 3: use the commonest word.</strong> The three-letter
-word <code>VKF</code> appears 15 times. The commonest three-letter word
-in English is “the”. And V and F are the two commonest letters, which
-fits t and e perfectly. So <strong>V = t, K = h, F = e</strong>.</p>
+word <code>VKF</code> appears 15 times. What’s the commonest
+three-letter word in English? “The”. And V and F are the two commonest
+letters, which fits t and e perfectly. So <strong>V = t, K = h, F =
+e</strong>.</p>
 <p><strong>Step 4: one-letter words.</strong> The word <code>S</code>
-stands alone 5 times. One-letter English words are “a” and “I”. S is
-also the third commonest letter, like a. So <strong>S = a</strong>.
+stands alone 5 times. English has two one-letter words, “a” and “I”, and
+S is also the third commonest letter, like a. So <strong>S = a</strong>.
 Check it: the word <code>VKSV</code>, which appears 3 times, now reads
 t-h-a-t. “That.” It fits.</p>
 <p><strong>Step 5: short words.</strong> Two-letter words
@@ -494,17 +493,18 @@ E. With V = t, <code>EV</code> is “?t”, so it could be “it” or “at”.
 Since a is taken, E = i. Then <code>EM</code> is “i?”: “in” or “is”. The
 four-letter word <code>ZKFM</code> appears 3 times and reads “?he?”.
 Words that fit are “when”, “then”, “them”, “they”. If M = n (from “in”),
-then <code>ZKFM</code> is “?hen”, and since t is already taken, it must
-be “when”. So <strong>E = i, M = n, Z = w</strong>.</p>
+then <code>ZKFM</code> is “?hen”. The t is already taken, so it must be
+“when”. So <strong>E = i, M = n, Z = w</strong>.</p>
 <p><strong>Step 6: more words fall.</strong> Now <code>ZSU</code> reads
 “wa?”, which is surely “was”: <strong>U = s</strong>. <code>SMW</code>
 reads “an?”, most likely “and”: <strong>W = d</strong>. Check:
 <code>USEW</code> now reads “said”, a real word, so both guesses hold
-up. The word <code>PIW</code> now reads “??d”, with two letters you have
-not found yet, in the phrase <code>VKF PIW OIPOH</code>: “the ??d
-?????”. A common three-letter word ending in d is “old”: <strong>P = o,
-I = l</strong>. Then <code>OIPOH</code> reads “?lo??” with its first and
-fourth letters the same: “clock”. So <strong>O = c, H = k</strong>.</p>
+up. The word <code>PIW</code> now reads “??d”, with two letters you
+haven’t found yet. It sits in the phrase <code>VKF PIW OIPOH</code>:
+“the ??d ?????”. A common three-letter word ending in d is “old”:
+<strong>P = o, I = l</strong>. Then <code>OIPOH</code> reads “?lo??”
+with its first and fourth letters the same: “clock”. So <strong>O = c, H
+= k</strong>.</p>
 <figure>
 <img width="1960" height="1270" src="figures/02-substitution-steps.png"
 alt="Four rows of the same ciphertext line, each with the plaintext found so far written underneath. Row 1 fills in t, h and e. Row 2 adds a. Row 3 adds i, n and w. Row 4 adds s, d, o, l, c and k, so the line reads “it was a cold and ..iet ni.ht when the old clock in the towe.”. Letters found at each step are highlighted in a new color." />
@@ -517,18 +517,18 @@ color.</figcaption>
 </figure>
 <p><strong>Step 7: finish by reading.</strong> The first sentence now
 reads “it was a cold and ??iet ni?ht when the old clock in the towe? …”
-and your brain fills the gaps. “quiet” gives <strong>R = q, X =
-u</strong>; “night” gives <strong>A = g</strong>. The rest fall the same
-way: <code>VPZFT</code> is “tower” (T = r), <code>MPNPWC</code> is
+and your brain fills the gaps on its own. “quiet” gives <strong>R = q, X
+= u</strong>; “night” gives <strong>A = g</strong>. The rest fall the
+same way: <code>VPZFT</code> is “tower” (T = r), <code>MPNPWC</code> is
 “nobody” (N = b, C = y), <code>TFJFJNFT</code> is “remember” (J = m),
 <code>UVPQQFW</code> is “stopped” (Q = p), <code>YEIISAF</code> is
 “village” (Y = v), <code>LTPDFM</code> is “frozen” (L = f, D = z), and
-<code>FBSOVIC</code> is “exactly” (B = x). That is 25 letters. The 26th,
-G, never appears because the message has no j.</p>
+<code>FBSOVIC</code> is “exactly” (B = x). That’s 25 letters. The 26th,
+G, never appears, because the message has no j.</p>
 <p><strong>Step 8: recover the key.</strong> Write down the cipher
 letter for each plaintext letter, in alphabetical order. A keyword
 substitution starts its cipher alphabet with a keyword, then lists the
-unused letters in order. Here the keyword jumps out:</p>
+unused letters in order. Here the keyword jumps right out:</p>
 <figure>
 <img width="2053" height="623" src="figures/02-key-recovered.png"
 alt="The plain alphabet a to z in blue boxes, with the cipher alphabet underneath in orange boxes: S N O W F L A K E, highlighted, followed by G H I J M P Q R T U V X Y Z B C D." />
@@ -537,7 +537,7 @@ with the cipher alphabet underneath in orange boxes: S N O W F L A K E,
 highlighted, followed by G H I J M P Q R T U V X Y Z B C D.</figcaption>
 </figure>
 <p>The keyword was SNOWFLAKE. Once you spot a keyword, you can fill in
-any letters you were unsure about, and check every one.</p>
+any letters you weren’t sure about, and check every one.</p>
 <p>The full message:
 <code>it was a cold and quiet night when the old clock in the tower stopped at exactly nine. nobody in the village could remember a time when the clock had been wrong, so the people gathered in the square to stare at it. ...</code></p>
 <div class="in-app">
@@ -550,24 +550,24 @@ for, and fills in the text as you go.</p>
 <section id="when-to-try-it" class="level2">
 <h2>When to try it</h2>
 <ul>
-<li>The IoC is near English (about 0.067), so there is one cipher
+<li>The IoC is near English (about 0.067), so there’s one cipher
 alphabet (see Guide 01, Reading the clues).</li>
 <li>The letter counts are bumpy, with a few very common letters and a
 few missing ones, but not on the English letters.</li>
-<li>The ciphertext keeps its spaces: then common words make it
+<li>The ciphertext keeps its spaces. Then common words make it
 fast.</li>
 <li>You suspect a Caesar or affine cipher, and want to score the
 candidates rather than read 26 or 312 attempts by eye.</li>
-<li>You have split a Vigenère ciphertext into slices: each slice is a
+<li>You’ve split a Vigenère ciphertext into slices. Each slice is a
 Caesar cipher, and chi-squared finds each slice’s shift.</li>
 </ul>
 </section>
 <section id="when-not-to" class="level2">
 <h2>When not to</h2>
 <ul>
-<li>The letter counts already look exactly like English. Then the
-letters are untouched and only their order has changed: it is a
-transposition, and no letter swap will help.</li>
+<li>The letter counts already look exactly like English. The letters are
+untouched and only their order has changed. It’s a transposition, and no
+letter swap will help.</li>
 <li>The counts are flat (IoC near 0.040). Several alphabets are mixing
 the counts, so first find the key length (guides 04 and 05).</li>
 <li>The text is very short (under about 50 letters). Counts that small
@@ -577,15 +577,15 @@ are unreliable. Look for cribs instead (Guide 06).</li>
 <section id="traps-and-tips" class="level2">
 <h2>Traps and tips</h2>
 <ul>
-<li><strong>The commonest letter is not always e.</strong> In worked
-example 1, t beat e. Never stake everything on one letter; match the
-whole shape, or use chi-squared.</li>
+<li><strong>The commonest letter isn’t always e.</strong> In worked
+example 1, t beat e. Never bet everything on one letter: match the whole
+shape, or use chi-squared.</li>
 <li><strong>Ranks below the top few are a mess.</strong> Use frequencies
 to get started, then switch to words as soon as you can.</li>
 <li><strong>Unusual texts.</strong> A message about a zoo full of
 zebras, or a text full of names, has strange counts. A message written
-without the letter e (it has been done, as a whole novel) would fool you
-completely.</li>
+without the letter e would fool you completely. (It’s been done, for a
+whole novel.)</li>
 <li><strong>Missing spaces.</strong> Most competition ciphers remove
 spaces or group letters in fives. Then look for common letter groups
 instead of words: TH, HE, IN, ER, AN are the commonest pairs, and THE,
@@ -605,9 +605,9 @@ after it. Spotting it fills in the rest.</li>
 </section>
 <section id="by-hand-or-by-computer" class="level2">
 <h2>By hand or by computer</h2>
-<p>Counting and scoring are chores; deciding what the counts mean is the
+<p>Counting and scoring are chores. Deciding what the counts mean is the
 skill. Do each job by hand two or three times, on short texts and on
-different days, so you know what it involves; then hand the chore over
+different days, so you know what it involves. Then hand the chore over
 and keep the judging (the chapter <em>Brain, pencil or computer?</em>
 explains why, and what each choice gains and costs<a href="#fn1"
 class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>).
@@ -679,9 +679,9 @@ below.</p>
 </section>
 <section id="with-python" class="level2">
 <h2>With Python</h2>
-<p>If you are working with a pencil, skip this section. With Python, the
+<p>If you’re working with a pencil, skip this section. With Python, the
 two hours of chi-squared shrink to one line, and a substitution guess
-becomes something you can type, run, and undo. Here are the tools, then
+becomes something you can type, run and undo. Here are the tools, then
 both worked examples again.</p>
 <div class="sourceCode" id="cb3"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> Counter</span>
@@ -689,18 +689,21 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a hr
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># How often each letter turns up in English, as a share of all letters.</span></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>ENGLISH <span class="op">=</span> <span class="bu">dict</span>(<span class="bu">zip</span>(ALPHABET, [</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.082</span>, <span class="fl">0.015</span>, <span class="fl">0.028</span>, <span class="fl">0.043</span>, <span class="fl">0.127</span>, <span class="fl">0.022</span>, <span class="fl">0.020</span>, <span class="fl">0.061</span>, <span class="fl">0.070</span>, <span class="fl">0.0015</span>, <span class="fl">0.0077</span>, <span class="fl">0.040</span>, <span class="fl">0.024</span>,</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.067</span>, <span class="fl">0.075</span>, <span class="fl">0.019</span>, <span class="fl">0.00095</span>, <span class="fl">0.060</span>, <span class="fl">0.063</span>, <span class="fl">0.091</span>, <span class="fl">0.028</span>, <span class="fl">0.0098</span>, <span class="fl">0.024</span>, <span class="fl">0.0015</span>, <span class="fl">0.020</span>, <span class="fl">0.00074</span>]))</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> chi_squared(text):</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;How far text&#39;s letter counts are from English&#39;s: low means English.&quot;&quot;&quot;</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    n, counts <span class="op">=</span> <span class="bu">len</span>(text), Counter(text)</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sum</span>((counts[ch] <span class="op">-</span> n <span class="op">*</span> p) <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> (n <span class="op">*</span> p) <span class="cf">for</span> ch, p <span class="kw">in</span> ENGLISH.items())</span></code></pre></div>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.082</span>, <span class="fl">0.015</span>, <span class="fl">0.028</span>, <span class="fl">0.043</span>, <span class="fl">0.127</span>, <span class="fl">0.022</span>, <span class="fl">0.020</span>,  <span class="co"># A to G</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.061</span>, <span class="fl">0.070</span>, <span class="fl">0.0015</span>, <span class="fl">0.0077</span>, <span class="fl">0.040</span>, <span class="fl">0.024</span>, <span class="fl">0.067</span>,  <span class="co"># H to N</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.075</span>, <span class="fl">0.019</span>, <span class="fl">0.00095</span>, <span class="fl">0.060</span>, <span class="fl">0.063</span>, <span class="fl">0.091</span>, <span class="fl">0.028</span>,  <span class="co"># O to U</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.0098</span>, <span class="fl">0.024</span>, <span class="fl">0.0015</span>, <span class="fl">0.020</span>, <span class="fl">0.00074</span>]))  <span class="co"># V to Z</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> chi_squared(text):</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;How unlike English the letter counts are: low means English.&quot;&quot;&quot;</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    n, counts <span class="op">=</span> <span class="bu">len</span>(text), Counter(text)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sum</span>((counts[ch] <span class="op">-</span> n <span class="op">*</span> p) <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> (n <span class="op">*</span> p)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>               <span class="cf">for</span> ch, p <span class="kw">in</span> ENGLISH.items())</span></code></pre></div>
 <p><code>ENGLISH</code> is the bar chart at the top of this guide as a
 dictionary: each letter and its share of English (E is 0.127).
 <code>zip</code> pairs each letter of the alphabet with its number, and
 <code>dict</code> turns the pairs into a dictionary.
-<code>chi_squared</code> is the formula of the grown-up version: for
+<code>chi_squared</code> is the formula of the grown-up version. For
 each letter, <code>counts[ch]</code> is the observed count
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>O</mi><annotation encoding="application/x-tex">O</annotation></semantics></math>
 and <code>n * p</code> is the expected count
@@ -723,7 +726,7 @@ text back by <code>k</code> and take its chi-squared.</p>
 class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> Counter</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> substitute(text, old, new):</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;text with each letter of old swapped for the letter of new in the same place.&quot;&quot;&quot;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Each letter of old swapped for the letter of new in its place.&quot;&quot;&quot;</span></span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> text.translate(<span class="bu">str</span>.maketrans(old, new))</span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> by_frequency(text):</span>
@@ -733,22 +736,26 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a hr
 tools made for the job. <code>str.maketrans(old, new)</code> builds a
 table of swaps, and <code>.translate</code> applies the table to every
 letter: <code>"HELLO".translate(str.maketrans("LO", "lo"))</code> is
-<code>HEllo</code>. Letters that are not in <code>old</code>, and spaces
-and full stops, are left alone. <code>by_frequency</code> ranks the
-letters, commonest first: al-Kindi’s first step.</p>
+<code>HEllo</code>. Letters that aren’t in <code>old</code>, and spaces
+and periods, are left alone. <code>by_frequency</code> ranks the
+letters, commonest first, which was al-Kindi’s first step.</p>
 <p>Worked example 1, by computer:</p>
 <div class="sourceCode" id="cb6"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> cribs.letters(<span class="st">&quot;&quot;&quot;PGPCJ XZCYT YRESP MLVPC ZYZFC DECPP EDPWW DESPQ TCDEW ZLQZQ</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="st">ESPOL JEZLW LCRPM WLNVN CZHES PNCZH HLTED ZYESP HTYOZ HDTWW</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="st">LYOAL JDHTE SLDST YJMFE EZYES LETEQ ZFYOD ZXPHS PCPTY ESPEZ</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="st">HY&quot;&quot;&quot;</span>)</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> cribs.best_shift(t)</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(k, <span class="bu">round</span>(cribs.chi_squared(cribs.caesar(t, <span class="op">-</span>k)), <span class="dv">1</span>))</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.caesar(t, <span class="op">-</span>k))</span></code></pre></div>
-<pre class="text"><code>11 14.6
-EVERYMORNINGTHEBAKERONOURSTREETSELLSTHEFIRSTLOAFOFTHEDAYTOALARGEBLACKCROWTHECROWWAITSONTHEWINDOWSILLANDPAYSWITHASHINYBUTTONTHATITFOUNDSOMEWHEREINTHETOWN</code></pre>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> cribs.letters(<span class="st">&quot;&quot;&quot;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="st">PGPCJ XZCYT YRESP MLVPC ZYZFC DECPP EDPWW DESPQ TCDEW ZLQZQ</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="st">ESPOL JEZLW LCRPM WLNVN CZHES PNCZH HLTED ZYESP HTYOZ HDTWW</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="st">LYOAL JDHTE SLDST YJMFE EZYES LETEQ ZFYOD ZXPHS PCPTY ESPEZ</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="st">HY&quot;&quot;&quot;</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> cribs.best_shift(t)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(k, <span class="bu">round</span>(cribs.chi_squared(cribs.caesar(t, <span class="op">-</span>k)), <span class="dv">1</span>))</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> line <span class="kw">in</span> cribs.chunks(cribs.caesar(t, <span class="op">-</span>k), <span class="dv">60</span>):</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(line)</span></code></pre></div>
+<pre class="output"><code>11 14.6
+EVERYMORNINGTHEBAKERONOURSTREETSELLSTHEFIRSTLOAFOFTHEDAYTOAL
+ARGEBLACKCROWTHECROWWAITSONTHEWINDOWSILLANDPAYSWITHASHINYBUT
+TONTHATITFOUNDSOMEWHEREINTHETOWN</code></pre>
 <p>Shift 11, chi-squared 14.6: the numbers you worked out by hand, and
 the crow with its shiny button.</p>
 <p>Worked example 2 keeps its spaces, so <code>substitute</code> works
@@ -770,7 +777,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a hr
 <span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(order)</span>
 <span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.substitute(s, order[:<span class="dv">6</span>], <span class="st">&quot;etaoin&quot;</span>)[:<span class="dv">125</span>])</span>
 <span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.substitute(s, <span class="st">&quot;VKFSEMZUW&quot;</span>, <span class="st">&quot;theainwsd&quot;</span>)[:<span class="dv">125</span>])</span></code></pre></div>
-<pre class="text"><code>FVSKMEPIWTUZOXANJHQCRYLBD
+<pre class="output"><code>FVSKMEPIWTUZOXANJHQCRYLBD
 nt ZaU a OPIW aiW RXnet inAot Zoei toe PIW OIPOH ni toe tPZeT
 UtPQQeW at eBaOtIC inie. iPNPWC ni toe YnIIaAe OPXIW TeJeJNeT a
 it was a OPId and RXiet niAht when the PId OIPOH in the tPweT
@@ -791,7 +798,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a h
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>cipher <span class="op">=</span> <span class="st">&quot;SNOWFLAKEGHIJMPQRTUVXYZBCD&quot;</span></span>
 <span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.substitute(s, cipher, plain)[:<span class="dv">125</span>])</span>
 <span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.substitute(<span class="st">&quot;meet me at noon&quot;</span>, plain, cipher))</span></code></pre></div>
-<pre class="text"><code>it was a cold and quiet night when the old clock in the tower
+<pre class="output"><code>it was a cold and quiet night when the old clock in the tower
 stopped at exactly nine. nobody in the village could remember a
 JFFV JF SV MPPM</code></pre>
 <p><strong>Your turn:</strong> how few letters does
@@ -810,7 +817,7 @@ build the same tools the slow way.</p>
 <h2>Try it yourself</h2>
 <ol type="1">
 <li>A long Caesar ciphertext has commonest letters X, M, T and H, in
-that order. What is the shift? Check your answer using all four
+that order. What’s the shift? Check your answer using all four
 letters.</li>
 <li>A text has 200 letters. The letter e appears 30 times and the letter
 z appears 2 times. Using English frequencies of 12.7% for e and 0.074%
@@ -860,7 +867,7 @@ a. The letters agree: Z = t and I = h in both words, and Q = a in both
 </ol>
 <p><strong>Your turn (With Python).</strong> With 5 letters it answers
 2, and with 8 letters 21: both wrong. With 10 letters it already finds
-11 and reads <code>everymorni</code>. Ten letters is lucky: on other
+11 and reads <code>everymorni</code>. Ten letters is lucky. On other
 texts you may need several dozen letters before chi-squared can be
 trusted.</p>
 </section>

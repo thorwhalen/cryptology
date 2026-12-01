@@ -1,21 +1,24 @@
 <section id="transposition-detective-work" class="level1">
 <h1>Transposition detective work</h1>
 <p><em>All the right letters, in all the wrong places</em></p>
-<p><strong>By the end you can tell, from counting letters, that a
-message has been scrambled rather than disguised, and you can unscramble
-the common kinds by hand: reversal, rail fence, columnar and block
+<p><strong>By the end you can tell, just from counting letters, whether
+a message has been scrambled or disguised, and you can unscramble the
+common scrambles by hand: reversal, rail fence, columnar and block
 transposition.</strong></p>
 <section id="the-big-idea" class="level2">
 <h2>The big idea</h2>
-<p>There are two basic ways to hide a message. A
-<strong>substitution</strong> cipher swaps each letter for a different
-one, but leaves it in its place. A <strong>transposition</strong> cipher
-keeps every letter exactly as it is, but moves it somewhere else. It is
-an anagram of the whole message, made by following a rule. So a
-transposition leaves a giveaway fingerprint: the letter counts are
-exactly the counts of ordinary English. Lots of E and T, a few Z and Q.
-The ciphertext “looks English” letter by letter, but no words appear
-anywhere.</p>
+<p>Shuffle the letters of LISTEN and you can get SILENT. Same six
+letters, each in a new spot. That’s a transposition, and it’s one of the
+two basic ways to hide a message.</p>
+<p>A <strong>substitution</strong> cipher swaps each letter for a
+different one but leaves it where it was. A
+<strong>transposition</strong> cipher keeps every letter exactly as it
+is and moves it somewhere else. The whole message becomes one big
+anagram, made by following a rule.</p>
+<p>That leaves a fingerprint. Count the letters of a transposition and
+you get ordinary English counts: lots of E and T, hardly any Z or Q.
+Letter by letter, the ciphertext looks English. Word by word, it’s
+gibberish.</p>
 <figure>
 <img width="1895" height="1684" src="figures/07-frequencies.png"
 alt="Letter counts of a 274-letter ciphertext made by transposition follow the normal English line closely (E and T tall, J, Q, X and Z tiny), while the same message made by substitution has its bars shuffled: C, S and U tall, E and T almost empty." />
@@ -25,9 +28,9 @@ tall, J, Q, X and Z tiny), while the same message made by substitution
 has its bars shuffled: C, S and U tall, E and T almost
 empty.</figcaption>
 </figure>
-<p>Once you know it is a transposition, your job is detective work: work
-out the <strong>rule</strong> that moved the letters, and run it
-backward.</p>
+<p>Once you know it’s a transposition, you’re a detective. Somebody
+moved these letters by a <strong>rule</strong>. Work out the rule, run
+it backward, and the message falls out.</p>
 </section>
 <section id="which-ciphers-it-breaks" class="level2">
 <h2>Which ciphers it breaks</h2>
@@ -96,9 +99,9 @@ search (Guide 08).</td>
 <h2>Why it works</h2>
 <section id="spotting-a-transposition" class="level3">
 <h3>Spotting a transposition</h3>
-<p>Since a transposition only moves letters, anything you can measure by
-<strong>counting</strong> single letters stays exactly the same as in
-English. Here are the four tells.</p>
+<p>A transposition only moves letters around. So anything you measure by
+<strong>counting</strong> single letters comes out just as it would for
+English. That gives you four tells.</p>
 <ol type="1">
 <li><strong>The letter counts match English.</strong> E is the most
 common, then T, A, O, I, N, S, H, R. J, Q, X and Z are rare or
@@ -107,21 +110,21 @@ missing.</li>
 I, O, U), as in English.</li>
 <li><strong>The index of coincidence</strong> (the chance that two
 letters picked at random from the text are the same) is about 0.067, the
-value for English. (Guide 04 explains it. A substitution also keeps this
-number, but a Vigenère cipher pushes it down toward 0.038.)</li>
+value for English. (Guide 04 explains it. A substitution keeps this
+number too, but a Vigenère cipher pushes it down toward 0.038.)</li>
 <li><strong>But nothing reads.</strong> No THE, no AND, no words at all.
 Or sometimes it reads backward.</li>
 </ol>
-<p>A neat extra clue: in English, Q is almost always followed by U. A
-transposition moves them apart, but it cannot remove the U. If the
-ciphertext has three Qs, it will have at least three Us.</p>
+<p>Here’s a neat extra clue. In English, Q is almost always followed by
+U. A transposition can pull them apart, but it can’t delete the U. So if
+the ciphertext has three Qs, it’ll have at least three Us.</p>
 </section>
 <section id="the-family-of-scrambles" class="level3">
 <h3>The family of scrambles</h3>
 <p><strong>Reversal.</strong> The simplest of all: write the message
 backward. <code>THGINOTSELDNACEROMDNES</code> is “send more candles
-tonight” backward. The tell: you see THE backward, as EHT, and common
-word endings such as ING appear as GNI.</p>
+tonight” backward. You’ll spot it when THE turns up as EHT, or a word
+ending like ING turns up as GNI.</p>
 <p><strong>Rail fence.</strong> Write the message in a zigzag across a
 few horizontal lines (the <strong>rails</strong>), then read each rail
 from left to right.</p>
@@ -132,20 +135,20 @@ alt="The plaintext THEOWLFLIESATMIDNIGHT written in a zigzag over three rails, c
 written in a zigzag over three rails, colored by rail, and read off rail
 by rail to give TWITNT, HOLLEAMDIH and EFSIG.</figcaption>
 </figure>
-<p>The key is just the number of rails, so there are only a handful to
-try. To undo it, you need to know how many letters landed on each rail.
-With 3 rails the zigzag repeats every 4 letters (down, down, up, up). Of
-our 21 letters, positions 1, 5, 9, 13, 17 and 21 are on rail 1 (6
-letters), positions 3, 7, 11, 15 and 19 are on rail 3 (5 letters), and
-the other 10 are on rail 2. So split the ciphertext
-<code>TWITNTHOLLEAMDIHEFSIG</code> into 6, 10 and 5 letters:
-<code>TWITNT</code>, <code>HOLLEAMDIH</code>, <code>EFSIG</code>. Write
+<p>The key is only the number of rails, so there’s just a handful to
+try. The fiddly part of undoing it is knowing how many letters landed on
+each rail. With 3 rails the zigzag repeats every 4 letters (down, down,
+up, up). Of our 21 letters, positions 1, 5, 9, 13, 17 and 21 sit on rail
+1. That’s 6 letters. Positions 3, 7, 11, 15 and 19 sit on rail 3, which
+makes 5. The other 10 are on rail 2. So cut the ciphertext
+<code>TWITNTHOLLEAMDIHEFSIG</code> into pieces of 6, 10 and 5 letters:
+<code>TWITNT</code>, <code>HOLLEAMDIH</code>, <code>EFSIG</code>. Put
 them back on their rails and read the zigzag.</p>
-<p><strong>Columnar transposition.</strong> Pick a keyword, such as
-TIGER. Write the message in rows under it, as many letters per row as
-the keyword has. Number the keyword’s letters in alphabetical order (E
-is 1, G is 2, I is 3, R is 4, T is 5). Then read down each column, in
-that number order.</p>
+<p><strong>Columnar transposition.</strong> Pick a keyword, say TIGER.
+Write the message in rows under it, one letter per keyword letter, so
+five to a row. Number the keyword’s letters in alphabetical order (E is
+1, G is 2, I is 3, R is 4, T is 5). Then read down each column, in that
+number order.</p>
 <figure>
 <img width="1763" height="1175" src="figures/07-columnar-grid.png"
 alt="The message MEETTHEQUEEN… written in rows of five under the keyword TIGER, with column order 5 3 2 1 4; the columns are read in the order 1 to 5 to make the ciphertext TUTRANGA EQABEONM EENEGOIE TETITBTP MHEHDNRH." />
@@ -159,10 +162,10 @@ EQABEONM EENEGOIE TETITBTP MHEHDNRH.</figcaption>
 of 4 letters, and shuffle the letters inside every block the same way.
 With the shuffle “2nd, 4th, 1st, 3rd”,
 <code>LOOK UNDE RTHE BIGS TONE</code> becomes
-<code>OKLO NEUD TERH ISBG OETN</code>. Notice that this is really the
-same grid as columnar: write the message in rows of 4, and the shuffle
-moves whole columns. The only difference is that you read the result row
-by row instead of column by column.</p>
+<code>OKLO NEUD TERH ISBG OETN</code>. Look closely and it’s the
+columnar grid in disguise. Write the message in rows of 4, and the
+shuffle moves whole columns. The only difference is that you read the
+result row by row instead of column by column.</p>
 <div class="in-app">
 <p><strong>In the app:</strong> The family tree shows the <a
 href="https://apps.thorwhalen.com/cryptology/#/tree/transposition">transposition</a>
@@ -181,12 +184,12 @@ href="https://apps.thorwhalen.com/cryptology/#/tree/reversal">reversal</a>.</p>
 <section id="width-from-factors" class="level3">
 <h3>Width from factors</h3>
 <p>For a columnar or block transposition, the number of columns is
-called the <strong>width</strong> (or <strong>period</strong>). If the
-sender filled the grid completely (often adding filler letters such as X
-at the end), then the width times the number of rows equals the length
-of the message. So the width must be a <strong>factor</strong> (or
-<strong>divisor</strong>) of the length: a number that divides it with
-nothing left over.</p>
+called the <strong>width</strong> (or <strong>period</strong>). Suppose
+the sender filled the grid completely, maybe adding filler letters such
+as X at the end. Then the width times the number of rows equals the
+length of the message. So the width has to be a <strong>factor</strong>
+(or <strong>divisor</strong>) of the length, a number that divides it
+with nothing left over.</p>
 <figure>
 <img width="1870" height="989" src="figures/07-factors.png"
 alt="A 40-letter message can fill grids that are 2, 4, 5, 8 or 10 letters wide (2 by 20, 4 by 10, 5 by 8, 8 by 5, 10 by 4), because those are the factors of 40; the 5-wide grid is highlighted." />
@@ -199,27 +202,27 @@ highlighted.</figcaption>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
 as a product of primes:
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40</mn><mo>=</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">40 = 2 \times 2 \times 2 \times 5</annotation></semantics></math>.
-Every factor is built from some of those primes: 2, 4, 5, 8, 10, 20.
-Widths of 1 or 40 would not scramble anything, and 20 would leave just
-two rows, so in practice you try 4, 5, 8 and 10 first. A prime length
-(such as 37 or 41) is a strong hint that the grid was
-<strong>not</strong> filled completely, and then the columns have two
+Every factor is built from some of those primes, which gives 2, 4, 5, 8,
+10 and 20. A width of 1 or 40 wouldn’t scramble anything, and 20 would
+leave just two rows. So in practice you try 4, 5, 8 and 10 first. And if
+the length is prime, like 37 or 41? That’s a strong hint the grid
+<strong>wasn’t</strong> filled completely, so the columns have two
 different heights (see Traps and tips).</p>
 </section>
 <section id="letter-contacts" class="level3">
 <h3>Letter contacts</h3>
-<p>Once the letters are in a grid of the right width, the columns are in
-the wrong order. Anagramming them uses <strong>contacts</strong>: pairs
-of letters that sit next to each other in English.</p>
+<p>Once the letters sit in a grid of the right width, the columns are
+still in the wrong order. To anagram them you use
+<strong>contacts</strong>, pairs of letters that sit next to each other
+in English.</p>
 <ul>
-<li><strong>Q is followed by U.</strong> This is the strongest contact
-there is.</li>
+<li><strong>Q is followed by U.</strong> No contact is stronger.</li>
 <li>Common pairs (<strong>digraphs</strong>): TH, HE, IN, ER, AN, RE,
 ON, AT, EN, ND, ST, ES.</li>
 <li>Impossible or very rare pairs: QX, JZ, HQ, any consonant
 tripled.</li>
-<li>Rare letters (J, K, Q, V, X, Z) are excellent anchors because they
-have very few partners.</li>
+<li>Rare letters (J, K, Q, V, X, Z) make excellent anchors, because they
+have so few partners.</li>
 </ul>
 </section>
 </section>
@@ -228,18 +231,18 @@ have very few partners.</li>
 <p>You receive this ciphertext (40 letters):</p>
 <pre><code>TUTRANGA EQABEONM EENEGOIE TETITBTP MHEHDNRH</code></pre>
 <p><strong>Step 1. Is it a transposition?</strong> Count the letters: E
-8, T 6, N 4, A 3, H 3, and B, G, I, M, O, R twice each, then D, P, Q and
-U once. E and T are the most common, as in English. There is no J, X or
-Z. The vowels are A (3), E (8), I (2), O (2), U (1): 16 of 40, exactly
-40 percent. The index of coincidence is 0.078, close to English’s 0.067
-(short texts wobble). And there is one Q and one U. Everything says
-English letters, but nothing reads. It is a transposition.</p>
+8, T 6, N 4, A 3, H 3, then B, G, I, M, O, R twice each, and D, P, Q and
+U once. E and T are on top, as in English. There’s no J, X or Z. The
+vowels are A (3), E (8), I (2), O (2), U (1), so 16 of 40, exactly 40
+percent. The index of coincidence is 0.078, close to English’s 0.067
+(short texts wobble). And there’s one Q and one U. Everything says
+English letters, yet nothing reads. It’s a transposition.</p>
 <p><strong>Step 2. Which widths?</strong> The length is 40, so try
 widths 4, 5, 8 and 10. Start with 5.</p>
-<p><strong>Step 3. Cut into strips.</strong> For a columnar
-transposition the ciphertext is the columns one after another. With
-width 5, there are 8 rows, so cut the ciphertext into 5 strips of 8
-letters. Call them A to E and stand them side by side.</p>
+<p><strong>Step 3. Cut into strips.</strong> In a columnar transposition
+the ciphertext is just the columns, one after another. Width 5 means 8
+rows, so cut the ciphertext into 5 strips of 8 letters. Call them A to E
+and stand them side by side.</p>
 <table>
 <thead>
 <tr>
@@ -309,13 +312,12 @@ letters. Call them A to E and stand them side by side.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Step 4. Use the Q.</strong> Strip B has Q in row 2. The only
-strip with U in row 2 is A. So strip A goes immediately to the right of
-strip B. Reading B then A down the rows gives the pairs ET, QU, AT, BR,
-EA, ON, NG, MA. Several of those are common English pairs. Good
-sign.</p>
+<p><strong>Step 4. Use the Q.</strong> Strip B has Q in row 2. Which
+strip has U in row 2? Only A. So strip A goes right after strip B.
+Reading B then A down the rows gives the pairs ET, QU, AT, BR, EA, ON,
+NG, MA. Several of those are common English pairs. Good sign.</p>
 <p><strong>Step 5. Grow the chain to the right.</strong> What comes
-after A? Try each remaining strip:</p>
+after A? Try each strip that’s left:</p>
 <table>
 <thead>
 <tr>
@@ -367,10 +369,10 @@ after A? Try each remaining strip:</p>
 </tr>
 </tbody>
 </table>
-<p>QUH is impossible, which rules out E. Between C and D, D gives QUI,
-BRI, EAT and MAP, which look like pieces of words, so try D.</p>
+<p>QUH can’t happen, so E is out. Between C and D, D gives QUI, BRI, EAT
+and MAP, which look like bits of words. Go with D.</p>
 <p><strong>Step 6. Place the last two.</strong> C and E are left, and
-they go on the left. Try E then C, then C then E:</p>
+they go on the left. Try E then C, and C then E:</p>
 <ul>
 <li>E C B A D: MEETT, HEQUE, ENATT, HEBRI, DGEAT, NOONB, RINGT,
 HEMAP</li>
@@ -388,11 +390,11 @@ into the order E C B A D so the rows read MEETT HEQUE ENATT HEBRI…, with
 the row containing Q and U outlined.</figcaption>
 </figure>
 <p><strong>Step 7 (bonus). Recover the key.</strong> The strips were
-read in the order A, B, C, D, E, which were columns 4, 3, 2, 5, 1 of the
-plaintext grid. So the column numbers across the top were 5, 3, 2, 1, 4.
-A keyword with that alphabetical order is TIGER. You do not need the
-keyword to read the message, but finding it can help with the next
-message, which might use the same one.</p>
+read in the order A, B, C, D, E, and those were columns 4, 3, 2, 5, 1 of
+the plaintext grid. So the numbers across the top were 5, 3, 2, 1, 4.
+Which keyword has that alphabetical order? TIGER. You don’t need the
+keyword to read this message, but the next message might use the same
+one.</p>
 <div class="in-app">
 <p><strong>In the app:</strong> <a
 href="https://apps.thorwhalen.com/cryptology/#/workbench/columns">Columns</a>
@@ -406,14 +408,14 @@ fence</a> reads the text along a zigzag of the rails you choose.</p>
 </section>
 <section id="double-transposition-a-harder-note" class="level2">
 <h2>Double transposition: a harder note</h2>
-<p>A <strong>double transposition</strong> does a columnar transposition
-and then another one on the result, often with a second keyword. The
-letter counts still match English, so the tells are the same. But after
-two scrambles, the strips no longer line up into simple rows, and
-anagramming by hand becomes very hard. Armies used it for exactly that
-reason, into the Second World War. To break it you usually need a long
-message and a computer search over both keys at once, scored the way
-Guide 08 (Scoring and hill climbing) explains.</p>
+<p>A <strong>double transposition</strong> does a columnar
+transposition, then does another one to the result, often with a second
+keyword. The letter counts still match English, so the tells are the
+same. But after two scrambles the strips no longer line up into tidy
+rows, and anagramming by hand gets very hard. That’s exactly why armies
+used it, right into the Second World War. To break it you usually need a
+long message and a computer that searches both keys at once, scored the
+way Guide 08 (Scoring and hill climbing) explains.</p>
 </section>
 <section id="when-to-try-it" class="level2">
 <h2>When to try it</h2>
@@ -426,8 +428,8 @@ ends in a few Xs.</li>
 <li>Reach for the rail fence first (only a few keys), then reversal,
 then columnar widths in order.</li>
 </ul>
-<p><strong>When not to:</strong> if E and T are not near the top of your
-counts, or Z or Q are suspiciously common, it is not a pure
+<p><strong>When not to:</strong> if E and T aren’t near the top of your
+counts, or Z or Q are suspiciously common, it isn’t a pure
 transposition. Try substitution first.</p>
 </section>
 <section id="traps-and-tips" class="level2">
@@ -436,33 +438,33 @@ transposition. Try substitution first.</p>
 <li><strong>Short texts wobble.</strong> In 40 letters, E might come
 third instead of first. Look at the overall shape (common letters
 common, rare letters rare), not the exact order.</li>
-<li><strong>Incomplete grids.</strong> If the last row was not filled,
+<li><strong>Incomplete grids.</strong> If the last row wasn’t filled,
 the leftmost columns of the plaintext grid are one letter longer than
-the rest. Then the strips are not all the same length. With 42 letters
-in width 5, two columns have 9 letters and three have 8: you must guess
-which strips are the long ones.</li>
+the rest, so the strips aren’t all the same length. With 42 letters in
+width 5, two columns have 9 letters and three have 8, and you have to
+guess which strips are the long ones.</li>
 <li><strong>Filler letters.</strong> Senders often pad the last row with
 X or other nulls. A few Xs in a row near the end of a decryption are
-padding, not a mistake.</li>
-<li><strong>Columnar or block?</strong> Try both: cut the ciphertext
+padding. You didn’t make a mistake.</li>
+<li><strong>Columnar or block?</strong> Try both. Cut the ciphertext
 into columns (vertical strips) and also into rows of the same width.
 Only one will anagram into English.</li>
 <li><strong>Use squared paper and scissors.</strong> Write the strips on
-squared paper, cut them out and slide them around. It is much faster
-than rewriting.</li>
+squared paper, cut them out and slide them around. It’s much faster than
+rewriting the grid every time you change your mind.</li>
 <li><strong>Start from rare letters.</strong> Q, J, X, Z and V have few
 partners, so they pin down neighbors quickly.</li>
 <li><strong>Word spaces are gone.</strong> Real messages lose their
-spaces and punctuation before being scrambled, so read through the gaps:
-<code>MEETTHEQUEEN</code> is three words.</li>
+spaces and punctuation before they’re scrambled, so learn to read
+through the gaps. <code>MEETTHEQUEEN</code> is three words.</li>
 </ul>
 </section>
 <section id="by-hand-or-by-computer" class="level2">
 <h2>By hand or by computer</h2>
-<p>With transposition, the counts say what you face in seconds; the
-rearranging is where the hours go. Do each job by hand two or three
+<p>With transposition, counting tells you what you’re facing in seconds.
+The rearranging is where the hours go. Do each job by hand two or three
 times, on short texts and on different days, so you know what it
-involves; then hand the chore over and keep the judging (the chapter
+involves. Then hand the chore over and keep the judging (the chapter
 <em>Brain, pencil or computer?</em> explains why, and what each choice
 gains and costs<a href="#fn1" class="footnote-ref" id="fnref1"
 role="doc-noteref"><sup>1</sup></a>). Times are rough, for a practiced
@@ -518,7 +520,7 @@ role="doc-noteref"><sup>9</sup></a></td>
 </tr>
 </tbody>
 </table>
-<p>Each job in this table is a line or two of Python: see With Python,
+<p>Each job in this table is a line or two of Python. See With Python,
 below.</p>
 </section>
 <section id="with-python" class="level2">
@@ -535,59 +537,60 @@ href="https://apps.thorwhalen.com/cryptology/#/guides/00-python-for-codebreakers
 for codebreakers</a>, the primer.</li>
 </ul>
 </div>
-<p>Here is the big idea of this section: <strong>every transposition is
-a list of positions</strong>. Number the letters of the plaintext from
-0. A transposition only says which position to take first, which second,
-and so on. Write that list, and one function encrypts every member of
-the family, and one more undoes them all.</p>
+<p>Here’s the trick that keeps this section short: <strong>every
+transposition is a list of positions</strong>. Number the plaintext’s
+letters from 0. A transposition only says which position to take first,
+which second, and so on. Write that list down, and one function encrypts
+the whole family. One more undoes it.</p>
 <div class="sourceCode" id="cb2"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pick(text, order):</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The letters of text, taken in the order of the positions in order.&quot;&quot;&quot;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;text&#39;s letters, taken at the positions listed in order.&quot;&quot;&quot;</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(text[i] <span class="cf">for</span> i <span class="kw">in</span> order)</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> unpick(text, order):</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Undo pick: put each letter back at the position it was taken from.&quot;&quot;&quot;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Undo pick: put each letter back where it was taken from.&quot;&quot;&quot;</span></span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(ch <span class="cf">for</span> i, ch <span class="kw">in</span> <span class="bu">sorted</span>(<span class="bu">zip</span>(order, text)))</span></code></pre></div>
 <p><code>pick</code> takes the letters in the order the list says.
-<code>unpick</code> runs it backward: <code>zip</code> pairs each
-ciphertext letter with the position it was taken from,
-<code>sorted</code> puts the pairs back in position order, and the
-letters come out as the plaintext. Rail fence, columnar or block: only
-the list changes. So the rest of the section makes lists.</p>
+<code>unpick</code> runs it backward. <code>zip</code> pairs each
+ciphertext letter with the position it came from, <code>sorted</code>
+puts the pairs back in position order, and out comes the plaintext. Rail
+fence, columnar or block, only the list changes. So the rest of the
+section makes lists.</p>
 <div class="sourceCode" id="cb3"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> key_order(keyword):</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The order a keyword numbers its columns: TIGER gives [3, 2, 1, 4, 0].&quot;&quot;&quot;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The order of a keyword&#39;s columns: TIGER gives [3, 2, 1, 4, 0].&quot;&quot;&quot;</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sorted</span>(<span class="bu">range</span>(<span class="bu">len</span>(keyword)), key<span class="op">=</span><span class="kw">lambda</span> i: keyword[i])</span></code></pre></div>
 <p><code>key_order</code> sorts the column numbers by their keyword
 letters. For TIGER, E (column 3) comes first, then G (2), I (1), R (4)
 and T (0).</p>
 <div class="sourceCode" id="cb4"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rail_order(n, rails):</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The positions of an n-letter text, read rail by rail along a zigzag.&quot;&quot;&quot;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The n positions, read rail by rail along a zigzag.&quot;&quot;&quot;</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    lap <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> rails <span class="op">-</span> <span class="dv">2</span></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sorted</span>(<span class="bu">range</span>(n), key<span class="op">=</span><span class="kw">lambda</span> i: <span class="bu">min</span>(i <span class="op">%</span> lap, lap <span class="op">-</span> i <span class="op">%</span> lap))</span></code></pre></div>
-<p>On 3 rails the zigzag repeats every 4 letters: that is the
+<p>On 3 rails the zigzag repeats every 4 letters, and that’s the
 <code>lap</code>. <code>min(i % lap, lap - i % lap)</code> is the rail
 of position <code>i</code>, counting down for the first half of the lap
 and back up for the second. Sorting the positions by rail reads the
-fence rail by rail, and since <code>sorted</code> keeps ties in their
-old order, each rail is read left to right.</p>
+fence rail by rail. Since <code>sorted</code> keeps ties in their old
+order, each rail comes out left to right.</p>
 <p>The next two need a comprehension with two <code>for</code>s, the
-second inside the first:
+second inside the first.
 <code>[r + c for r in "AB" for c in "12"]</code> gives <code>A1</code>,
-<code>A2</code>, <code>B1</code>, <code>B2</code>. That is exactly how
+<code>A2</code>, <code>B1</code>, <code>B2</code>. That’s exactly how
 you read a grid column by column, or block by block.</p>
 <div class="sourceCode" id="cb5"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> key_order</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> columnar_order(n, keyword):</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The positions of an n-letter text, read down the columns in the keyword&#39;s order.&quot;&quot;&quot;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The n positions, read down the columns in the keyword&#39;s order.&quot;&quot;&quot;</span></span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    w <span class="op">=</span> <span class="bu">len</span>(keyword)</span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [i <span class="cf">for</span> c <span class="kw">in</span> key_order(keyword) <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(c, n, w)]</span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> block_order(n, order):</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The positions of an n-letter text, each block reordered the same way.&quot;&quot;&quot;</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [start <span class="op">+</span> i <span class="cf">for</span> start <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">0</span>, n, <span class="bu">len</span>(order)) <span class="cf">for</span> i <span class="kw">in</span> order]</span></code></pre></div>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;The n positions, each block of them reordered the same way.&quot;&quot;&quot;</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    starts <span class="op">=</span> <span class="bu">range</span>(<span class="dv">0</span>, n, <span class="bu">len</span>(order))</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [s <span class="op">+</span> i <span class="cf">for</span> s <span class="kw">in</span> starts <span class="cf">for</span> i <span class="kw">in</span> order]</span></code></pre></div>
 <p><code>columnar_order</code> walks the columns in keyword order and
 goes down each one: column <code>c</code> holds positions
 <code>c</code>, <code>c + w</code>, <code>c + 2w</code>, and so on.
@@ -597,11 +600,12 @@ each one in the shuffled order.</p>
 class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> ngrams</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># The commonest pairs of letters in English.</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>CONTACTS <span class="op">=</span> {<span class="st">&quot;TH&quot;</span>, <span class="st">&quot;HE&quot;</span>, <span class="st">&quot;IN&quot;</span>, <span class="st">&quot;ER&quot;</span>, <span class="st">&quot;AN&quot;</span>, <span class="st">&quot;RE&quot;</span>, <span class="st">&quot;ON&quot;</span>, <span class="st">&quot;AT&quot;</span>, <span class="st">&quot;EN&quot;</span>, <span class="st">&quot;ND&quot;</span>, <span class="st">&quot;ST&quot;</span>, <span class="st">&quot;ES&quot;</span>}</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> contacts(text):</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;How many of the commonest English pairs text contains.&quot;&quot;&quot;</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sum</span>(pair <span class="kw">in</span> CONTACTS <span class="cf">for</span> pair <span class="kw">in</span> ngrams(text, <span class="dv">2</span>))</span></code></pre></div>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>CONTACTS <span class="op">=</span> {<span class="st">&quot;TH&quot;</span>, <span class="st">&quot;HE&quot;</span>, <span class="st">&quot;IN&quot;</span>, <span class="st">&quot;ER&quot;</span>, <span class="st">&quot;AN&quot;</span>, <span class="st">&quot;RE&quot;</span>,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;ON&quot;</span>, <span class="st">&quot;AT&quot;</span>, <span class="st">&quot;EN&quot;</span>, <span class="st">&quot;ND&quot;</span>, <span class="st">&quot;ST&quot;</span>, <span class="st">&quot;ES&quot;</span>}</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> contacts(text):</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;How many of the commonest English pairs text contains.&quot;&quot;&quot;</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sum</span>(pair <span class="kw">in</span> CONTACTS <span class="cf">for</span> pair <span class="kw">in</span> ngrams(text, <span class="dv">2</span>))</span></code></pre></div>
 <p><code>contacts</code> counts how many of a text’s neighboring pairs
 are on the guide’s list of common pairs. The more it finds, the more
 English the rows.</p>
@@ -611,20 +615,22 @@ undo the first:</p>
 <div class="sourceCode" id="cb7"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>order <span class="op">=</span> cribs.rail_order(<span class="dv">21</span>, <span class="dv">3</span>)</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(order)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="op">*</span>order)</span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>rail <span class="op">=</span> cribs.pick(<span class="st">&quot;THEOWLFLIESATMIDNIGHT&quot;</span>, order)</span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(rail, cribs.unpick(rail, order))</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.pick(<span class="st">&quot;LOOKUNDERTHEBIGSTONE&quot;</span>, cribs.block_order(<span class="dv">20</span>, [<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">0</span>, <span class="dv">2</span>])))</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.pick(<span class="st">&quot;MEETTHEQUEENATTHEBRIDGEATNOONBRINGTHEMAP&quot;</span>, cribs.columnar_order(<span class="dv">40</span>, <span class="st">&quot;TIGER&quot;</span>)))</span></code></pre></div>
-<pre class="text"><code>[0, 4, 8, 12, 16, 20, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 2, 6, 10, 14, 18]
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>blocks <span class="op">=</span> cribs.block_order(<span class="dv">20</span>, [<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">0</span>, <span class="dv">2</span>])</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.pick(<span class="st">&quot;LOOKUNDERTHEBIGSTONE&quot;</span>, blocks))</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>tiger <span class="op">=</span> cribs.columnar_order(<span class="dv">40</span>, <span class="st">&quot;TIGER&quot;</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.pick(<span class="st">&quot;MEETTHEQUEENATTHEBRIDGEATNOONBRINGTHEMAP&quot;</span>, tiger))</span></code></pre></div>
+<pre class="output"><code>0 4 8 12 16 20 1 3 5 7 9 11 13 15 17 19 2 6 10 14 18
 TWITNTHOLLEAMDIHEFSIG THEOWLFLIESATMIDNIGHT
 OKLONEUDTERHISBGOETN
 TUTRANGAEQABEONMEENEGOIETETITBTPMHEHDNRH</code></pre>
 <p>To break the TIGER message you need one last tool.
 <code>permutations</code>, from <code>itertools</code>, hands out every
 order of a few things: <code>permutations("ABC")</code> gives ABC, ACB,
-BAC, BCA, CAB and CBA. Five strips have 120 orders, hours by hand and a
-blink here.</p>
+BAC, BCA, CAB and CBA. Five strips have 120 orders. That’s hours by
+hand, and a blink here.</p>
 <div class="sourceCode" id="cb9"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> itertools <span class="im">import</span> permutations</span>
@@ -632,18 +638,19 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a hr
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cribs.divisors(<span class="bu">len</span>(t)))</span>
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> unscramble(text, order):</span>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> cribs.unpick(text, cribs.columnar_order(<span class="bu">len</span>(text), order))</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>best <span class="op">=</span> <span class="bu">max</span>(permutations(<span class="bu">range</span>(<span class="dv">5</span>)), key<span class="op">=</span><span class="kw">lambda</span> o: cribs.contacts(unscramble(t, o)))</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(best, unscramble(t, best))</span></code></pre></div>
-<pre class="text"><code>[2, 4, 5, 8, 10, 20, 40]
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>best <span class="op">=</span> <span class="bu">max</span>(permutations(<span class="bu">range</span>(<span class="dv">5</span>)),</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>           key<span class="op">=</span><span class="kw">lambda</span> o: cribs.contacts(unscramble(t, o)))</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(best, unscramble(t, best))</span></code></pre></div>
+<pre class="output"><code>[2, 4, 5, 8, 10, 20, 40]
 (4, 2, 1, 0, 3) MEETTHEQUEENATTHEBRIDGEATNOONBRINGTHEMAP</code></pre>
 <p><code>columnar_order</code> accepts a list of numbers as well as a
-keyword, because <code>key_order</code> sorts numbers just as it sorts
-letters. The winner, (4, 2, 1, 0, 3), says two things. Count the strips
-from 0 and it reads E C B A D, the order of Step 6. Add 1 to each number
-and you get 5 3 2 1 4, TIGER’s numbers from Step 7. The computer never
-looks at the Q and U, as you did: it only counts common pairs. The
-runner-up scores just one pair less, so on short texts, read the winner
-before you trust it.</p>
+keyword, because <code>key_order</code> sorts numbers just as happily as
+letters. The winner, (4, 2, 1, 0, 3), tells you two things. Count the
+strips from 0 and it reads E C B A D, the order from Step 6. Add 1 to
+each number and you get 5 3 2 1 4, TIGER’s numbers from Step 7. Notice
+that the computer never looked at the Q and U the way you did. It only
+counts common pairs. The runner-up scores just one pair less, so on
+short texts, read the winner before you trust it.</p>
 <p><strong>Your turn.</strong> Break exercise 4 below
 (<code>OUEHAONRETLKDTM</code>, width 3) the same way, with
 <code>permutations(range(3))</code>. Which order wins?</p>

@@ -4,6 +4,13 @@
 -- environment, defined in book/latex-header.tex); in HTML a <div class="in-app">.
 -- A "Tools from elsewhere" box (written by scripts/book_python.py at the top of a With
 -- Python section) is drawn the same way, with the extra HTML class "elsewhere".
+--
+-- Code and its output look different. In a PDF, a ```python block goes in a shaded box
+-- labelled "Python" (`codebox`), and an ```output block (the printed output that
+-- scripts/book_python.py pastes under each example) in a white box with a colored left
+-- rule labelled "Output" (`outputbox`); both are defined in book/latex-header.tex.
+-- In HTML pandoc already writes <div class="sourceCode"><pre class="sourceCode python">
+-- and <pre class="output">, which the app styles.
 
 local LEADS = { ["In the app:"] = "", ["Tools from elsewhere"] = "elsewhere" }
 
@@ -27,6 +34,22 @@ function BlockQuote(el)
     local classes = { "in-app" }
     if kind ~= "" then table.insert(classes, kind) end
     return pandoc.Div(el.content, pandoc.Attr("", classes, {}))
+  end
+  return nil
+end
+
+local CODE_BOXES = { python = "codebox", output = "outputbox" }
+
+function CodeBlock(el)
+  if not FORMAT:match("latex") then return nil end
+  for class, box in pairs(CODE_BOXES) do
+    if el.classes:includes(class) then
+      return {
+        pandoc.RawBlock("latex", "\\begin{" .. box .. "}"),
+        el,
+        pandoc.RawBlock("latex", "\\end{" .. box .. "}"),
+      }
+    end
   end
   return nil
 end
