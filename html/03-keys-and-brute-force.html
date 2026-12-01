@@ -7,15 +7,15 @@ whether trying them all is possible, do arithmetic on a 26-hour clock,
 and recover an affine cipher’s key from just two letters.</strong></p>
 <section id="the-big-idea" class="level2">
 <h2>The big idea</h2>
-<p>Every cipher has a <strong>key</strong>: the secret setting that both
-the sender and the receiver know. For a Caesar cipher the key is one
-number, the shift. If you can list every possible key and try each one,
-you will certainly find the right one. That is called a
-<strong>brute-force attack</strong>, and it is the most reliable attack
-there is, when it is possible. So the first question to ask about any
-cipher is: <strong>how many keys does it have?</strong> If the answer is
-26, you can try them all before lunch. If the answer has 27 digits, you
-cannot, and you need to be cleverer.</p>
+<p>Every cipher has a <strong>key</strong>: the secret setting that the
+sender and the receiver both know. For a Caesar cipher it’s one number,
+the shift. If you can list every possible key and try each one, you’re
+certain to find the right one. That’s a <strong>brute-force
+attack</strong>, and when it’s possible, nothing is more reliable. So
+the first question to ask about any cipher is <strong>how many keys does
+it have?</strong> If the answer is 26, you can try them all before
+lunch. If the answer has 27 digits, you can’t, and you’ll need to be
+cleverer.</p>
 <figure>
 <img width="2198" height="1192" src="figures/03-key-space.png"
 alt="A bar chart of how many digits the number of keys has. Caesar has 26 keys, a 2-digit number. Affine has 312, a 3-digit number. Substitution has 26 factorial, which is 403,291,461,126,605,635,584,000,000, a 27-digit number that would take about 12.8 billion years to try at a billion keys per second." />
@@ -82,49 +82,49 @@ orders</td>
 </tr>
 </tbody>
 </table>
-<p>The method also tells you something important about the ciphers it
-cannot break: a cipher with too many keys to try forces you to find a
-weakness, like uneven letter frequencies.</p>
+<p>Counting keys helps even with the ciphers brute force can’t touch.
+Too many keys to try? Then you have to find a weakness instead, such as
+uneven letter frequencies.</p>
 </section>
 <section id="why-it-works" class="level2">
 <h2>Why it works</h2>
 <section id="counting-keys" class="level3">
 <h3>Counting keys</h3>
-<p>Counting keys is a counting puzzle, the same kind you meet in math
+<p>Counting keys is a counting puzzle, the kind you meet in math
 competitions.</p>
-<p><strong>Caesar.</strong> The key is a shift from 0 to 25. That is 26
+<p><strong>Caesar.</strong> The key is a shift from 0 to 25. That’s 26
 keys (and a shift of 0 does nothing, so really 25 useful ones).</p>
 <p><strong>Substitution.</strong> The key is a scrambled alphabet. How
 many scrambled alphabets are there? The letter a can become any of 26
-letters. Then b can become any of the 25 left. Then c any of the 24
-left, and so on down to z, which gets the 1 letter remaining. So the
-number of keys is</p>
+letters. Then b can become any of the 25 left, c any of the 24 left, and
+so on down to z, which gets the 1 letter remaining. So the number of
+keys is</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>26</mn><mo>×</mo><mn>25</mn><mo>×</mo><mn>24</mn><mo>×</mo><mi>…</mi><mo>×</mo><mn>2</mn><mo>×</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">26 \times 25 \times 24 \times \dots \times 2 \times 1</annotation></semantics></math></p>
 <p>Mathematicians write this as
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>26</mn><mi>!</mi></mrow><annotation encoding="application/x-tex">26!</annotation></semantics></math>
 and call it “26 factorial”. It equals
-403,291,461,126,605,635,584,000,000. That is about
+403,291,461,126,605,635,584,000,000. That’s about
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><msup><mn>10</mn><mn>26</mn></msup></mrow><annotation encoding="application/x-tex">4 \times 10^{26}</annotation></semantics></math>,
 a 4 followed by 26 zeros. Imagine a computer that tries a billion keys
-every second. Trying all of them would take about 12.8 billion years,
-nearly the age of the universe (about 13.8 billion years). Brute force
-is hopeless. And yet you broke one in Guide 02 with a pencil, because
-frequency analysis does not need to try keys at all.</p>
+every second. Trying all of them would take it about 12.8 billion years,
+which is nearly the age of the universe (about 13.8 billion years).
+Brute force is hopeless. And yet you broke one in Guide 02 with a
+pencil. How? Frequency analysis doesn’t try keys at all.</p>
 <p><strong>Affine.</strong> This guide’s main cipher. Its key is two
-numbers. Before you can count them, you need a new kind of
+numbers, and before you can count them, you need a new kind of
 arithmetic.</p>
 </section>
 <section id="clock-arithmetic" class="level3">
 <h3>Clock arithmetic</h3>
 <p>Number the letters from 0 to 25: A = 0, B = 1, C = 2, and so on up to
-Z = 25. A Caesar shift of 5 adds 5 to each letter’s number. But what is
-X + 5? X is 23, and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>23</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>28</mn></mrow><annotation encoding="application/x-tex">23 + 5 = 28</annotation></semantics></math>,
-and there is no letter 28. The alphabet wraps around: after Z comes A
+Z = 25. A Caesar shift of 5 adds 5 to each letter’s number. So what’s X
++ 5? X is 23, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>23</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>28</mn></mrow><annotation encoding="application/x-tex">23 + 5 = 28</annotation></semantics></math>.
+There’s no letter 28. The alphabet wraps around, and after Z comes A
 again. So 28 should mean 2, which is C.</p>
-<p>This is exactly how a clock works. On a 12-hour clock, 5 hours after
-9 o’clock is 2 o’clock, not 14 o’clock. Our alphabet is a 26-hour clock:
-whenever you go past 25, you subtract 26.</p>
+<p>You already know this trick from clocks. On a 12-hour clock, 5 hours
+after 9 o’clock is 2 o’clock, not 14 o’clock. Our alphabet is a 26-hour
+clock: whenever you go past 25, subtract 26.</p>
 <figure>
 <img width="1386" height="1409" src="figures/03-clock-26.png"
 alt="A clock face with 26 positions numbered 0 to 25, each labeled with a letter from A to Z. An orange arrow goes 5 steps forward from 23 (X) round past the top to 2 (C), with the sums 23 + 5 = 28 and 28 - 26 = 2 written in the middle." />
@@ -133,7 +133,7 @@ to 25, each labeled with a letter from A to Z. An orange arrow goes 5
 steps forward from 23 (X) round past the top to 2 (C), with the sums 23
 + 5 = 28 and 28 - 26 = 2 written in the middle.</figcaption>
 </figure>
-<p>The same works for subtraction and multiplication:</p>
+<p>Subtraction and multiplication wrap around the same way.</p>
 <ul>
 <li><strong>Subtraction:</strong>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>−</mo><mn>8</mn><mo>=</mo><mi>−</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">3 - 8 = -5</annotation></semantics></math>.
@@ -176,8 +176,8 @@ we mean the remainder when
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
 is divided by 26, a number from 0 to 25. So
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>56</mn><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mn>26</mn></mrow><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">56 \bmod 26 = 4</annotation></semantics></math>.</p>
-<p>Here is a very useful fact: you can reduce mod 26 at any point in a
-calculation and the final answer comes out the same. That keeps the
+<p>Here’s a handy fact. You can reduce mod 26 at any point in a
+calculation, and the final answer comes out the same. That keeps the
 numbers small.</p>
 </section>
 <section id="the-affine-cipher" class="level3">
@@ -200,7 +200,7 @@ and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>215</mn><mo>=</mo><mn>8</mn><mo>×</mo><mn>26</mn><mo>+</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">215 = 8 \times 26 + 7</annotation></semantics></math>,
 so
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>215</mn><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mn>26</mn></mrow><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">215 \bmod 26 = 7</annotation></semantics></math>,
-which is H. Likewise h (7) becomes
+which is H. In the same way, h (7) becomes
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>77</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>83</mn><mo>≡</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">77 + 6 = 83 \equiv 5</annotation></semantics></math>,
 F, and e (4) becomes
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>44</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>50</mn><mo>≡</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">44 + 6 = 50 \equiv 24</annotation></semantics></math>,
@@ -220,8 +220,8 @@ Then a (0) becomes
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>0</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">2 \times 0 = 0</annotation></semantics></math>
 and n (13) becomes
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>13</mn><mo>=</mo><mn>26</mn><mo>≡</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">2 \times 13 = 26 \equiv 0</annotation></semantics></math>.
-Two different letters both encrypt to A! The person receiving the
-message would have no way to tell which was meant. A key that does this
+Two different letters both turn into A. Whoever receives the message
+gets an A and has no way to tell which letter was meant. A key like that
 is useless.</p>
 <figure>
 <img width="2270" height="1208" src="figures/03-multiply-mod-26.png"
@@ -232,7 +232,7 @@ twice, colored red. Multiplying by 13 gives only 0 and 13, also red.
 Multiplying by 3 gives every number from 0 to 25 exactly once, colored
 green.</figcaption>
 </figure>
-<p>The problem is that 2 shares a factor with 26 (because
+<p>What went wrong? 2 shares a factor with 26 (because
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>26</mn><mo>=</mo><mn>2</mn><mo>×</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">26 = 2 \times 13</annotation></semantics></math>).
 Whenever
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
@@ -250,37 +250,38 @@ where gcd stands for “greatest common divisor”.</p>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>26</mn><mo>=</mo><mn>2</mn><mo>×</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">26 = 2 \times 13</annotation></semantics></math>,
 that rules out all even numbers and 13. The allowed values are</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>11</mn><mo>,</mo><mn>15</mn><mo>,</mo><mn>17</mn><mo>,</mo><mn>19</mn><mo>,</mo><mn>21</mn><mo>,</mo><mn>23</mn><mo>,</mo><mn>25</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">a \in \{1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25\}</annotation></semantics></math></p>
-<p>That is 12 choices for
+<p>That’s 12 choices for
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
 (the symbol
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>∈</mo><annotation encoding="application/x-tex">\in</annotation></semantics></math>
 means “is one of”). The shift
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
-can be anything from 0 to 25: 26 choices. So the affine cipher has
+can be anything from 0 to 25, which gives 26 choices. So the affine
+cipher has
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>×</mo><mn>26</mn><mo>=</mo><mn>312</mn></mrow><annotation encoding="application/x-tex">12 \times 26 = 312</annotation></semantics></math>
 keys. One of them,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a = 1, b = 0</annotation></semantics></math>,
-leaves the message unchanged.</p>
+leaves the message unchanged. (Not a popular choice.)</p>
 </section>
 <section id="multiplicative-inverses-undoing-a-multiplication"
 class="level3">
 <h3>Multiplicative inverses: undoing a multiplication</h3>
-<p>To decrypt a Caesar cipher you subtract the shift. To decrypt an
-affine cipher you must subtract
+<p>To decrypt a Caesar cipher, you subtract the shift. To decrypt an
+affine cipher, you subtract
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
 and then undo the multiplication by
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>.
-But you cannot simply divide:
+Can’t you just divide? No:
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>÷</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">7 \div 3</annotation></semantics></math>
-is not a whole number, and there are no fractions on a clock.</p>
-<p>Instead, you multiply by a number that undoes it. Look:
+isn’t a whole number, and a clock has no fractions on it.</p>
+<p>Here’s the trick. Multiply by a number that undoes it. Look:
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>9</mn><mo>=</mo><mn>27</mn><mo>≡</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mn>26</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">3 \times 9 = 27 \equiv 1 \pmod{26}</annotation></semantics></math>.
 So multiplying by 9 cancels out multiplying by 3, the way dividing by 3
 would. We call 9 the <strong>multiplicative inverse</strong> of 3 mod
 26, and write
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>3</mn><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>≡</mo><mn>9</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mn>26</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">3^{-1} \equiv 9 \pmod{26}</annotation></semantics></math>.</p>
-<p>A quick way to find an inverse: list the numbers that are 1 more than
-a multiple of 26: 27, 53, 79, 105, 131, 157, 183, 209, 235, … and look
+<p>To find an inverse quickly, list the numbers that are 1 more than a
+multiple of 26 (27, 53, 79, 105, 131, 157, 183, 209, 235, …) and look
 for one that
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
 divides exactly. For
@@ -304,8 +305,8 @@ one more than a multiple of 26.</figcaption>
 </figure>
 <p>Only the 12 allowed values of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
-have inverses. The even numbers and 13 do not, which is the same fact as
-before seen from the other side.</p>
+have inverses. The even numbers and 13 don’t, which is the same fact as
+before, seen from the other side.</p>
 <p>With the inverse, the decryption rule is</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>a</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>−</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mn>26</mn></mrow></mrow><annotation encoding="application/x-tex">D(y) = a^{-1}(y - b) \bmod 26</annotation></semantics></math></p>
 <p>where
@@ -326,9 +327,9 @@ make letters collide.</p>
 <section id="worked-example-1-brute-force-on-a-caesar-cipher"
 class="level2">
 <h2>Worked example 1: brute force on a Caesar cipher</h2>
-<p>Here is a short Caesar ciphertext: <code>DVVKDVSPKYVFCUDZCC</code>.
-It is only 18 letters, too short for reliable letter counts. But a
-Caesar cipher has only 26 keys, so just try them all. Write the
+<p>Here’s a short Caesar ciphertext: <code>DVVKDVSPKYVFCUDZCC</code>.
+It’s only 18 letters, too short for letter counts you can trust. But a
+Caesar cipher has only 26 keys, so why not try them all? Write the
 ciphertext moved back by 0, 1, 2, … places, one per line, and read down
 the list.</p>
 <figure>
@@ -340,25 +341,25 @@ that many places. Every row is gibberish except row 17, highlighted in
 green, which reads “meetmebytheoldmill”.</figcaption>
 </figure>
 <p>Row 17 reads <code>meetmebytheoldmill</code>: “meet me by the old
-mill”. No other row comes close. That is a brute-force attack: no
+mill”. No other row comes close. That’s a brute-force attack: no
 cleverness, just certainty.</p>
 </section>
 <section id="worked-example-2-an-affine-cipher-from-two-letters"
 class="level2">
 <h2>Worked example 2: an affine cipher from two letters</h2>
-<p>Here is a ciphertext I made with an affine cipher from an original
+<p>Here’s a ciphertext I made with an affine cipher from an original
 message:</p>
 <pre class="text"><code>HFYWY CLYHI YYHQT UQWWY HJELH YTHET QUFHG HHFYY GWHUG HYRLQ
 TUHFY XYHHY LHFYH ELCFG TNHFY WHLYY HIGPG TNHYX XTERE NKOFY
 LYOYG LYUEQ TU</code></pre>
 <p>You could try all 312 keys by computer and score each result with
-chi-squared (Guide 02). By hand, there is a much faster way:
+chi-squared (Guide 02). By hand, there’s a much faster way:
 <strong>guess two letters and solve for the key</strong>.</p>
 <p><strong>Step 1: count.</strong> The message has 112 letters. The
-commonest is Y (22 times), then H (20 times). Nothing else comes close:
-the next letters appear 8 times each.</p>
+commonest is Y (22 times), then H (20 times). Nothing else comes close.
+The next letters appear 8 times each.</p>
 <p><strong>Step 2: guess.</strong> The two commonest letters in English
-are e and t. So guess that Y stands for e and H stands for t. In
+are e and t, so guess that Y stands for e and H stands for t. In
 numbers: Y = 24, e = 4, H = 7, t = 19.</p>
 <p><strong>Step 3: write two equations.</strong> The rule is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">E(x) = ax + b</annotation></semantics></math>.
@@ -368,8 +369,8 @@ and “t becomes H” says
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>19</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">E(19) = 7</annotation></semantics></math>:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>a</mi><mo>+</mo><mi>b</mi><mo>≡</mo><mn>24</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mn>26</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">4a + b \equiv 24 \pmod{26}</annotation></semantics></math>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>19</mn><mi>a</mi><mo>+</mo><mi>b</mi><mo>≡</mo><mn>7</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mn>26</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">19a + b \equiv 7 \pmod{26}</annotation></semantics></math></p>
-<p>Two unknowns, two equations: the same kind of puzzle as “two numbers
-add to 10 and differ by 4”, only on a clock.</p>
+<p>Two unknowns and two equations. It’s the same kind of puzzle as “two
+numbers add to 10 and differ by 4”, only on a clock.</p>
 <p><strong>Step 4: subtract to get rid of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>.</strong>
 Take the first equation from the second:</p>
@@ -387,8 +388,8 @@ back into the first equation:</p>
 <p>So the key is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">a = 11</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">b = 6</annotation></semantics></math>.
-And 11 is on the list of allowed values, which is a good sign. (If you
-had got an even number or 13, your guess would have been wrong.)</p>
+Good sign: 11 is on the list of allowed values. (An even number or 13
+would have meant your guess was wrong.)</p>
 <figure>
 <img width="1960" height="2025" src="figures/03-affine-two-equations.png"
 alt="Six colored steps for solving an affine key. 1: guess the commonest cipher letter Y (24) is e (4) and H (7) is t (19). 2: write 4a + b = 24 and 19a + b = 7, mod 26. 3: subtract to get 15a = 9. 4: the inverse of 15 is 7, so a = 63 = 11. 5: b = 24 - 44 = -20 = 6. 6: check that a = 11 is allowed and the message decrypts. In the picture, = stands for “is congruent to”." />
@@ -476,16 +477,16 @@ and
 <section id="when-to-try-it" class="level2">
 <h2>When to try it</h2>
 <ul>
-<li><strong>Brute force:</strong> whenever the number of keys is small:
+<li><strong>Brute force</strong> when the number of keys is small:
 Caesar (26), affine (312, by computer), short transposition keys, or any
 cipher where you can narrow the key down to a few hundred
 possibilities.</li>
-<li><strong>Two equations:</strong> whenever the IoC says one alphabet
-(about 0.067) and the letter counts are bumpy but not a slid copy of
-English (see Guide 01). An affine cipher looks exactly like a keyword
-substitution from the outside, so try the two-equation attack first: it
-takes five minutes, and if it gives a sensible key, you are done.</li>
-<li><strong>Counting keys:</strong> before you start any attack, to
+<li><strong>Two equations</strong> when the IoC says one alphabet (about
+0.067) and the letter counts are bumpy but not a slid copy of English
+(see Guide 01). From the outside, an affine cipher looks exactly like a
+keyword substitution, so try the two-equation attack first. It takes
+five minutes, and if it gives a sensible key, you’re done.</li>
+<li><strong>Counting keys</strong> before you start any attack, to
 decide whether brute force is even an option.</li>
 </ul>
 </section>
@@ -498,7 +499,7 @@ keys is far too many. Use frequency analysis.</li>
 <li><strong>When the two-equation attack gives a bad key.</strong> If
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
 comes out even or 13, or if the decryption is gibberish, your guess
-about which letters are e and t was wrong. Do not force it.</li>
+about which letters are e and t was wrong. Don’t force it.</li>
 <li><strong>Very short texts and brute force by eye.</strong> With only
 a few letters, two different keys might both give something that looks
 like a word. Prefer longer stretches of text, or score with
@@ -516,11 +517,11 @@ are only a handful of sensible pairs to try.</li>
 add 26. Forgetting this is the commonest mistake.</li>
 <li><strong>Agree on A = 0.</strong> Some books number the letters from
 A = 1. Either works, but everyone on the team must use the same
-convention, or your keys will not match.</li>
+convention, or your keys won’t match.</li>
 <li><strong>Not every number can be divided.</strong> If you end up with
 an equation like
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mo>≡</mo><mn>6</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mn>26</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2a \equiv 6 \pmod{26}</annotation></semantics></math>,
-you cannot just halve it: both
+you can’t just halve it: both
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">a = 3</annotation></semantics></math>
 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">a = 16</annotation></semantics></math>
@@ -528,18 +529,18 @@ satisfy it. This happens when you subtract equations whose letters
 differ by an even number. Choose a different pair of letters whose
 difference is odd and not 13, or try both answers.</li>
 <li><strong>Keep an inverse table handy.</strong> 3 and 9, 5 and 21, 7
-and 15, 11 and 19, 17 and 23, 25 and 25 (and 1 and 1). Memorizing these
-saves time.</li>
+and 15, 11 and 19, 17 and 23, 25 and 25 (and 1 and 1). Learn them by
+heart and you’ll stop looking them up.</li>
 <li><strong>Check with a third letter.</strong> Once you have a key,
 test it on a third common letter before decrypting everything. If that
-letter decrypts sensibly, you are on track.</li>
+letter decrypts sensibly, you’re on track.</li>
 </ul>
 </section>
 <section id="by-hand-or-by-computer" class="level2">
 <h2>By hand or by computer</h2>
-<p>Brute force is the clearest case of all: trying every key is exactly
+<p>Brute force is the clearest case of all. Trying every key is exactly
 the job a machine does best. Do each job by hand two or three times, on
-short texts and on different days, so you know what it involves; then
+short texts and on different days, so you know what it involves. Then
 hand the chore over and keep the judging (the chapter <em>Brain, pencil
 or computer?</em> explains why, and what each choice gains and costs<a
 href="#fn1" class="footnote-ref" id="fnref1"
@@ -617,8 +618,8 @@ href="https://apps.thorwhalen.com/cryptology/#/guides/00-python-for-codebreakers
 for codebreakers</a>, the primer.</li>
 </ul>
 </div>
-<p>If you are working with a pencil, skip this section. Brute force is
-where a computer shines: “many hours” in the table above becomes a
+<p>If you’re working with a pencil, skip this section. Brute force is
+where a computer shines. The “many hours” in the table above becomes a
 blink. You need three short functions and four tools from Python’s
 standard library.</p>
 <div class="sourceCode" id="cb2"><pre
@@ -633,17 +634,17 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a hr
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    inv <span class="op">=</span> <span class="bu">pow</span>(a, <span class="op">-</span><span class="dv">1</span>, <span class="dv">26</span>)</span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> affine(text, inv, <span class="op">-</span>inv <span class="op">*</span> b)</span></code></pre></div>
 <p><code>affine</code> is the rule
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mn>26</mn></mrow></mrow><annotation encoding="application/x-tex">E(x) = ax + b \bmod 26</annotation></semantics></math>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mn>26</mn></mrow></mrow><annotation encoding="application/x-tex">E(x) = ax + b \bmod 26</annotation></semantics></math>.
 <code>to_number</code> turns each letter into
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
 and <code>to_letter</code> turns
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">ax + b</annotation></semantics></math>
 back into a letter, wrapping round the 26-hour clock as it goes. For the
-inverse, Python has a tool: <code>pow(a, -1, 26)</code> is
+inverse, Python has a tool. <code>pow(a, -1, 26)</code> is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mn>26</mn></mrow></mrow><annotation encoding="application/x-tex">a^{-1} \bmod 26</annotation></semantics></math>,
 so <code>pow(15, -1, 26)</code> is 7 and <code>pow(11, -1, 26)</code> is
 19, as in the table of inverses. Ask for <code>pow(2, -1, 26)</code> and
-Python stops with an error, because 2 has no inverse: the same fact as
+Python stops with an error, because 2 has no inverse. Same fact as
 before, seen by a machine. Decrypting turns out to be another affine
 cipher, since
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>−</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>a</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>y</mi><mo>−</mo><msup><mi>a</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>b</mi></mrow><annotation encoding="application/x-tex">a^{-1}(y - b) = a^{-1}y - a^{-1}b</annotation></semantics></math>,
@@ -702,7 +703,8 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a hr
 24 FXXMFXURMAXHEWFBEE
 25 EWWLEWTQLZWGDVEADD</code></pre>
 <p>Row 17 reads <code>MEETMEBYTHEOLDMILL</code>, as in the picture. The
-reading is still your job: the computer lists, you spot the English.</p>
+reading is still your job. The computer makes the list, and you spot the
+English.</p>
 <p>Worked example 2, with every affine key scored by chi-squared from
 Guide 02, then the two-letter attack as a filter:</p>
 <div class="sourceCode" id="cb6"><pre
@@ -722,7 +724,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a hr
 <pre class="output"><code>312
 (11, 6) THESECRETMEETINGISSETFORTENTONIGHTATTHEEASTGATEBRINGTHELETTE
 [(11, 6)]</code></pre>
-<p>The brute force scores all 312 keys, and the lowest score is (11, 6):
+<p>The brute force scores all 312 keys, and the lowest score is (11, 6),
 the key you found with two equations. The last line turns the
 two-equation attack around. Instead of solving for the key, it tries
 them all and keeps every key that sends e to Y and t to H. Only one
@@ -737,8 +739,8 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a hr
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(years, <span class="st">&quot;years at a billion keys a second&quot;</span>)</span></code></pre></div>
 <pre class="output"><code>403291461126605635584000000
 12788288341 years at a billion keys a second</code></pre>
-<p>That is the 27-digit number from the big idea, and the 12.8 billion
-years. <code>factorial</code> counts the keys; it cannot try them.</p>
+<p>That’s the 27-digit number from the big idea, and the 12.8 billion
+years. <code>factorial</code> can count the keys. It can’t try them.</p>
 <p><strong>Cryptography corner.</strong>
 <code>cribs.affine("THE", 11, 6)</code> gives <code>HFY</code>, as in
 the grown-up version. Pick your own allowed <code>a</code> and any

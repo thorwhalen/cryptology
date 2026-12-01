@@ -6,15 +6,16 @@ measurements, and say which family of cipher made it, before you try a
 single key.</strong></p>
 <section id="the-big-idea" class="level2">
 <h2>The big idea</h2>
-<p>A detective does not arrest the first person they meet. They look at
-the footprints, the mud on the boots, the time on the stopped clock, and
-only then do they name a suspect. Codebreakers work the same way. Every
-cipher changes a message, but no cipher changes everything. Some keep
-the letters and only move them. Some keep the shape of English but
-rename every letter. Some need the message to have an even number of
-letters. Some never use the letter J. These leftovers are clues, and you
-can read them without knowing the key. Taking five minutes to read them
-saves you hours of trying the wrong attack.</p>
+<p>Suppose a friend hands you a page of capital letters and says, “Break
+it.” Where do you start? A good detective doesn’t arrest the first
+person through the door. She looks at the mud on the boots and the time
+on the stopped clock, and only then names a suspect. Codebreakers work
+the same way. Every cipher changes a message, but no cipher changes
+everything. Some keep the letters and only move them. Some keep the
+shape of English but rename every letter. Some need an even number of
+letters. Some never use J. These leftovers are clues, and you can read
+them without knowing the key. Five minutes spent reading them can save
+you hours on the wrong attack.</p>
 <figure>
 <img width="1650" height="1178" src="figures/01-clue-board.png"
 alt="A mystery ciphertext at the top, with an arrow down to six colored cards: which symbols appear, how long the message is, the shape of the letter counts, the index of coincidence, doubled letters, and whether spaces are kept." />
@@ -26,8 +27,8 @@ doubled letters, and whether spaces are kept.</figcaption>
 </section>
 <section id="which-ciphers-it-helps-with" class="level2">
 <h2>Which ciphers it helps with</h2>
-<p>Reading the clues does not break any cipher by itself. It tells you
-which attack to use next, so it helps with every cipher.</p>
+<p>Reading the clues breaks nothing by itself. It picks your next
+attack, which is why it helps with every cipher.</p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -84,32 +85,30 @@ which attack to use next, so it helps with every cipher.</p>
 </tr>
 </tbody>
 </table>
-<p>What the clues cannot do: tell you the key, or tell apart two ciphers
-that leave the same leftovers (an affine cipher and a keyword
-substitution look the same from the outside). For that you need the
-attacks in the later guides.</p>
+<p>What can’t the clues do? They can’t tell you the key. And they can’t
+separate two ciphers that leave the same leftovers. From the outside, an
+affine cipher and a keyword substitution look identical. For those jobs
+you need the attacks in the later guides.</p>
 </section>
 <section id="why-it-works" class="level2">
 <h2>Why it works</h2>
 <p>Think about what each kind of cipher actually does to a message.</p>
 <p>A <strong>transposition</strong> shuffles the letters, like shaking
-the tiles of a word game in a bag. The tiles are still the same tiles.
-If the message had 24 copies of E before, it still has 24 copies of E
-after.</p>
-<p>A <strong>substitution</strong> keeps every letter in its place but
-gives it a new name. Every E becomes, say, L. So the ciphertext has 24
-copies of L. The pattern of “one letter very common, a few fairly
-common, some rare” survives, only on different letters.</p>
-<p>A <strong>polyalphabetic</strong> cipher like Vigenère uses several
-alphabets in turn. The first E might become L, the next E might become
-S, the next one K. The 24 copies of E get spread over several letters,
-and the tall bars get flattened.</p>
-<p>Here is a pencil-and-paper experiment. Take any paragraph from a book
-and count how many times each letter appears. You will find E near the
-top, then T, A, O, I, N, and you will find almost no J, Q, X or Z. That
-pattern is a fingerprint of English. Ciphers smudge the fingerprint in
-different ways, and the way it is smudged tells you which cipher did
-it.</p>
+the tiles of a word game in a bag. The tiles don’t change. If the
+message had 24 E’s going in, it has 24 E’s coming out.</p>
+<p>A <strong>substitution</strong> leaves every letter where it is but
+gives it a new name. Say every E becomes L. Now the ciphertext has 24
+L’s. The pattern of one letter very common, a few fairly common and some
+rare survives, just on different letters.</p>
+<p>A <strong>polyalphabetic</strong> cipher like Vigenère takes turns
+between several alphabets. The first E might become L, the next S, the
+one after that K. The 24 E’s get spread over several letters, and the
+tall bars flatten out.</p>
+<p>Try this with a pencil. Take any paragraph from a book and count how
+many times each letter appears. E will be near the top, followed by T,
+A, O, I and N, and you’ll hardly find a J, Q, X or Z. That pattern is
+English’s fingerprint. Each kind of cipher smudges it in its own way,
+and the smudge tells you which cipher did it.</p>
 <figure>
 <img width="2515" height="2155" src="figures/01-frequency-shapes.png"
 alt="Six bar charts of letter counts. The hidden English message and message B have identical bars. Message A has the same bars moved seven letters to the right. Message F has bumpy bars on the wrong letters. Message C is flatter, with all 26 letters. Message E is fairly flat with no J." />
@@ -130,8 +129,8 @@ ciphertext uses.</p>
 <li><strong>Two or three symbols</strong> (dots and dashes, zeros and
 ones, A and B in groups of five) mean an <strong>encoding</strong> such
 as Morse code, binary or the Baconian code. An encoding has no secret
-key. Decode it, and then start the clue-reading again on what comes out,
-because a setter often hides a real cipher under an encoding.</li>
+key. Decode it, then start reading clues again on what comes out.
+Setters like to hide a real cipher under an encoding.</li>
 <li><strong>Digits 1 to 5 in pairs</strong> mean a <strong>Polybius
 square</strong>: a 5 x 5 grid where each letter is named by its row and
 column. The pair <code>15</code> means row 1, column 5.</li>
@@ -149,8 +148,8 @@ this.</li>
 <strong>homophonic</strong> cipher, where common letters get several
 symbols each.</li>
 <li><strong>Pictures or odd marks</strong> are usually a plain
-substitution in disguise: give each symbol a letter of your own and
-solve it as a substitution.</li>
+substitution in costume. Give each symbol a letter of your own and solve
+it as a substitution.</li>
 <li><strong>Ordinary letters A to Z</strong>: keep measuring.</li>
 </ul>
 <figure>
@@ -164,18 +163,17 @@ Right column: the suspected cipher.</figcaption>
 </section>
 <section id="clue-2-how-long-is-it" class="level3">
 <h3>Clue 2: how long is it?</h3>
-<p>Count the letters, then break the count into its
+<p>Count the letters. Then break the count into its
 <strong>factors</strong> (the whole numbers that divide it exactly).</p>
 <ul>
 <li>An <strong>odd</strong> length rules out Playfair, four-square and
 the 2 x 2 Hill cipher. All three work on pairs of letters, so their
-ciphertexts always have an even length.</li>
-<li>A length that divides neatly into a rectangle is a hint for a
-<strong>columnar transposition</strong>, which writes the message into a
-grid. If the length is 165, the grid might be 5 by 33, 11 by 15 or 15 by
-11.</li>
-<li>A length that is a multiple of 3 allows a 3 x 3 Hill cipher. A
-multiple of 25 suggests a cipher called Cadenus.</li>
+ciphertexts always come out even.</li>
+<li>A length that makes a neat rectangle hints at a <strong>columnar
+transposition</strong>, which writes the message into a grid. A length
+of 165 could be a grid of 5 by 33, 11 by 15 or 15 by 11.</li>
+<li>A multiple of 3 leaves room for a 3 x 3 Hill cipher. A multiple of
+25 suggests a cipher called Cadenus.</li>
 </ul>
 <figure>
 <img width="1561" height="1208" src="figures/01-length-factors.png"
@@ -188,20 +186,20 @@ length rules out Playfair and the 2 by 2 Hill cipher.</figcaption>
 </section>
 <section id="clue-3-the-shape-of-the-letter-counts" class="level3">
 <h3>Clue 3: the shape of the letter counts</h3>
-<p>Draw a bar chart: one bar for each letter, as tall as the number of
-times it appears. Then ask which of these four shapes you see.</p>
+<p>Draw a bar chart: one bar per letter, as tall as that letter’s count.
+Which of these four shapes do you see?</p>
 <ol type="1">
 <li><strong>Exactly like English.</strong> E tallest, then T, A, O, I,
-N; J, Q, X, Z almost absent. The letters are real; only their order
-changed. Suspect a <strong>transposition</strong>.</li>
+N; J, Q, X, Z almost absent. The letters are real, and only their order
+has changed. Suspect a <strong>transposition</strong>.</li>
 <li><strong>English slid sideways.</strong> The same skyline of tall and
-short bars, but moved along the alphabet. Suspect a
-<strong>Caesar</strong> cipher. A good landmark: English has a run of
-rare letters at the end, V W X Y Z. In a Caesar ciphertext, that run of
-near-empty bars appears somewhere else.</li>
+short bars, moved along the alphabet. Suspect a <strong>Caesar</strong>
+cipher. Here’s a handy landmark. English ends with a run of rare
+letters, V W X Y Z. In a Caesar ciphertext, that run of near-empty bars
+shows up somewhere else.</li>
 <li><strong>Bumpy, but on the wrong letters.</strong> A few very tall
 bars and several empty ones, like English, but the tall bars sit on
-letters such as B or U, and no slid pattern fits. Suspect an
+letters such as B or U, and no slide fits. Suspect an
 <strong>affine</strong> or <strong>keyword substitution</strong>.</li>
 <li><strong>Flattened.</strong> No tower stands far above the rest, and
 almost every letter appears. Suspect <strong>several alphabets</strong>
@@ -210,74 +208,76 @@ almost every letter appears. Suspect <strong>several alphabets</strong>
 </section>
 <section id="clue-4-the-index-of-coincidence" class="level3">
 <h3>Clue 4: the index of coincidence</h3>
-<p>Shape is easy to see but hard to compare. The <strong>index of
-coincidence</strong> (IoC) turns the shape into one number. It answers a
-simple question: if you pick two letters from the text at random, what
-is the chance they are the same letter?</p>
-<p>In English, letters repeat a lot (so many E’s and T’s), so the chance
-is about 0.067, roughly 1 in 15. If every letter were equally likely,
-the chance would be 1 in 26, about 0.038. A substitution or a
-transposition does not change how often letters repeat, so they keep the
-English value. Several alphabets spread the repeats out, so the IoC
-drops toward 0.038. Guide 04, The index of coincidence, explains how to
-use this number to find a Vigenère key’s length.</p>
+<p>Shape is easy to see and hard to compare. Is this chart flatter than
+that one, or about the same? The <strong>index of coincidence</strong>
+(IoC) settles it with one number. It answers one question. If you pick
+two letters from the text at random, what’s the chance they’re the same
+letter?</p>
+<p>In English, letters repeat a lot (all those E’s and T’s), so the
+chance is about 0.067, roughly 1 in 15. If every letter were equally
+likely, it would be 1 in 26, about 0.038. A substitution or a
+transposition doesn’t change how often letters repeat, so both keep the
+English value. Several alphabets spread the repeats out, and the IoC
+sinks toward 0.038. Guide 04, The index of coincidence, uses this number
+to find the length of a Vigenère key.</p>
 </section>
 <section id="clue-5-doubled-letters" class="level3">
 <h3>Clue 5: doubled letters</h3>
 <p>English is full of doubled letters: LL, EE, SS, OO, TT. A
 substitution keeps them (LL becomes ZZ). A transposition breaks most of
-them up but makes new ones by chance. The interesting clue is a double
-that <strong>never</strong> appears where you would expect it.</p>
-<p>Playfair cannot encrypt a pair of identical letters, so the setter
-splits doubles with an X before encrypting. The result: if you cut a
-Playfair ciphertext into pairs (letters 1 and 2, letters 3 and 4, and so
-on), <strong>no pair is ever two copies of the same letter</strong>.
-Doubles can still appear across the boundary between two pairs. In a
-long text with no in-pair doubles at all, Playfair is the prime
-suspect.</p>
+them up and makes a few new ones by accident. The interesting clue is a
+double that <strong>never</strong> turns up where you’d expect one.</p>
+<p>Playfair can’t encrypt a pair of identical letters, so the setter
+splits each double with an X before encrypting. Here’s what that does.
+Cut a Playfair ciphertext into pairs (letters 1 and 2, letters 3 and 4,
+and so on), and <strong>no pair is ever two copies of the same
+letter</strong>. Doubles can still appear across the join between two
+pairs. But if a long text has no doubles inside its pairs at all,
+Playfair is the prime suspect.</p>
 </section>
 <section id="clue-6-are-the-spaces-kept" class="level3">
 <h3>Clue 6: are the spaces kept?</h3>
-<p>If the ciphertext keeps its word breaks, you have a gift. One-letter
-words are almost always A or I. The commonest three-letter word is THE.
-A word like <code>XYZZX</code> has the same letter pattern as a real
-word you can search for. Most competition ciphers remove the spaces or
-group the letters in fives, precisely to hide these clues. When they are
-left in, start there (Guide 02, Frequency analysis, and Guide 06, Cribs
-and patterns, show how).</p>
+<p>If the ciphertext keeps its word breaks, that’s a gift. One-letter
+words are nearly always A or I. The commonest three-letter word is THE.
+A word like <code>XYZZX</code> has a letter pattern you can search for
+among real words. That’s exactly why most competition ciphers strip out
+the spaces or group the letters in fives. When the spaces are left in,
+start there (Guide 02, Frequency analysis, and Guide 06, Cribs and
+patterns, show how).</p>
 <div class="in-app">
 <p><strong>In the app:</strong> <a
 href="https://apps.thorwhalen.com/cryptology/#/workbench/counts">Counts</a>
-measures a ciphertext for you: its length, every letter’s count beside
+measures a ciphertext for you: its length, each letter’s count beside
 English’s, the commonest letters and the IoC. <a
 href="https://apps.thorwhalen.com/cryptology/#/guide">The method, step
-by step</a> asks the same questions one at a time and says where each
-answer leads.</p>
+by step</a> asks the same questions one at a time and tells you where
+each answer leads.</p>
 </div>
 </section>
 </section>
 <section id="the-grown-up-version" class="level2">
 <h2>The grown-up version</h2>
-<p>Codebreakers have names for these measurements.</p>
-<p><strong>Letter frequency.</strong> The frequency of a letter is how
-often it appears, usually as a fraction or percentage of all letters. If
+<p>Here are the names codebreakers use for what you’ve been
+measuring.</p>
+<p><strong>Letter frequency.</strong> A letter’s frequency is how often
+it appears, usually as a fraction or a percentage of all the letters. If
 E appears 24 times in 165 letters, its frequency is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>24</mn><mi>/</mi><mn>165</mn><mo>≈</mo><mn>0.145</mn></mrow><annotation encoding="application/x-tex">24/165 \approx 0.145</annotation></semantics></math>,
 or 14.5%. The sign
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≈</mo><annotation encoding="application/x-tex">\approx</annotation></semantics></math>
 means “is approximately equal to”.</p>
-<p><strong>Factorization.</strong> Writing a number as a product of
-primes, such as
+<p><strong>Factorization.</strong> Writing a number as primes multiplied
+together, such as
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>165</mn><mo>=</mo><mn>3</mn><mo>×</mo><mn>5</mn><mo>×</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">165 = 3 \times 5 \times 11</annotation></semantics></math>
 or
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>168</mn><mo>=</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>3</mn><mo>×</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">168 = 2 \times 2 \times 2 \times 3 \times 7</annotation></semantics></math>.
-Every rectangle that holds the text exactly has sides made from these
+Every rectangle that holds the text exactly has sides built from these
 factors.</p>
-<p><strong>Index of coincidence.</strong> If a text has
+<p><strong>Index of coincidence.</strong> Say a text has
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
 letters, and a particular letter appears
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
-times, then the number of ways to pick two copies of that letter is
+times. The number of ways to pick two copies of that letter is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">f(f-1)/2</annotation></semantics></math>,
 and the number of ways to pick any two letters is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">N(N-1)/2</annotation></semantics></math>.
@@ -291,7 +291,7 @@ So for each letter you work out
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(f-1)</annotation></semantics></math>,
 add the 26 results, and divide by
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">N(N-1)</annotation></semantics></math>.</p>
-<p>Here is a tiny example you can check in your head: the text
+<p>Here’s a tiny example you can check in your head. The text
 <code>AABB</code> has
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">N = 4</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">f = 2</annotation></semantics></math>
@@ -299,14 +299,16 @@ for A and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">f = 2</annotation></semantics></math>
 for B. So the IoC is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>2</mn><mo>×</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>1</mn></mrow><mrow><mn>4</mn><mo>×</mo><mn>3</mn></mrow></mfrac><mo>=</mo><mfrac><mn>4</mn><mn>12</mn></mfrac><mo>≈</mo><mn>0.333</mn></mrow><annotation encoding="application/x-tex">\frac{2 \times 1 + 2 \times 1}{4 \times 3} = \frac{4}{12} \approx 0.333</annotation></semantics></math>.
-One time in three, two letters picked from <code>AABB</code> match.</p>
-<p>The two numbers to remember:</p>
+Pick two letters from <code>AABB</code>, and one time in three they
+match.</p>
+<p>Two numbers are worth remembering:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>κ</mi><mtext mathvariant="normal">English</mtext></msub><mo>≈</mo><mn>0.067</mn><mspace width="2.0em"></mspace><msub><mi>κ</mi><mtext mathvariant="normal">random</mtext></msub><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>26</mn></mfrac><mo>≈</mo><mn>0.038</mn></mrow><annotation encoding="application/x-tex">\kappa_{\text{English}} \approx 0.067 \qquad \kappa_{\text{random}} = \tfrac{1}{26} \approx 0.038</annotation></semantics></math></p>
 <p>The Greek letter
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>κ</mi><annotation encoding="application/x-tex">\kappa</annotation></semantics></math>
-(kappa) is the traditional name for these benchmark values. They are
-guides, not sharp lines: a short text wobbles. Below about 100 letters,
-trust the overall shape more than the third decimal place.</p>
+(kappa) is the traditional name for these benchmark values. Think of
+them as signposts, because a short text wobbles around them. Below about
+100 letters, trust the overall shape more than the third decimal
+place.</p>
 <p><strong>Monoalphabetic and polyalphabetic.</strong> A monoalphabetic
 cipher uses one cipher alphabet for the whole message (Caesar, affine,
 substitution). A polyalphabetic cipher switches between several
@@ -315,10 +317,10 @@ apart.</p>
 </section>
 <section id="worked-example-a-lineup-of-six-suspects" class="level2">
 <h2>Worked example: a lineup of six suspects</h2>
-<p>Here is an original message, written for this guide:</p>
+<p>Here’s an original message, written for this guide:</p>
 <p><code>the lighthouse keeper counted the ships every evening and wrote their names in a small green book one night a ship with no name and no lights slipped past the rocks and vanished into the fog before dawn</code></p>
-<p>It has 165 letters. I encrypted it six different ways. Pretend you do
-not know which is which. Here are the first 50 symbols of each.</p>
+<p>It has 165 letters. I encrypted it six different ways. Pretend you
+don’t know which is which. Here are the first 50 symbols of each.</p>
 <pre class="text"><code>A: AOLSP NOAOV BZLRL LWLYJ VBUAL KAOLZ OPWZL CLYFL CLUPU NHUKD
 B: ETEEN HPRNN TIESG BNHIH MNHIP HKVHT FFALH KRTES YIDER SMROE
 C: YVKQW MMHNT IYJYK JDKWQ UZBZJ RZMSY MWVXS BJFEJ JKSWT LOTIK
@@ -406,58 +408,58 @@ each message.</p>
 </tr>
 </tbody>
 </table>
-<p>Now read the clues, one suspect at a time.</p>
-<p><strong>Message D</strong> is the easiest. It uses only the digits 1
-to 5, always in pairs. That is a Polybius square. Notice that the pair
+<p>Before you read on, try naming one or two yourself. (D should take
+you about four seconds.) Then read the clues, one suspect at a time.</p>
+<p><strong>Message D</strong> is the easy one. Only the digits 1 to 5,
+always in pairs: that’s a Polybius square. Notice that the pair
 <code>15</code> appears 24 times, exactly as often as E appears in the
-plaintext: Polybius is really a substitution that writes each letter as
-two digits. Replace each pair with a letter of your choice and solve it
-as a substitution.</p>
-<p><strong>Message E</strong> has an even length (168, when the
-plaintext had 165: the setter added padding), uses 25 letters with no J,
-and has an IoC of 0.050, between English and random. Cut it into pairs
-and look for doubles: there are five doubled letters in the text
+plaintext. Polybius is really a substitution that writes each letter as
+two digits. Swap each pair for a letter of your choice and solve it as a
+substitution.</p>
+<p><strong>Message E</strong> has an even length (168, though the
+plaintext had 165, so the setter added padding). It uses 25 letters with
+no J, and its IoC is 0.050, between English and random. Cut it into
+pairs and hunt for doubles. The text has five doubled letters
 (<code>LL</code>, <code>FF</code>, <code>EE</code>, <code>CC</code>,
-<code>CC</code>), but every one of them straddles the boundary between
-two pairs. Not one of the 84 pairs is a double. Prime suspect:
+<code>CC</code>), but every one of them straddles the join between two
+pairs. Not one of the 84 pairs is a double. Prime suspect:
 <strong>Playfair</strong>.</p>
-<p><strong>Message C</strong> uses all 26 letters, its bars are flat (no
+<p><strong>Message C</strong> uses all 26 letters. Its bars are flat (no
 letter appears more than 16 times in 165), and its IoC is 0.046, well
-below English. That points to <strong>several alphabets</strong>. As a
-test, take every third letter, then every third letter starting from the
-second, then from the third. The average IoC of these three slices jumps
-to 0.068, right at the English value. For slices of 2, 4, 5 and 7 it
-stays between 0.042 and 0.051. So this is a <strong>Vigenère-type cipher
-with a key of length 3</strong> (guides 04 and 05 show how to finish
-it).</p>
-<p>That leaves A, B and F. All three have an IoC of exactly 0.067: one
-alphabet each. So which is which?</p>
+below English. That points to <strong>several alphabets</strong>. Here’s
+a test. Take every third letter. Then take every third letter starting
+from the second, then from the third. The average IoC of these three
+slices jumps to 0.068, right at the English value. For slices of 2, 4, 5
+and 7 it stays between 0.042 and 0.051. So it’s a <strong>Vigenère-type
+cipher with a key of length 3</strong> (Guides 04 and 05 show how to
+finish it).</p>
+<p>That leaves A, B and F. All three have an IoC of exactly 0.067, so
+each uses one alphabet. Which is which?</p>
 <p><strong>Message B</strong>’s commonest letters are E, N, T, H, and J,
-Q, X, Z never appear. That is just what English looks like. Its bar
-chart is identical to the plaintext’s. The letters are all real; only
-the order is scrambled. Suspect: <strong>transposition</strong>. The
-length,
+Q, X, Z never appear. That’s just what English looks like. In fact its
+bar chart is identical to the plaintext’s. The letters are all real;
+only their order is scrambled. Suspect: <strong>transposition</strong>.
+The length,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>165</mn><mo>=</mo><mn>3</mn><mo>×</mo><mn>5</mn><mo>×</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">165 = 3 \times 5 \times 11</annotation></semantics></math>,
-says to try grids that are 3, 5, 11 or 15 columns wide. (It was, in
-fact, a 5-column transposition.)</p>
+says to try grids that are 3, 5, 11 or 15 columns wide. (It was a
+5-column transposition.)</p>
 <p><strong>Message A</strong>’s commonest letter is L, and E and G never
-appear. Compare its bar chart with English, slid along. English’s
-tallest bar is E. If E moved to L, that is a slide of 7 places: count
-them, F, G, H, I, J, K, L. Check the landmarks: under a slide of 7,
-English’s rare letters X and Z would move to E and G. Those are exactly
-the two letters missing from message A. English’s common T would move to
-A, and A has 13 copies, one of its tallest bars. The whole skyline fits.
-Suspect: <strong>Caesar, shift 7</strong>. Try it: moving every letter
-back 7 turns <code>AOLSP NOAOV</code> into <code>theli ghtho</code>.
+appear. Does English, slid along, fit its chart? English’s tallest bar
+is E. If E moved to L, that’s a slide of 7 places (F, G, H, I, J, K, L).
+Now check the landmarks. A slide of 7 carries English’s rare X and Z to
+E and G, and those are exactly the two letters missing from message A.
+English’s common T would land on A, and A has 13 copies, one of its
+tallest bars. The whole skyline fits. Suspect: <strong>Caesar, shift
+7</strong>. Try it: move every letter back 7, and
+<code>AOLSP NOAOV</code> turns into <code>theli ghtho</code>.
 Solved.</p>
-<p><strong>Message F</strong>’s commonest letter happens to be E, but
-its second-tallest bar is B, and O, a very common English letter, never
-appears at all. No slide of the English skyline fits. Bumpy bars on the
-wrong letters: suspect a <strong>keyword substitution</strong> (or an
-affine cipher). Use frequency analysis and common words to finish (Guide
-02).</p>
-<p>Six suspects, six different ciphers, and you named every family
-without trying a single key.</p>
+<p><strong>Message F</strong>’s commonest letter happens to be E. But
+its second-tallest bar is B, and O, one of the commonest English
+letters, never appears at all. No slide of the English skyline fits.
+Bumpy bars on the wrong letters: suspect a <strong>keyword
+substitution</strong> (or an affine cipher). Frequency analysis and
+common words will finish it (Guide 02).</p>
+<p>Six suspects, six different ciphers, and not one key tried.</p>
 <figure>
 <img width="1848" height="1003" src="figures/01-ioc-scale.png"
 alt="A number line for the index of coincidence, from 0.03 to 0.076. Random text is marked at 0.038 and English at 0.067. Messages A, B and F sit stacked at 0.067, message E at 0.050 and message C at 0.046." />
@@ -469,7 +471,7 @@ English at 0.067. Messages A, B and F sit stacked at 0.067, message E at
 </section>
 <section id="a-decision-flowchart" class="level2">
 <h2>A decision flowchart</h2>
-<p>Here is the whole routine on one page. Start at the top and answer
+<p>Here’s the whole routine on one page. Start at the top and answer
 each question in order.</p>
 <figure>
 <img width="1960" height="2410" src="figures/01-decision-flowchart.png"
@@ -485,54 +487,54 @@ hidden extra layer.</figcaption>
 <div class="in-app">
 <p><strong>In the app:</strong> The <a
 href="https://apps.thorwhalen.com/cryptology/#/tree">family tree</a>
-shows every family of cipher, how they are related, and the clues each
+shows every family of cipher, how they’re related, and the clues each
 one leaves.</p>
 </div>
 </section>
 <section id="when-to-use-it-and-when-not-to" class="level2">
 <h2>When to use it, and when not to</h2>
-<p><strong>Always use it first.</strong> Every time you meet a new
-ciphertext, before you guess anything. It takes five minutes and points
-you at the right attack.</p>
-<p><strong>Use it again when you are stuck.</strong> If you have been
-trying Vigenère keys for half an hour with no luck, go back and
-remeasure. Did you check that the IoC was actually low? Did you assume
-the length was even without counting?</p>
-<p><strong>Do not treat it as a verdict.</strong> The clues narrow down
-the suspects; they do not convict. A short message can fool any
-measurement, and a clever setter can add a twist (see below). If the
-clues say “Caesar” and none of the 26 shifts reads, the clues were not
-wrong about everything, but something else is going on.</p>
+<p>Use it first. Every time you meet a new ciphertext, before you guess
+anything, spend the five minutes. They point you at the right
+attack.</p>
+<p>Use it again when you’re stuck. Half an hour of Vigenère keys and
+nothing to show for it? Go back and measure again. Did you check that
+the IoC was actually low? Did you assume the length was even without
+counting?</p>
+<p>Don’t treat it as a verdict. The clues narrow down the suspects; they
+don’t convict anyone. A short message can fool any measurement, and a
+clever setter can add a twist (see below). If the clues say “Caesar” and
+none of the 26 shifts reads, the clues weren’t wrong about everything.
+Something else is going on.</p>
 </section>
 <section id="traps-and-tips" class="level2">
 <h2>Traps and tips</h2>
 <ul>
-<li><strong>Short texts wobble.</strong> With 50 letters, an English
-text might easily show T above E, or have an IoC of 0.055 instead of
-0.067. Lean on the shape and the missing letters more than on exact
+<li><strong>Short texts wobble.</strong> In 50 letters of English, T can
+easily beat E, and the IoC might come out at 0.055 instead of 0.067.
+Lean on the shape and the missing letters more than on exact
 numbers.</li>
-<li><strong>Unusual texts.</strong> A message about “jazz quizzes” has
-lots of Z and Q. A list of names or a text written to avoid the letter E
-will throw off the counts. Read the story or context that comes with the
-cipher.</li>
+<li><strong>Unusual texts.</strong> A message about “jazz quizzes” is
+full of Z’s and Q’s. A list of names, or a text written to avoid the
+letter E, will throw the counts off too. Read the story or context that
+comes with the cipher.</li>
 <li><strong>Padding.</strong> Setters often add X’s or random letters to
 fill the last row of a grid or to make the length even. A length one or
-two more than you expect is not a disaster.</li>
-<li><strong>Reversed text.</strong> Writing the message backwards does
-not change any count. If every clue says “transposition”, try reading it
-backwards before anything clever.</li>
-<li><strong>Layers.</strong> A message might be encoded in Morse and
-then enciphered, or substituted and then transposed. If you decode one
-layer and get gibberish, measure the gibberish: it is a new ciphertext
-with its own clues.</li>
+two more than you expected isn’t a disaster.</li>
+<li><strong>Reversed text.</strong> Writing a message backwards doesn’t
+change a single count. If every clue says “transposition”, try reading
+it backwards before anything clever.</li>
+<li><strong>Layers.</strong> A message might be put into Morse and then
+enciphered, or substituted and then transposed. If you peel off one
+layer and get gibberish, measure the gibberish. It’s a new ciphertext
+with clues of its own.</li>
 </ul>
 </section>
 <section id="by-hand-or-by-computer" class="level2">
 <h2>By hand or by computer</h2>
 <p>Reading the clues is mostly measuring, and measuring is what
-computers are for. The judgement, which family the measurements point
-to, is the part worth keeping. Do each job by hand two or three times,
-on short texts and on different days, so you know what it involves; then
+computers are for. The judgement (which family do these numbers point
+to?) is the part worth keeping. Do each job by hand two or three times,
+on short texts and on different days, so you know what it involves. Then
 hand the chore over and keep the judging (the chapter <em>Brain, pencil
 or computer?</em> explains why, and what each choice gains and costs<a
 href="#fn1" class="footnote-ref" id="fnref1"
@@ -598,10 +600,10 @@ below.</p>
 </section>
 <section id="with-python" class="level2">
 <h2>With Python</h2>
-<p>If you are working with a pencil, skip this section. If you have read
-<em>Python for codebreakers</em>, here is the clue board as code: six
+<p>If you’re working with a pencil, skip this section. If you’ve read
+<em>Python for codebreakers</em>, here’s the clue board as code: six
 short functions, one for each measurement, and one that takes them all
-at once. They are all in the <code>cribs</code> package, so after
+at once. They all live in the <code>cribs</code> package, so after
 <code>import cribs</code> you can call <code>cribs.symbols(...)</code>,
 <code>cribs.clues(...)</code> and the rest.</p>
 <div class="sourceCode" id="cb2"><pre
@@ -619,7 +621,7 @@ alphabetical order, and <code>"".join</code> glues them back into one
 piece of text: <code>"".join(sorted(set("BANANA")))</code> is
 <code>ABN</code>. The innermost step,
 <code>"".join(text.split())</code>, removes spaces and line breaks
-first, so they are not counted as symbols. <code>divisors</code> answers
+first, so they aren’t counted as symbols. <code>divisors</code> answers
 Clue 2: it keeps every number from 2 to <code>n</code> that leaves no
 remainder.</p>
 <div class="sourceCode" id="cb3"><pre
@@ -631,13 +633,13 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a hr
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    matches <span class="op">=</span> <span class="bu">sum</span>(f <span class="op">*</span> (f <span class="op">-</span> <span class="dv">1</span>) <span class="cf">for</span> f <span class="kw">in</span> Counter(text).values())</span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> matches <span class="op">/</span> (n <span class="op">*</span> (n <span class="op">-</span> <span class="dv">1</span>))</span></code></pre></div>
 <p>This is the formula from the grown-up version, piece by piece.
-<code>Counter(text)</code> counts every letter, <code>.values()</code>
-gives the counts
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>,
-the round brackets work out
+<code>Counter(text)</code> counts every letter, and
+<code>.values()</code> gives the counts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>.
+The round brackets work out
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(f-1)</annotation></semantics></math>
-for each one and <code>sum</code> adds them up, and the last step
-divides by
+for each one, <code>sum</code> adds them up, and the last step divides
+by
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">N(N-1)</annotation></semantics></math>.</p>
 <div class="sourceCode" id="cb4"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> Counter</span>
@@ -694,8 +696,8 @@ doubled pairs 0</code></pre>
 no J, an even length of 168, an IoC of 0.050 (Python drops the last
 zero) and not a single doubled pair. Prime suspect: Playfair, in a
 fraction of a second.</p>
-<p>Message C needed one more test: cut it into slices and measure each
-one. The primer’s <code>columns</code> does the cutting.</p>
+<p>Message C needed one more test, cutting it into slices and measuring
+each one. The primer’s <code>columns</code> does the cutting.</p>
 <div class="sourceCode" id="cb8"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -709,8 +711,8 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a hr
 <pre class="output"><code>0.046
 [0.073, 0.055, 0.077]</code></pre>
 <p>The whole message scores 0.046: flat. Each of the three slices scores
-far higher, and their average is the 0.068 of the worked example: one
-English-like alphabet per slice, so a key of length 3.</p>
+far higher, and their average is the 0.068 from the worked example. One
+English-like alphabet per slice means a key of length 3.</p>
 <p><strong>Your turn:</strong> run <code>cribs.clues</code> on only the
 first 50 letters of message A (the first line of the lineup). Which
 clues still say “Caesar, shift 7”, and which ones wobble?</p>
@@ -726,12 +728,12 @@ the same tools the slow way, one loop at a time.</p>
 <h2>Try it yourself</h2>
 <ol type="1">
 <li>A ciphertext uses only the letters A, D, F, G, V and X, always an
-even number of them. What is your first suspect?</li>
+even number of them. What’s your first suspect?</li>
 <li>A ciphertext of 120 letters has an IoC of 0.066, and its four
 commonest letters are E, T, O and A. Which family is it, and which grid
 widths would you try first?</li>
 <li>A ciphertext’s commonest letter is H, and the letters A, C and M
-never appear. Assuming it is a Caesar cipher, what is the shift? (Hint:
+never appear. Assuming it’s a Caesar cipher, what’s the shift? (Hint:
 which English letter is commonest, and how far is it from H?)</li>
 </ol>
 <div class="in-app">

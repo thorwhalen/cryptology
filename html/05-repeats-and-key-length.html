@@ -7,18 +7,19 @@ ciphertext, turn the gaps between them into the length of the key, and
 then break the cipher one column at a time.</strong></p>
 <section id="the-big-idea" class="level2">
 <h2>The big idea</h2>
-<p>A Vigenère cipher hides a message by shifting each letter by a
-different amount, following a keyword that repeats over and over. That
-sounds unbreakable, and for 300 years many people thought it was. But
-English repeats itself. Words like “the” and “and” come up again and
-again. Every so often, a repeated word happens to sit under the same
-part of the keyword, and then it is encrypted the same way both times.
-The ciphertext shows a repeat. The gap between the two copies must then
-be a whole number of keywords long. Collect a few gaps, find the number
-that divides them all, and you have the length of the key. This trick
-was published by the Prussian army officer Friedrich Kasiski in 1863
-(Charles Babbage seems to have found it earlier but never published it),
-and it is called the <strong>Kasiski examination</strong>.</p>
+<p>A Vigenère cipher shifts each letter of a message by a different
+amount, following a keyword that repeats over and over. That sounds
+unbreakable, and for 300 years plenty of people thought it was. But
+English repeats itself. “The” and “and” turn up again and again. Every
+so often a repeated word happens to sit under the same part of the
+keyword, and then it’s encrypted the same way both times. The ciphertext
+shows a repeat.</p>
+<p>Here’s the clever part. The gap between those two copies must be a
+whole number of keywords long. Collect a few gaps, find the number that
+divides them all, and you have the length of the key. The Prussian army
+officer Friedrich Kasiski published this trick in 1863 (Charles Babbage
+seems to have found it earlier but never published it), so it’s called
+the <strong>Kasiski examination</strong>.</p>
 <figure>
 <img width="1803" height="986" src="figures/05-why-repeats.png"
 alt="Three copies of the word “the” encrypted with the key BRIDGE. At letters 9 and 39 the word sits under the same key letters I, D, G, so both copies become BKK. At letter 30 it sits under E, B, R and becomes XIV. The gap 39 minus 9 is 30, which is 5 times 6, a multiple of the key length." />
@@ -89,45 +90,45 @@ common factor.</td>
 <h3>A quick reminder of the Vigenère cipher</h3>
 <p>Number the letters from A = 0 to Z = 25. To encrypt, write the
 keyword over and over above the message. Shift each message letter
-forward by the number of the key letter above it, and wrap around from Z
+forward by the number of the key letter above it, wrapping around from Z
 back to A. With the key <code>BRIDGE</code>:</p>
 <pre><code>key:     B R I D G E B R I D G E B R ...
 plain:   m e e t m e a t t h e o l d ...
 cipher:  N V M W S I B K B K K S M U ...</code></pre>
 <p>The first letter m (12) is shifted by B (1) to give N (13). The
-second letter e (4) is shifted by R (17) to give V (21). And so on.
-Notice that the plaintext e becomes V, then M, then I, then K: the same
-plaintext letter turns into different ciphertext letters. That is what
-makes Vigenère harder than a Caesar cipher.</p>
+second letter e (4) is shifted by R (17) to give V (21). And so on. Now
+follow the e’s. The first becomes V, then M, then I, then K. One
+plaintext letter turns into four different ciphertext letters, and
+that’s what makes Vigenère so much harder than a Caesar cipher.</p>
 </section>
 <section id="when-repeats-happen" class="level3">
 <h3>When repeats happen</h3>
-<p>The key <code>BRIDGE</code> has 6 letters, so the key letters line up
-again every 6 letters. Letters 1, 7, 13, 19, … are all shifted by B.
-Letters 2, 8, 14, … are all shifted by R. And so on.</p>
-<p>Now suppose the word “the” appears at letter 9 and again at letter
-39. The gap is
+<p>The key <code>BRIDGE</code> has 6 letters, so the key lines up again
+every 6 letters. Letters 1, 7, 13, 19, … are all shifted by B. Letters
+2, 8, 14, … are all shifted by R. And so on.</p>
+<p>Now suppose “the” appears at letter 9 and again at letter 39. The gap
+is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>39</mn><mo>−</mo><mn>9</mn><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">39 - 9 = 30</annotation></semantics></math>,
 and 30 is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">5 \times 6</annotation></semantics></math>.
 So both copies sit under exactly the same key letters (I, D, G), and
 both become <code>BKK</code>. The ciphertext shows a repeat.</p>
-<p>If “the” appears at letter 30, the gap from 9 is 21, which is not a
-multiple of 6. That copy sits under different key letters (E, B, R) and
-becomes <code>XIV</code>. No repeat.</p>
-<p>So the rule is: <strong>a repeat in the ciphertext usually means the
-same plaintext under the same key letters, so the gap is a multiple of
-the key length.</strong> “Usually”, because two different pieces of
-plaintext can now and then produce the same three ciphertext letters by
-accident. We will deal with those accidents below.</p>
+<p>What if “the” appears at letter 30? The gap from 9 is 21, which isn’t
+a multiple of 6. That copy sits under different key letters (E, B, R)
+and becomes <code>XIV</code>. No repeat.</p>
+<p>So here’s the rule: <strong>a repeat in the ciphertext usually means
+the same plaintext under the same key letters, so the gap is a multiple
+of the key length.</strong> Why “usually”? Now and then, two different
+pieces of plaintext produce the same three ciphertext letters by
+accident. We’ll deal with those accidents below.</p>
 </section>
 <section id="a-pencil-and-paper-experiment" class="level3">
 <h3>A pencil-and-paper experiment</h3>
 <p>Write any sentence that uses “the” several times. Write the keyword
 <code>CAT</code> over and over above it, and encrypt only the letters of
-each “the”. Circle the copies of “the” that come out the same. Number
-the letters of the sentence (ignoring spaces) and subtract the starting
-positions of two circled copies: every such gap will be a multiple of
+each “the”. Circle the copies that come out the same. Now number the
+letters of the sentence (skip the spaces) and subtract the starting
+positions of two circled copies. Every such gap will be a multiple of
 3.</p>
 <div class="in-app">
 <p><strong>In the app:</strong> <a
@@ -142,18 +143,19 @@ key length another way, by sliding the text against itself.</p>
 <h2>The grown-up version</h2>
 <section id="factors-and-multiples" class="level3">
 <h3>Factors and multiples</h3>
-<p>A <strong>factor</strong> (or <strong>divisor</strong>) of a number
-is a whole number that divides it with nothing left over. The factors of
-18 are 1, 2, 3, 6, 9 and 18. A <strong>multiple</strong> of 6 is any
-number you get by multiplying 6 by a whole number: 6, 12, 18, 24, 30,
-…</p>
+<p>Eighteen cookies split evenly between 1, 2, 3, 6, 9 or 18 people. Try
+4 people and two cookies are left over (cue the argument). Those six
+numbers are the <strong>factors</strong> (or <strong>divisors</strong>)
+of 18: the whole numbers that divide it with nothing left over. A
+<strong>multiple</strong> of 6 is any number you get by multiplying 6 by
+a whole number: 6, 12, 18, 24, 30, …</p>
 <p>If every gap is a multiple of the key length, then the key length is
-a factor of every gap. So we are looking for a number that is a factor
-of all the gaps at once: a <strong>common factor</strong>.</p>
+a factor of every gap. So we’re hunting for a number that’s a factor of
+all the gaps at once: a <strong>common factor</strong>.</p>
 </section>
 <section id="the-greatest-common-divisor" class="level3">
 <h3>The greatest common divisor</h3>
-<p>The biggest number that divides all of a set of numbers is their
+<p>The biggest number that divides every number in a set is their
 <strong>greatest common divisor</strong>, written
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>gcd</mo><annotation encoding="application/x-tex">\gcd</annotation></semantics></math>.
 For example:</p>
@@ -162,8 +164,8 @@ For example:</p>
 <li>Factors of 30: 1, 2, 3, 5, <strong>6</strong>, 10, 15, 30</li>
 <li>Factors of 102: 1, 2, 3, <strong>6</strong>, 17, 34, 51, 102</li>
 </ul>
-<p>The factors that appear in all three lists are 1, 2, 3 and 6. The
-greatest is 6, so
+<p>Which factors appear in all three lists? 1, 2, 3 and 6. The greatest
+is 6, so
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>gcd</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>18</mn><mo>,</mo><mn>30</mn><mo>,</mo><mn>102</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\gcd(18, 30, 102) = 6</annotation></semantics></math>.</p>
 <figure>
 <img width="1731" height="739" src="figures/05-divisors.png"
@@ -173,11 +175,11 @@ as rows of tiles. The divisors 1, 2 and 3 are yellow in every row, and 6
 is pink in every row: the greatest number that divides all
 three.</figcaption>
 </figure>
-<p>Listing factors gets slow for big numbers. Euclid, the Greek
-mathematician, found a faster way more than 2000 years ago:
-<strong>replace the bigger number by the remainder when you divide it by
-the smaller one, and repeat until the remainder is 0.</strong> The last
-number that is not 0 is the gcd. For 102 and 30:</p>
+<p>Listing factors gets slow for big numbers. More than 2000 years ago
+the Greek mathematician Euclid found a faster way: <strong>replace the
+bigger number by the remainder when you divide it by the smaller one,
+and repeat until the remainder is 0.</strong> The last number that isn’t
+0 is the gcd. For 102 and 30:</p>
 <ul>
 <li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>102</mn><mo>=</mo><mn>3</mn><mo>×</mo><mn>30</mn><mo>+</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">102 = 3 \times 30 + 12</annotation></semantics></math>,
 so the remainder is 12. Now find
@@ -188,23 +190,23 @@ so the remainder is 6. Now find
 <li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>=</mo><mn>2</mn><mo>×</mo><mn>6</mn><mo>+</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">12 = 2 \times 6 + 0</annotation></semantics></math>.
 The remainder is 0, so the answer is <strong>6</strong>.</li>
 </ul>
-<p>To find the gcd of three or more numbers, find the gcd of the first
-two, then the gcd of that answer with the next number, and so on.</p>
+<p>For three or more numbers, find the gcd of the first two, then the
+gcd of that answer with the next number, and so on.</p>
 </section>
 <section id="why-the-gcd-might-be-too-big-or-too-small" class="level3">
 <h3>Why the gcd might be too big or too small</h3>
-<p>If every gap you found happened to be a multiple of 12 while the key
-has 6 letters, the gcd says 12. That is harmless: the key
-<code>BRIDGEBRIDGE</code> still breaks the message. The real danger is
-the opposite: one accidental repeat can drag the gcd down to 1. So
-careful codebreakers do not just take the gcd of everything. They make a
+<p>Suppose every gap you found happened to be a multiple of 12, but the
+key has 6 letters. The gcd says 12. That’s harmless: the key
+<code>BRIDGEBRIDGE</code> still breaks the message. The real danger runs
+the other way. One accidental repeat can drag the gcd down to 1. So
+careful codebreakers don’t just take the gcd of everything. They make a
 <strong>factor table</strong> and count.</p>
 </section>
 </section>
 <section id="a-worked-example" class="level2">
 <h2>A worked example</h2>
-<p>Here is a 218-letter ciphertext. It was made with a Vigenère cipher,
-and we will pretend we do not know the key.</p>
+<p>Here’s a 218-letter ciphertext, made with a Vigenère cipher. Once
+again, we’ll pretend we don’t know the key.</p>
 <pre><code>NVMWS IBKBK KSMUU LRPBK VLTIC IQQMX IVUDV EOUBK KPBDX WNINR
 XVNSX JBKKT BKPIX SNKPH UPEDQ ORXPK PHXMW VZDTH UYMUO ZFITH
 GHTKW WNIDR DHOJU YMSGX IZAIR SPUMG CEJKI WZLFF TGSMM CCQZM
@@ -215,8 +217,8 @@ letters, not groups.)</p>
 <section id="step-1-find-the-repeats" class="level3">
 <h3>Step 1: find the repeats</h3>
 <p>Look for groups of three or more letters that appear more than once.
-Three is a good minimum: pairs repeat by accident far too often. Number
-the letters from 1, and write down where each repeat starts.</p>
+Why three? Pairs repeat by accident far too often. Number the letters
+from 1, and write down where each repeat starts.</p>
 <figure>
 <img width="1562" height="986" src="figures/05-repeats-in-ciphertext.png"
 alt="The ciphertext written 30 letters per row. Each repeated group has its own color: BKK in red appears four times, EOUBK in yellow twice, XIV in orange twice, WNI in green twice, KPH in blue three times, UYM in purple three times, and YMUOZFI in pink twice." />
@@ -272,8 +274,8 @@ twice.</figcaption>
 </tr>
 </tbody>
 </table>
-<p>Long repeats like <code>YMUOZFI</code> (7 letters) are the most
-trustworthy: seven letters almost never match by accident.</p>
+<p>Long repeats like <code>YMUOZFI</code> (7 letters) are the ones to
+trust most. Seven letters almost never match by accident.</p>
 </section>
 <section id="step-2-build-a-factor-table" class="level3">
 <h3>Step 2: build a factor table</h3>
@@ -289,34 +291,33 @@ is pink and says yes in every row. Totals: 2 divides 11 gaps, 3 divides
 11, 4 divides 5, 5 divides 3, 6 divides 11, 7 divides none, 8 divides 2,
 9 divides 3, 10 divides 3.</figcaption>
 </figure>
-<p>Factors 2, 3 and 6 each divide all 11 gaps. So the key length could
-be 2, 3 or 6. When several factors tie, the biggest of them is the best
-guess, because any key length that works makes all of its own factors
-work too. A 6-letter key makes every gap a multiple of 2 and of 3 as
-well. Here,
+<p>Factors 2, 3 and 6 each divide all 11 gaps. So is the key 2, 3 or 6
+letters long? When several factors tie, pick the biggest. Any key length
+that works makes its own factors work too: a 6-letter key makes every
+gap a multiple of 2 and of 3 as well. Here,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>gcd</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>30</mn><mo>,</mo><mn>18</mn><mo>,</mo><mn>102</mn><mo>,</mo><mn>162</mn><mo>,</mo><mn>120</mn><mo>,</mo><mn>60</mn><mo>,</mo><mn>12</mn><mo>,</mo><mn>132</mn><mo>,</mo><mn>24</mn><mo>,</mo><mn>54</mn><mo>,</mo><mn>78</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\gcd(30, 18, 102, 162, 120, 60, 12, 132, 24, 54, 78) = 6</annotation></semantics></math>.</p>
-<p><strong>Our guess: the key has 6 letters.</strong> If you know about
-the index of coincidence (Guide 04), you can double-check: splitting
-this ciphertext into 6 columns gives an average column IoC of 0.067,
-like English, while 3 columns give only 0.055 and 2 columns 0.048.</p>
+<p><strong>Our guess: the key has 6 letters.</strong> If you’ve read
+about the index of coincidence (Guide 04), you can double-check. Split
+this ciphertext into 6 columns and the average column IoC is 0.067, like
+English. Three columns give only 0.055, and two give 0.048.</p>
 </section>
 <section id="step-3-split-into-columns" class="level3">
 <h3>Step 3: split into columns</h3>
 <p>Write the ciphertext in rows of 6. Column 1 holds letters 1, 7, 13,
-19, …; column 2 holds letters 2, 8, 14, 20, …; and so on. Every letter
-in one column was shifted by the same key letter, so <strong>each column
-is a Caesar cipher</strong>. Columns 1 and 2 have 37 letters each;
+19, …; column 2 holds letters 2, 8, 14, 20, …; and so on. The same key
+letter shifted every letter in a column, so <strong>each column is a
+Caesar cipher</strong>. Columns 1 and 2 have 37 letters each, and
 columns 3 to 6 have 36.</p>
 </section>
 <section id="step-4-solve-each-column-as-a-caesar-shift" class="level3">
 <h3>Step 4: solve each column as a Caesar shift</h3>
-<p>Now we use frequency analysis (Guide 02, Frequency analysis, explains
-it fully). In plain English, e is the most common letter, then t and a.
-In a Caesar column, the same pattern of tall and short bars appears,
-just slid along the alphabet. So slide the English pattern along until
-its peaks line up with the column’s peaks.</p>
-<p>Here is column 2. Its most common letters are K (8 times), U (6) and
-V (5).</p>
+<p>Now frequency analysis takes over (Guide 02, Frequency analysis,
+explains it fully). In plain English, e is the most common letter, then
+t and a. A Caesar column shows the same pattern of tall and short bars,
+slid along the alphabet. So slide the English pattern along until its
+peaks line up with the column’s peaks.</p>
+<p>Take column 2. Its most common letters are K (8 times), U (6) and V
+(5).</p>
 <figure>
 <img width="1613" height="1292" src="figures/05-column-fit.png"
 alt="Two bar charts of column 2’s letter counts in blue, with the English letter pattern drawn as an orange line. Top: the English pattern is not slid, and its peaks miss the blue bars. Bottom: the English pattern is slid by 17 places, for key letter R, and its peaks land on the blue bars: t becomes K, e becomes V, and a becomes R." />
@@ -327,15 +328,15 @@ Bottom: the English pattern is slid by 17 places, for key letter R, and
 its peaks land on the blue bars: t becomes K, e becomes V, and a becomes
 R.</figcaption>
 </figure>
-<p>A tempting shortcut is “the most common letter is e”. That would make
-K = e, a shift of 6 (key letter G). But then the next most common
-letters U and V would stand for o and p, and p is rare in English. Try
-instead K = t: that is a shift of 17 (key letter R), and then U = d and
-V = e. All three are common. Comparing the whole pattern, not just one
-letter, picks R clearly. (A score called <strong>chi-squared</strong>,
-explained in Guide 02, does this comparison with numbers: for column 2
-it gives 29 for R and 95 for the next best shift.)</p>
-<p>Doing this for all six columns:</p>
+<p>The tempting shortcut is “the most common letter is e”. That makes K
+= e, a shift of 6 (key letter G). But then U and V would stand for o and
+p, and p is rare in English. Try K = t instead. That’s a shift of 17
+(key letter R), and then U = d and V = e. All three are common. Compare
+the whole pattern, not one letter, and R wins clearly. (A score called
+<strong>chi-squared</strong>, from Guide 02, does this comparison with
+numbers. For column 2 it gives 29 for R and 95 for the next best
+shift.)</p>
+<p>Do this for all six columns:</p>
 <table>
 <thead>
 <tr>
@@ -384,14 +385,14 @@ it gives 29 for R and 95 for the next best shift.)</p>
 </tr>
 </tbody>
 </table>
-<p>The key letters spell <code>BRIDGE</code>. “Most common letter = e”
-would have got only four of the six columns right (columns 2 and 6
-fail), which is why you compare whole patterns. Shift every letter back
-by its key letter and the message appears:</p>
+<p>The key letters spell <code>BRIDGE</code>. The shortcut “most common
+letter = e” would have got only four of the six columns right (columns 2
+and 6 fail). That’s why you compare whole patterns. Shift every letter
+back by its key letter and the message appears:</p>
 <p><code>meet me at the old mill at nine. bring the map and the lamp. the map shows the path from the old mill to the river...</code></p>
-<p>When the key letters spell a real word, you almost certainly have it
-right. If one column gives a strange letter (<code>BRIDXE</code>),
-re-check that column.</p>
+<p>When the key letters spell a real word, you’ve almost certainly got
+it. If one column gives a strange letter (<code>BRIDXE</code>), check
+that column again.</p>
 <div class="in-app">
 <p><strong>In the app:</strong> Once you have a key length, <a
 href="https://apps.thorwhalen.com/cryptology/#/workbench/vigenere">Vigenère</a>
@@ -402,45 +403,43 @@ one at a time or all side by side.</p>
 </section>
 <section id="a-variant-the-beaufort-cipher" class="level2">
 <h2>A variant: the Beaufort cipher</h2>
-<p>The Beaufort cipher, named after Admiral Francis Beaufort (the same
-man as the Beaufort wind scale), uses a repeating keyword just like
-Vigenère, but with a different rule. Instead of “plain plus key”, it is
+<p>The Beaufort cipher is named after Admiral Francis Beaufort, the same
+man as the Beaufort wind scale. It uses a repeating keyword just like
+Vigenère, but with a different rule. Instead of “plain plus key”, it’s
 “key minus plain”:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">cipher</mtext><mo>=</mo><mtext mathvariant="normal">key</mtext><mo>−</mo><mtext mathvariant="normal">plain</mtext></mrow><annotation encoding="application/x-tex">\text{cipher} = \text{key} - \text{plain}</annotation></semantics></math></p>
-<p>If the answer is below 0, add 26. For example, with key letter B (1)
-and plain letter t (19):
+<p>If the answer is below 0, add 26. Say the key letter is B (1) and the
+plain letter is t (19):
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>19</mn><mo>=</mo><mi>−</mi><mn>18</mn></mrow><annotation encoding="application/x-tex">1 - 19 = -18</annotation></semantics></math>,
 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>18</mn><mo>+</mo><mn>26</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">-18 + 26 = 8</annotation></semantics></math>,
-which is I. To decrypt you do exactly the same thing,
+which is I. To decrypt, do exactly the same thing,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">plain</mtext><mo>=</mo><mtext mathvariant="normal">key</mtext><mo>−</mo><mtext mathvariant="normal">cipher</mtext></mrow><annotation encoding="application/x-tex">\text{plain} = \text{key} - \text{cipher}</annotation></semantics></math>:
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>8</mn><mo>=</mo><mi>−</mi><mn>7</mn></mrow><annotation encoding="application/x-tex">1 - 8 = -7</annotation></semantics></math>,
 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>7</mn><mo>+</mo><mn>26</mn><mo>=</mo><mn>19</mn></mrow><annotation encoding="application/x-tex">-7 + 26 = 19</annotation></semantics></math>,
-which is t. The same operation locks and unlocks. That makes Beaufort a
-<strong>reciprocal</strong> cipher.</p>
-<p>Here is the same message encrypted with Beaufort and the key
+which is t. The same sum both encrypts and decrypts, which makes
+Beaufort a <strong>reciprocal</strong> cipher.</p>
+<p>Here’s the same message encrypted with Beaufort and the key
 <code>BRIDGE</code>:</p>
 <pre><code>PNEKU ABYPW CQQOW VVTBY VVTAA AAQAL UNWDR EOOPW CTBFT KZAPR
 TLZQF ZPWCP BYBYP QPYBZ STYFA SVLNY BZPWG NRDTB IKEMY JXAXZ
 GBJYU KZAZR NZYZI KEOGL UJQYV QNOEA KETYI KNXXD XAUWQ GOQNW
 QOIHT EOOPW CRWDX SSIIK EMYJX AVPPL UOUQS LQJCW NLUNX DUPHE
 PVVGN XRZGC UYBZE EGN</code></pre>
-<p><strong>Kasiski still works.</strong> The key still repeats every 6
-letters, so the same plaintext under the same key letters still gives
-the same ciphertext. The repeats are at the same places as before
+<p>Does Kasiski still work? Yes. The key still repeats every 6 letters,
+so the same plaintext under the same key letters still gives the same
+ciphertext. The repeats sit at the same places as before
 (<code>PWC</code> at letters 9, 39, 57 and 159, and so on), with the
 same gaps.</p>
-<p><strong>This time there are accidents.</strong> Four extra repeats
-turn up that are not the same plaintext at all: <code>BYP</code> (gap
-56), <code>VVT</code> (gap 5), <code>AAA</code> (gap 1) and
-<code>ZPW</code> (gap 26). If you took the gcd of all 15 gaps you would
-get 1, which is useless. The factor table saves you: 6 still divides 11
-of the 15 gaps, and the loners (5 and 1) stand out as accidents.
-<strong>Throw out the gaps that disagree with everything
-else.</strong></p>
-<p><strong>Solving a column is slightly different.</strong> In a
-Beaufort column,
+<p>This time, though, there are accidents. Four extra repeats turn up
+that aren’t the same plaintext at all: <code>BYP</code> (gap 56),
+<code>VVT</code> (gap 5), <code>AAA</code> (gap 1) and <code>ZPW</code>
+(gap 26). Take the gcd of all 15 gaps and you get 1, which is useless.
+The factor table rescues you. 6 still divides 11 of the 15 gaps, and the
+loners (5 and 1) stand out as accidents. <strong>Throw out the gaps that
+disagree with everything else.</strong></p>
+<p>Solving a column changes a little. In a Beaufort column,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">key</mtext><mo>=</mo><mtext mathvariant="normal">cipher</mtext><mo>+</mo><mtext mathvariant="normal">plain</mtext></mrow><annotation encoding="application/x-tex">\text{key} = \text{cipher} + \text{plain}</annotation></semantics></math>.
 Column 2’s most common letter is Y (24). If Y stands for t (19), the key
 letter is
@@ -448,11 +447,11 @@ letter is
 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>43</mn><mo>−</mo><mn>26</mn><mo>=</mo><mn>17</mn></mrow><annotation encoding="application/x-tex">43 - 26 = 17</annotation></semantics></math>,
 which is R. Once again the key comes out as <code>BRIDGE</code>.</p>
-<p>How do you know it is Beaufort and not Vigenère? Solve the columns
-with both rules: the rule whose key letters spell a word is the right
-one. There is also a third cousin, <strong>variant Beaufort</strong>
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">cipher</mtext><mo>=</mo><mtext mathvariant="normal">plain</mtext><mo>−</mo><mtext mathvariant="normal">key</mtext></mrow><annotation encoding="application/x-tex">\text{cipher} = \text{plain} - \text{key}</annotation></semantics></math>),
-which is the same as Vigenère decryption, so a Vigenère solver breaks it
+<p>So how do you know it’s Beaufort and not Vigenère? Solve the columns
+with both rules. The rule whose key letters spell a word is the right
+one. There’s also a third cousin, <strong>variant Beaufort</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">cipher</mtext><mo>=</mo><mtext mathvariant="normal">plain</mtext><mo>−</mo><mtext mathvariant="normal">key</mtext></mrow><annotation encoding="application/x-tex">\text{cipher} = \text{plain} - \text{key}</annotation></semantics></math>).
+It’s the same as Vigenère decryption, so a Vigenère solver breaks it
 with a “backwards” key.</p>
 </section>
 <section id="why-autokey-resists-kasiski" class="level2">
@@ -460,19 +459,20 @@ with a “backwards” key.</p>
 <p>The <strong>autokey</strong> cipher starts with a short keyword (the
 <strong>primer</strong>) and then uses <em>the message itself</em> as
 the rest of the key. With primer <code>BRIDGE</code>, the first six
-letters are shifted by B, R, I, D, G, E, and from then on each letter is
+letters are shifted by B, R, I, D, G, E. After that, each letter is
 shifted by the plaintext letter six places earlier. The key never
-repeats with a fixed length, so there is no length to find.</p>
-<p>Here is our message in autokey:</p>
+repeats with a fixed length, so there’s no length to find.</p>
+<p>Here’s our message in autokey:</p>
 <pre><code>NVMWS IMXXA QSLWF PPZLW ZQYPB KVVTX IVUNV TUHFH TLNPI ALPMM
 ELOSI SIZLD WLAMV DMMOJ FZPFP PZERF PPCBJ XYEEL OLVRV YXYPV
 IYWKZ XHHUT JXPJV HZTIY APWUL HVLWI HOWWE WPHMH LWFPP ZFQFQ
 WOUJG IYGTD RNSRE SSJYV PCWRX YRFZO LUBBF MSLUU HMSMR HFIBR
 EIXNI HKMLA VNYIC CCX</code></pre>
-<p>It has far fewer repeats: <code>LWFP</code> at 13 and 141,
-<code>FPP</code> at 15, 74, 80 and 143, <code>PPZ</code> at 16, 75 and
-144, and <code>ELO</code> at 51 and 89. The gaps are 128, 59, 6, 63, 59,
-69 and 38. Their gcd is 1, and 6 divides only one of them.</p>
+<p>It has far fewer repeats. <code>LWFP</code> sits at 13 and 141, and
+<code>ELO</code> at 51 and 89. <code>FPP</code> turns up at 15, 74, 80
+and 143, and <code>PPZ</code> at 16, 75 and 144. The gaps are 128, 59,
+6, 63, 59, 69 and 38. Their gcd is 1, and 6 divides only one of
+them.</p>
 <figure>
 <img width="1613" height="822" src="figures/05-three-ciphers.png"
 alt="Three bar charts, one per cipher, showing what share of the gaps each factor from 2 to 12 divides. Vigenère: 2, 3 and 6 divide every gap. Beaufort: 6 still divides about three quarters of the gaps. Autokey: no factor divides more than about 4 in 10, and 6 divides only one gap in seven." />
@@ -482,41 +482,40 @@ and 6 divide every gap. Beaufort: 6 still divides about three quarters
 of the gaps. Autokey: no factor divides more than about 4 in 10, and 6
 divides only one gap in seven.</figcaption>
 </figure>
-<p>Why do any repeats appear at all? In autokey, a ciphertext repeat
-needs both the plaintext <em>and</em> the key under it to repeat. The
-key under letter 13 is the plaintext at letter 7. So <code>LWFP</code>
+<p>So why do any repeats appear at all? In autokey, a ciphertext repeat
+needs the plaintext <em>and</em> the key under it to repeat. The key
+under letter 13 is the plaintext at letter 7. So <code>LWFP</code>
 repeats because the whole phrase “at the old mi” appears twice in the
 message (“meet me <strong>at the old mi</strong>ll” and “wait <strong>at
 the old mi</strong>ll”). The gap of 128 is just the distance between two
 copies of a phrase. It has nothing to do with the primer’s length.</p>
-<p>So when Kasiski gives gaps with no common factor, and splitting into
-columns never makes the letter counts look like English, suspect autokey
-or a running key. Those need a different attack: guessing a probable
-word and working out the key it implies (see Guide 06, Cribs and
-patterns).</p>
+<p>If Kasiski gives gaps with no common factor, and no number of columns
+makes the letter counts look like English, suspect autokey or a running
+key. Those need a different attack: guess a probable word and work out
+the key it implies (see Guide 06, Cribs and patterns).</p>
 </section>
 <section id="when-to-try-it" class="level2">
 <h2>When to try it</h2>
 <ul>
 <li>The index of coincidence of the whole message is low (between about
-0.038 and 0.055): several alphabets are in play.</li>
+0.038 and 0.055), so several alphabets are in play.</li>
 <li>You can see repeated groups of three or more letters by eye.</li>
 <li>The message is reasonably long (150 letters or more) and the key is
-short compared to the message. Kasiski needs each part of the key to be
-reused many times.</li>
-<li>You want an answer you can check by hand with a pencil, without a
-computer.</li>
+short next to it. Kasiski needs each part of the key to be reused many
+times.</li>
+<li>You want an answer you can check with a pencil, no computer
+needed.</li>
 </ul>
 <section id="when-not-to" class="level3">
 <h3>When not to</h3>
 <ul>
-<li>The IoC is near 0.066. One alphabet is in play: use frequency
+<li>The IoC is near 0.066. That’s one alphabet, so use frequency
 analysis instead.</li>
 <li>The message is short and the key is long. A 60-letter message with a
 12-letter key may show no true repeats at all.</li>
 <li>The ciphertext has an even length, no doubled letters inside pairs,
-and no J: that smells like Playfair (Guide 09), which also makes
-repeats, but for different reasons.</li>
+and no J. That smells like Playfair (Guide 09), which also makes
+repeats, for different reasons.</li>
 </ul>
 </section>
 </section>
@@ -526,7 +525,7 @@ repeats, but for different reasons.</li>
 <li><strong>Use trigrams or longer.</strong> Two-letter repeats happen
 by chance all the time. Count three-letter and longer repeats, and trust
 long ones most.</li>
-<li><strong>Count, do not just take the gcd.</strong> One accidental
+<li><strong>Count, don’t just take the gcd.</strong> One accidental
 repeat can drag the gcd down to 1. A factor table shows which factor
 nearly all the gaps share.</li>
 <li><strong>Prefer the largest factor that almost every gap
@@ -536,17 +535,17 @@ those small factors always score at least as well.</li>
 <li><strong>Key letters that spell a word are your best check.</strong>
 <code>BRIDGEBRIDGE</code> just means your length was double the true
 one.</li>
-<li><strong>A column that will not fit</strong> usually has too few
+<li><strong>A column that won’t fit</strong> usually has too few
 letters. Use the neighboring columns and the half-decrypted text to
-guess it: if the message reads <code>meet me at the olX mill</code>, the
+guess it. If the message reads <code>meet me at the olX mill</code>, the
 X column is off.</li>
 </ul>
 </section>
 <section id="by-hand-or-by-computer" class="level2">
 <h2>By hand or by computer</h2>
-<p>Finding repeats by eye is slow and easy to get wrong; a program finds
+<p>Finding repeats by eye is slow and easy to get wrong. A program finds
 every one. Do each job by hand two or three times, on short texts and on
-different days, so you know what it involves; then hand the chore over
+different days, so you know what it involves. Then hand the chore over
 and keep the judging (the chapter <em>Brain, pencil or computer?</em>
 explains why, and what each choice gains and costs<a href="#fn1"
 class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>).
@@ -629,11 +628,11 @@ href="https://apps.thorwhalen.com/cryptology/#/guides/00-python-for-codebreakers
 for codebreakers</a>, the primer.</li>
 </ul>
 </div>
-<p>If you are working with a pencil, skip this section. Here the whole
-Kasiski examination becomes four short functions, and solving the
-columns becomes one more. One difference to keep in mind: Python counts
-positions from 0, so where the guide says “letter 9”, Python says 8. The
-gaps are the same.</p>
+<p>Working with a pencil? Skip this section. Here the whole Kasiski
+examination becomes four short functions, and solving the columns
+becomes one more. One thing to keep in mind: Python counts positions
+from 0, so where the guide says “letter 9”, Python says 8. The gaps come
+out the same.</p>
 <div class="sourceCode" id="cb5"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> Counter</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> ngrams</span>
@@ -649,8 +648,8 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a hr
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {g: where(text, g) <span class="cf">for</span> g, c <span class="kw">in</span> counts.items() <span class="cf">if</span> c <span class="op">&gt;</span> <span class="dv">1</span>}</span></code></pre></div>
 <p><code>where</code> slides along the text and keeps every position
 where <code>piece</code> starts. <code>repeats</code> uses a
-<strong>dictionary comprehension</strong>: a comprehension that builds a
-dictionary, with a key and a value for each item.
+<strong>dictionary comprehension</strong>, which is a comprehension that
+builds a dictionary, with a key and a value for each item.
 <code>{w: len(w) for w in ["THE", "AND", "BRIDGE"]}</code> gives THE 3,
 AND 3 and BRIDGE 6. In <code>repeats</code>, the keys are the runs of
 <code>n</code> letters that <code>Counter</code> saw more than once, and
@@ -669,10 +668,10 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a hr
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;For each d from 2 to largest, how many of the gaps d divides.&quot;&quot;&quot;</span></span>
 <span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {d: <span class="bu">sum</span>(g <span class="op">%</span> d <span class="op">==</span> <span class="dv">0</span> <span class="cf">for</span> g <span class="kw">in</span> gaps)</span>
 <span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> d <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, largest <span class="op">+</span> <span class="dv">1</span>)}</span></code></pre></div>
-<p><code>gaps</code> takes each list of places and subtracts neighbors:
+<p><code>gaps</code> takes each list of places and subtracts neighbors.
 <code>zip(places, places[1:])</code> pairs each place with the next one.
-<code>factor_table</code> is Step 2’s table, turned on its side: for
-each <code>d</code> from 2 to 12, <code>sum</code> counts the gaps that
+<code>factor_table</code> is Step 2’s table turned on its side: for each
+<code>d</code> from 2 to 12, <code>sum</code> counts the gaps that
 <code>d</code> divides.</p>
 <div class="sourceCode" id="cb7"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> best_shift, columns, to_letter</span>
@@ -680,9 +679,9 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a hr
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> find_key(text, n):</span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;A Vigenère key of length n: each column solved as a Caesar.&quot;&quot;&quot;</span></span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(to_letter(best_shift(c)) <span class="cf">for</span> c <span class="kw">in</span> columns(text, n))</span></code></pre></div>
-<p>Steps 3 and 4 in one line: cut the text into <code>n</code> columns,
-solve each one as a Caesar with Guide 02’s <code>best_shift</code>, and
-turn the shifts into key letters.</p>
+<p>That’s Steps 3 and 4 in one line. Guide 02’s <code>best_shift</code>
+solves each of the <code>n</code> columns as a Caesar, and the shifts
+become key letters.</p>
 <div class="sourceCode" id="cb8"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> itertools <span class="im">import</span> cycle</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> shift, to_letter, to_number</span>
@@ -700,13 +699,14 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a hr
 <span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>        plain <span class="op">+=</span> shift(ch, <span class="op">-</span>to_number((primer <span class="op">+</span> plain)[<span class="bu">len</span>(plain)]))</span>
 <span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> plain</span></code></pre></div>
 <p><code>beaufort</code> is key minus letter, so one call both encrypts
-and decrypts. <code>autokey_decrypt</code> cannot be a one-liner,
-because each key letter is a plain letter it has only just found. So a
-loop grows <code>plain</code> one letter at a time, and the key letter
-for the next one is <code>(primer + plain)[len(plain)]</code>.</p>
-<p>The worked example, by computer. <code>gcd</code> from Python’s
-<code>math</code> module takes the greatest common divisor of any number
-of numbers, and the star spreads the list of gaps into it:</p>
+and decrypts. <code>autokey_decrypt</code> can’t be a one-liner, because
+each key letter is a plain letter it has only just found. So a loop
+grows <code>plain</code> one letter at a time, and the key letter for
+the next one is <code>(primer + plain)[len(plain)]</code>.</p>
+<p>Here’s the worked example, by computer. <code>gcd</code> from
+Python’s <code>math</code> module takes the greatest common divisor of
+any number of numbers, and the star spreads the list of gaps into
+it:</p>
 <div class="sourceCode" id="cb9"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> gcd</span>
@@ -740,12 +740,12 @@ ZFI [95, 173]
 6
 {2: 17, 3: 17, 4: 7, 5: 5, 6: 17, 7: 0, 8: 4, 9: 3, 10: 5, 11: 1, 12: 7}</code></pre>
 <p>The code counts every run of three letters, so it sees the long
-repeats in pieces. <code>EOUBK</code> shows up as three repeats,
-<code>EOU</code>, <code>OUB</code> and <code>UBK</code>, each with the
+repeats in pieces. <code>EOUBK</code> shows up as three repeats
+(<code>EOU</code>, <code>OUB</code> and <code>UBK</code>), each with the
 gap 120, and <code>YMUOZFI</code> as five, each with the gap 78. That
 makes 17 gaps where the guide’s table has 11. The extra gaps are copies,
-not accidents, so the verdict is the same: 2, 3 and 6 divide all 17, and
-the gcd is 6. Now the key:</p>
+not accidents, so the verdict doesn’t change: 2, 3 and 6 divide all 17,
+and the gcd is 6. Now the key:</p>
 <div class="sourceCode" id="cb11"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -754,8 +754,8 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a h
 <pre class="output"><code>BRIDGE MEETMEATTHEOLDMILLATNINEBRINGTHEMAPANDTHELAMPTHEMAPSHOWSTHEP</code></pre>
 <p><code>BRIDGE</code>, and the meeting at the old mill.</p>
 <p><strong>Cryptography corner.</strong> Make the Beaufort and autokey
-versions from the plaintext. Autokey encryption needs no new function:
-it is a Vigenère cipher whose key is the primer followed by the message
+versions from the plaintext. Autokey encryption needs no new function.
+It’s a Vigenère cipher whose key is the primer followed by the message
 itself, <code>vigenere(plain, "BRIDGE" + plain)</code>, and
 <code>zip</code> stops when the message runs out.</p>
 <div class="sourceCode" id="cb13"><pre
@@ -785,7 +785,7 @@ where the guide lists 15 (the long repeats again, in pieces). The
 accidents drag the gcd down to 1, yet 6 still divides 17 of the 21. For
 autokey it finds 8 gaps (<code>LWFP</code> counts twice, as
 <code>LWF</code> and <code>WFP</code>), the gcd is 1, and 6 divides just
-one. The last line shows the test for the right rule:
+one. The last line shows how to tell the two rules apart.
 <code>find_key</code> solves columns the Vigenère way, so on the
 Beaufort text its key letters spell nothing, while <code>beaufort</code>
 with <code>BRIDGE</code> reads the message.</p>

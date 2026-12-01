@@ -7,15 +7,14 @@ a message uses one alphabet or several, and if several, how
 many.</strong></p>
 <section id="the-big-idea" class="level2">
 <h2>The big idea</h2>
-<p>Take a page of English. Close your eyes, put your finger on a letter,
-then put your finger on another letter somewhere else. How often are the
-two letters the same? In English it happens about 66 times in every 1000
-tries. In a jumble of random letters it happens only about 38 times in
-1000. That one number, the chance that two letters picked at random
-match, is called the <strong>index of coincidence</strong>. It survives
-some kinds of encryption and is destroyed by others. So it tells you
-which kind of cipher you are facing before you have read a single
-word.</p>
+<p>Take a page of English. Close your eyes and put your finger on a
+letter. Now put it on another letter somewhere else. Are they the same
+letter? In English that happens about 66 times in every 1000 tries. In a
+jumble of random letters it happens only about 38 times in 1000. That
+number, the chance that two letters picked at random match, is the
+<strong>index of coincidence</strong>. Some kinds of encryption leave it
+alone. Others wreck it. So it tells you what kind of cipher you’re
+facing before you’ve read a single word.</p>
 <figure>
 <img width="1547" height="692" src="figures/04-match-grids.png"
 alt="Two grids of 1000 squares. On the left, English text: 66 green squares mark the pairs of letters that matched. On the right, random letters: only 38 orange squares matched." />
@@ -27,10 +26,9 @@ matched.</figcaption>
 </section>
 <section id="which-ciphers-it-breaks" class="level2">
 <h2>Which ciphers it breaks</h2>
-<p>The index of coincidence (IoC for short) does not usually hand you
-the key. It tells you what kind of cipher you have, and for the Vigenère
-family it tells you the length of the key. That is often the hardest
-step.</p>
+<p>The index of coincidence (IoC for short) won’t usually hand you the
+key. What it gives you is the kind of cipher, and for the Vigenère
+family, the length of the key. That’s often the hardest step.</p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -95,11 +93,12 @@ cipher</a> lives.</p>
 <h2>Why it works</h2>
 <section id="a-tiny-experiment" class="level3">
 <h3>A tiny experiment</h3>
-<p>Write the word <code>BANANA</code> on six slips of paper and put them
-in a hat. Pull out one slip, keep it out, then pull a second slip. What
-is the chance that both slips show the same letter?</p>
-<p>Count the ways. There are 6 slips for your first pick and 5 left for
-your second pick, so there are
+<p>Write the word <code>BANANA</code> on six slips of paper and drop
+them in a hat. Pull out one slip and keep it out. Pull a second. What’s
+the chance that both slips show the same letter? Make a guess before you
+read on.</p>
+<p>Count the ways. You have 6 slips for the first pick and 5 left for
+the second, so there are
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo><mn>5</mn><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">6 \times 5 = 30</annotation></semantics></math>
 ways to pull two slips in order. Now count the ways that give a
 match:</p>
@@ -111,33 +110,34 @@ ways.</li>
 <li>Two N’s:
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2 \times 1 = 2</annotation></semantics></math>
 ways.</li>
-<li>Two B’s: there is only one B, so
+<li>Two B’s: there’s only one B, so
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>×</mo><mn>0</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">1 \times 0 = 0</annotation></semantics></math>
 ways.</li>
 </ul>
-<p>That gives
+<p>That’s
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>0</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">6 + 2 + 0 = 8</annotation></semantics></math>
 matching ways out of 30, so the chance of a match is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mn>30</mn><mo>≈</mo><mn>0.267</mn></mrow><annotation encoding="application/x-tex">8/30 \approx 0.267</annotation></semantics></math>.
-<code>BANANA</code> is a very “repetitive” word, so its matching chance
-is high.</p>
+More than one in four. <code>BANANA</code> is almost all A’s and N’s, so
+of course its matching chance is high.</p>
 </section>
 <section id="why-english-is-lumpy" class="level3">
 <h3>Why English is lumpy</h3>
 <p>English uses its letters very unevenly. About 12.7% of the letters in
 ordinary English are E, about 9.1% are T, and fewer than 1 in 1000 are
-Z. When you pick two letters at random, the chance that both are E is
+Z. Pick two letters at random. The chance that both are E is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.127</mn><mo>×</mo><mn>0.127</mn><mo>≈</mo><mn>0.016</mn></mrow><annotation encoding="application/x-tex">0.127 \times 0.127 \approx 0.016</annotation></semantics></math>.
 The chance that both are T is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.091</mn><mo>×</mo><mn>0.091</mn><mo>≈</mo><mn>0.008</mn></mrow><annotation encoding="application/x-tex">0.091 \times 0.091 \approx 0.008</annotation></semantics></math>.
-Do this for all 26 letters and add the answers: you get about
+Do this for all 26 letters, add the answers, and you get about
 <strong>0.066</strong>.</p>
-<p>Now imagine a language in which every letter is equally common, so
-each one is 1/26 of the text. The chance that both picks are A is
+<p>Now imagine a language where every letter is equally common, so each
+one is 1/26 of the text. The chance that both picks are A is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>26</mn></mfrac><mo>×</mo><mfrac><mn>1</mn><mn>26</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{26} \times \frac{1}{26}</annotation></semantics></math>,
 and the same for B, and so on. Twenty-six of those add up to exactly
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>26</mn></mfrac><mo>≈</mo></mrow><annotation encoding="application/x-tex">\frac{1}{26} \approx</annotation></semantics></math>
-<strong>0.038</strong>.</p>
+<strong>0.038</strong>. (Nobody speaks this language. It would sound
+like a cat walking across a keyboard.)</p>
 <figure>
 <img width="1904" height="954" src="figures/04-where-matches-come-from.png"
 alt="Bar chart, letters sorted from E down to Z. Each bar is the chance that both of two random picks are that letter. The E bar is the tallest at 0.016; a dashed orange line shows the much lower 1/26 times 1/26 value for random letters." />
@@ -152,24 +152,23 @@ one.</p>
 </section>
 <section id="what-encryption-does-to-the-lumps" class="level3">
 <h3>What encryption does to the lumps</h3>
-<p>Here is the key insight, and it is worth reading twice.</p>
-<ul>
-<li><strong>Substitution renames letters.</strong> If every e becomes
+<p>So what happens to the lumps when you encrypt? That depends on the
+cipher, and this is the whole trick.</p>
+<p>A <strong>substitution</strong> renames letters. If every e becomes
 <code>X</code>, then <code>X</code> is now the most common letter. The
-peaks move to new letters, but they are just as tall. The IoC does not
-care which letter is tall, only how tall the peaks are. So the IoC stays
-the same.</li>
-<li><strong>Transposition moves letters around.</strong> The letters are
-all still there, just in a different order. The counts do not change at
-all, so the IoC does not change at all.</li>
-<li><strong>Vigenère uses several alphabets.</strong> In a Vigenère
-cipher, each letter is shifted by an amount that depends on its
-position. With the key <code>STORM</code>, the 1st, 6th, 11th… letters
-are shifted by S, the 2nd, 7th, 12th… by T, and so on. So the plaintext
-e’s turn into five different ciphertext letters. Each tall peak gets
-chopped into five smaller peaks spread across the alphabet. The counts
-flatten out, and the IoC drops toward 0.038.</li>
-</ul>
+peaks move to new letters, but they’re just as tall. The IoC doesn’t
+care which letter is tall, only how tall the peaks are. So it stays the
+same.</p>
+<p>A <strong>transposition</strong> moves letters around. They’re all
+still there, in a different order. The counts don’t change at all, so
+neither does the IoC.</p>
+<p>A <strong>Vigenère</strong> cipher uses several alphabets. Each
+letter is shifted by an amount that depends on its position. With the
+key <code>STORM</code>, the 1st, 6th, 11th… letters are shifted by S,
+the 2nd, 7th, 12th… by T, and so on. So the plaintext e’s turn into five
+different ciphertext letters. Each tall peak gets chopped into five
+smaller peaks spread across the alphabet. The counts flatten out, and
+the IoC drops toward 0.038.</p>
 <figure>
 <img width="1613" height="1247" src="figures/04-flattened.png"
 alt="Two bar charts of letter counts for the same message. Top, the plaintext in green: tall peaks at E, T, O, N, A. Bottom, the same message after a Vigenère cipher with key STORM, in orange: the bars are much more even." />
@@ -184,8 +183,8 @@ orange: the bars are much more even.</figcaption>
 <h2>The grown-up version</h2>
 <section id="naming-the-pieces" class="level3">
 <h3>Naming the pieces</h3>
-<p>Mathematicians use a few short symbols here. Each one is just a name
-for something you already did with <code>BANANA</code>.</p>
+<p>Mathematicians use a few short symbols here. Each one is a name for
+something you already did with <code>BANANA</code>.</p>
 <ul>
 <li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
 is the total number of letters in the text. For <code>BANANA</code>,
@@ -226,30 +225,31 @@ for every letter from
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>26</mn></mrow><annotation encoding="application/x-tex">i = 26</annotation></semantics></math>
 (Z), and add all 26 answers together”. That sum is just
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>,
-the total number of letters. Sigma is shorthand that saves you writing a
-sum with 26 terms.</p>
+the total number of letters. Sigma saves you from writing out a sum with
+26 terms (which gets old fast).</p>
 </section>
 <section id="the-formula" class="level3">
 <h3>The formula</h3>
 <p>In <code>BANANA</code> you worked out “count times (count minus one)”
 for each letter, added them up, and divided by “total times (total minus
-one)”. With the symbols above, that is:</p>
+one)”. In symbols, that’s:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">C</mi></mrow><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>26</mn></munderover><msub><mi>f</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>f</mi><mi>i</mi></msub><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>N</mi><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathrm{IoC} = \frac{\sum_{i=1}^{26} f_i\,(f_i - 1)}{N\,(N - 1)}</annotation></semantics></math></p>
 <p>Read it out loud like this: “For every letter, multiply its count by
 one less than its count. Add those up. Divide by the total number of
 letters times one less than the total.” The top counts the ordered pairs
-of slips that match. The bottom counts all ordered pairs of slips. Check
-it on <code>BANANA</code>: the top is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>×</mo><mn>0</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>1</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">3 \times 2 + 1 \times 0 + 2 \times 1 = 8</annotation></semantics></math>,
-the bottom is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo><mn>5</mn><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">6 \times 5 = 30</annotation></semantics></math>,
-and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mn>30</mn><mo>≈</mo><mn>0.267</mn></mrow><annotation encoding="application/x-tex">8/30 \approx 0.267</annotation></semantics></math>.</p>
+of slips that match. The bottom counts all the ordered pairs. Check it
+on <code>BANANA</code>. The top is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>×</mo><mn>0</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>1</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">3 \times 2 + 1 \times 0 + 2 \times 1 = 8</annotation></semantics></math>
+and the bottom is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo><mn>5</mn><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">6 \times 5 = 30</annotation></semantics></math>.
+That gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mn>30</mn><mo>≈</mo><mn>0.267</mn></mrow><annotation encoding="application/x-tex">8/30 \approx 0.267</annotation></semantics></math>,
+the same as the hat.</p>
 </section>
 <section id="kappa-the-numbers-to-remember" class="level3">
 <h3>Kappa: the numbers to remember</h3>
-<p>Cryptographers write the expected IoC of a language with the Greek
-letter kappa,
+<p>Cryptographers write the IoC they expect from a language with the
+Greek letter kappa,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>κ</mi><annotation encoding="application/x-tex">\kappa</annotation></semantics></math>.</p>
 <ul>
 <li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>κ</mi><mtext mathvariant="normal">English</mtext></msub><mo>≈</mo><mn>0.066</mn></mrow><annotation encoding="application/x-tex">\kappa_{\text{English}} \approx 0.066</annotation></semantics></math>.
@@ -265,48 +265,49 @@ is the fraction of English text that is letter
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>E</mi></msub><mo>=</mo><mn>0.127</mn></mrow><annotation encoding="application/x-tex">p_E = 0.127</annotation></semantics></math>),
 then
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>κ</mi><mtext mathvariant="normal">English</mtext></msub><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>26</mn></msubsup><msubsup><mi>p</mi><mi>i</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\kappa_{\text{English}} = \sum_{i=1}^{26} p_i^2</annotation></semantics></math>,
-which is exactly the “add up all 26 bars” calculation from the chart
-above.</p>
+which is exactly the “add up all 26 bars” sum from the chart above.</p>
 <p>Some books multiply the IoC by 26, so English becomes about 1.73 and
-random text becomes 1.00. It is the same measurement on a different
-scale. Check which scale a tool uses before comparing numbers.</p>
+random text becomes 1.00. Same measurement, different scale, like inches
+and centimeters. Check which scale a tool uses before you compare
+numbers.</p>
 </section>
 </section>
 <section id="a-worked-example" class="level2">
 <h2>A worked example</h2>
-<p>Here is a 271-letter message, encrypted with a Vigenère cipher. We
-will pretend we do not know the key.</p>
+<p>Here’s a 271-letter message, encrypted with a Vigenère cipher. Let’s
+pretend we don’t know the key.</p>
 <pre><code>LASCU YAHYA MLSBQ WISIT SWBFF KICBQ FMCRZ QHBVR GKHYD WXKVQ
 CLKYQ FMVVN GTHWU FTZCK UTAVU LUFFG YAHWX GNFFU DTGKM UDCWX
 WMHVD KTBUM KFOCX OHCUQ FUCOI AMVEA FTAVA FBHZZ KBRVF ZXPFJ
 OTGRN JTGJW WROEP SGCKQ LAOKE SBRFZ DRHYU KMVVX AZVKU KGCKI
 ZTHZF KXSDE DHCBG FWSIF ZXGVH WGHYE LXDRF EBREU YAHRZ VMSCX
 FHCEQ OAOKK GNTZZ VMVVD W</code></pre>
-<p>(The spaces every five letters are only there to make it easier to
-read. They are not word breaks.)</p>
+<p>(The spaces every five letters are only there to help your eyes. They
+aren’t word breaks.)</p>
 <section id="step-1-the-ioc-of-the-whole-message" class="level3">
 <h3>Step 1: the IoC of the whole message</h3>
 <p>Count every letter. The most common are F (21 times), K (18), V (17)
 and H (15). The rarest are P (2) and J (3). Now work out
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(f-1)</annotation></semantics></math>
-for each of the 26 letters and add them up. For example F gives
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>21</mn><mo>×</mo><mn>20</mn><mo>=</mo><mn>420</mn></mrow><annotation encoding="application/x-tex">21 \times 20 = 420</annotation></semantics></math>
-and K gives
+for each of the 26 letters and add them up. F gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>21</mn><mo>×</mo><mn>20</mn><mo>=</mo><mn>420</mn></mrow><annotation encoding="application/x-tex">21 \times 20 = 420</annotation></semantics></math>,
+for example, and K gives
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><mo>×</mo><mn>17</mn><mo>=</mo><mn>306</mn></mrow><annotation encoding="application/x-tex">18 \times 17 = 306</annotation></semantics></math>.
 All 26 together come to 3064. The bottom of the fraction is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>271</mn><mo>×</mo><mn>270</mn><mo>=</mo><mn>73170</mn></mrow><annotation encoding="application/x-tex">271 \times 270 = 73170</annotation></semantics></math>.
 So:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">C</mi></mrow><mo>=</mo><mfrac><mn>3064</mn><mn>73170</mn></mfrac><mo>≈</mo><mn>0.042</mn></mrow><annotation encoding="application/x-tex">\mathrm{IoC} = \frac{3064}{73170} \approx 0.042</annotation></semantics></math></p>
-<p>That is far below English (0.066) and close to random (0.038). It is
-not a substitution and not a transposition. Something has flattened the
-letter counts: our first suspect is the Vigenère family.</p>
+<p>That’s far below English (0.066) and close to random (0.038). So it
+isn’t a substitution, and it isn’t a transposition. Something has
+flattened the letter counts, and the first suspect is the Vigenère
+family.</p>
 <p>For comparison, the plaintext (the message before encryption) has an
 IoC of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5086</mn><mi>/</mi><mn>73170</mn><mo>≈</mo><mn>0.070</mn></mrow><annotation encoding="application/x-tex">5086/73170 \approx 0.070</annotation></semantics></math>.
-That is a little above 0.066, which is normal for a short text with lots
-of t’s and e’s. If we encrypt the same plaintext with a keyword
-substitution, or shuffle it with a columnar transposition, the IoC stays
-at exactly 0.070.</p>
+That’s a little above 0.066, which is normal for a short text with lots
+of t’s and e’s. Encrypt the same plaintext with a keyword substitution,
+or shuffle it with a columnar transposition, and the IoC stays at
+exactly 0.070.</p>
 <figure>
 <img width="1839" height="1069" src="figures/04-ioc-by-cipher.png"
 alt="Horizontal bars showing the index of coincidence of the same 271-letter message: plaintext, substitution and transposition all at 0.070, near the English line at 0.066; two Vigenère versions at 0.046 and 0.042, near the random line at 0.038." />
@@ -319,7 +320,7 @@ versions at 0.046 and 0.042, near the random line at 0.038.</figcaption>
 <section id="step-2-split-into-columns" class="level3">
 <h3>Step 2: split into columns</h3>
 <p>If the key has 5 letters, then every 5th letter was shifted by the
-same amount. Write the ciphertext in rows of 5. Each column is then a
+same amount. Write the ciphertext in rows of 5. Each column is now a
 plain Caesar cipher: one alphabet, shifted. A Caesar cipher keeps the
 lumps of English, so each column should have an IoC near 0.066.</p>
 <figure>
@@ -329,12 +330,12 @@ alt="The ciphertext written in rows of five letters, each column painted a diffe
 letters, each column painted a different color. Under each column is the
 key letter that shifted it: S, T, O, R, M.</figcaption>
 </figure>
-<p>We do not know the key length yet, so we try them all. For each guess
+<p>But we don’t know the key length yet. So we try them all. For each
+guess
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
 (for “length”), split the ciphertext into
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
-columns, work out the IoC of each column, and take the average. For the
-guess
+columns, work out each column’s IoC, and take the average. For the guess
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">L = 5</annotation></semantics></math>,
 the five columns have 55, 54, 54, 54 and 54 letters, and their IoCs
 are:</p>
@@ -434,22 +435,21 @@ alt="Bar chart of the average column IoC for guessed key lengths 1 to 16. Most b
 guessed key lengths 1 to 16. Most bars sit near the random line. Bars at
 5, 10 and 15 jump up past the English line.</figcaption>
 </figure>
-<p>Three guesses jump up: 5, 10 and 15. Why three? If the key is
-<code>STORM</code>, then splitting into 10 columns also puts only
-same-shifted letters together: column 1 holds the 1st, 11th, 21st…
-letters, which were all shifted by S. Any multiple of the true length
+<p>Three guesses jump: 5, 10 and 15. Why three? Because if the key is
+<code>STORM</code>, cutting the text into 10 columns also keeps
+same-shifted letters together. Column 1 then holds the 1st, 11th, 21st…
+letters, and S shifted every single one. Any multiple of the true length
 works. So <strong>choose the smallest length that jumps</strong>: 5.</p>
-<p>Notice that 15 scored even higher than 5. With 15 columns, each
+<p>Did you spot that 15 scored even higher than 5? With 15 columns, each
 column holds only 18 letters, and short columns give jumpy numbers (more
 on that below). Never pick the tallest bar blindly.</p>
 </section>
 <section id="step-4-what-next" class="level3">
 <h3>Step 4: what next?</h3>
-<p>Now you know you are facing five Caesar ciphers, side by side. Solve
-each column with frequency analysis (see Guide 02, Frequency analysis,
-and Guide 05, Repeats and key length, which finishes this kind of
-example). For the record, the key was <code>STORM</code>, and the
-message begins
+<p>You’re now facing five Caesar ciphers, side by side. Solve each
+column with frequency analysis (see Guide 02, Frequency analysis, and
+Guide 05, Repeats and key length, which finishes this example). For the
+record, the key was <code>STORM</code>, and the message begins
 <code>the lighthouse keeper had not spoken to anyone...</code>.</p>
 <div class="in-app">
 <p><strong>In the app:</strong> <a
@@ -466,16 +466,15 @@ IoC.</p>
 <h2>Friedman’s estimate</h2>
 <p>William Friedman, the American cryptologist who invented the index of
 coincidence around 1920, also found a way to guess the key length
-straight from the IoC of the whole message, with no splitting at
-all.</p>
-<p>Here is the idea. Pick two letters at random from a Vigenère message
-with a key of length
+straight from the IoC of the whole message. No splitting needed.</p>
+<p>Here’s the idea. Pick two letters at random from a Vigenère message
+whose key has length
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>.
-Either they are in the same column, or they are not.</p>
+Either they’re in the same column or they aren’t.</p>
 <ul>
 <li>They land in the same column about
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mi>L</mi></mfrac><annotation encoding="application/x-tex">\frac{1}{L}</annotation></semantics></math>
-of the time. Then they were shifted by the same amount, so they match as
+of the time. Then the same key letter shifted both, so they match as
 often as English letters do:
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>κ</mi><mtext mathvariant="normal">English</mtext></msub><annotation encoding="application/x-tex">\kappa_{\text{English}}</annotation></semantics></math>.</li>
 <li>The rest of the time,
@@ -492,27 +491,26 @@ and you get <strong>Friedman’s estimate</strong>:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>≈</mo><mfrac><mrow><msub><mi>κ</mi><mtext mathvariant="normal">English</mtext></msub><mo>−</mo><msub><mi>κ</mi><mtext mathvariant="normal">random</mtext></msub></mrow><mrow><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">C</mi></mrow><mo>−</mo><msub><mi>κ</mi><mtext mathvariant="normal">random</mtext></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>0.066</mn><mo>−</mo><mn>0.038</mn></mrow><mrow><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">C</mi></mrow><mo>−</mo><mn>0.038</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">L \approx \frac{\kappa_{\text{English}} - \kappa_{\text{random}}}{\mathrm{IoC} - \kappa_{\text{random}}} = \frac{0.066 - 0.038}{\mathrm{IoC} - 0.038}</annotation></semantics></math></p>
 <p>Try it on our message, where the IoC was 0.0419:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>≈</mo><mfrac><mrow><mn>0.066</mn><mo>−</mo><mn>0.0385</mn></mrow><mrow><mn>0.0419</mn><mo>−</mo><mn>0.0385</mn></mrow></mfrac><mo>=</mo><mfrac><mn>0.0275</mn><mn>0.0034</mn></mfrac><mo>≈</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">L \approx \frac{0.066 - 0.0385}{0.0419 - 0.0385} = \frac{0.0275}{0.0034} \approx 8</annotation></semantics></math></p>
-<p>The true answer is 5, so Friedman’s guess is rough. Look at the
-bottom of that fraction: it is a tiny difference, 0.0034. A wobble of
-0.002 in the IoC (perfectly normal for 271 letters) changes the answer a
-lot. Treat Friedman’s estimate as a ballpark (“small key, not a huge
-one”) and let the column test give the exact length. Longer texts make
-it more reliable. (There is a more exact version of the formula that
-also uses
+<p>The true answer is 5, so Friedman’s guess is rough. Why so far off?
+Look at the bottom of that fraction: 0.0034, a tiny difference. A wobble
+of 0.002 in the IoC (perfectly normal for 271 letters) changes the
+answer a lot. Treat Friedman’s estimate as a ballpark (“small key, not a
+huge one”) and let the column test find the exact length. Longer texts
+make it more reliable. (A more exact version of the formula also uses
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>,
-but for a few hundred letters it gives nearly the same answer, here
+but for a few hundred letters it gives nearly the same answer: here,
 7.9.)</p>
 </section>
 <section id="when-to-try-it" class="level2">
 <h2>When to try it</h2>
+<p>Always, and early. The IoC takes a few minutes by hand and seconds
+with a spreadsheet, so work it out for every new ciphertext, right after
+you count the letters. Then read it:</p>
 <ul>
-<li><strong>Always, early.</strong> The IoC takes a few minutes by hand
-and seconds with a spreadsheet. Work it out for every new ciphertext,
-right after counting the letters.</li>
 <li><strong>IoC near 0.066 and the counts look like English</strong> (e,
-t, a, o at the top): a transposition. The letters are right, only their
+t, a, o at the top): a transposition. The letters are right. Only their
 order is wrong.</li>
-<li><strong>IoC near 0.066 but the wrong letters are common</strong>: a
+<li><strong>IoC near 0.066, but the wrong letters are common</strong>: a
 substitution of some kind (Caesar, affine, keyword, general).</li>
 <li><strong>IoC between 0.038 and about 0.055</strong>: several
 alphabets. Run the column test. A clear jump at some length means
@@ -528,8 +526,8 @@ numbers wobble too much to trust.</li>
 <li><strong>Messages made of digits or symbols</strong> that stand for
 pairs of letters (such as a Polybius square). Turn them back into single
 symbols first, or the IoC measures the wrong thing.</li>
-<li>When you already know the cipher type from the story or from a hint.
-Use the IoC to check, not to waste time.</li>
+<li>When you already know the cipher type from the story or a hint. Then
+the IoC is a check, not a search.</li>
 </ul>
 </section>
 </section>
@@ -546,34 +544,35 @@ overlap; by 500 letters they are thin and far apart.</figcaption>
 <ul>
 <li><strong>Short texts give wobbly numbers.</strong> In the chart
 above, 20-letter samples of English-like text land anywhere between
-0.037 and 0.11, and random ones between 0.021 and 0.063. The two ranges
-overlap. By 200 letters, English-like text stays between about 0.058 and
-0.074, and random text between about 0.037 and 0.041. So the longer the
-text, the more you can trust the IoC.</li>
-<li><strong>Columns are shorter than the whole text.</strong> A
-271-letter message split into 15 columns gives columns of only 18
-letters. Their IoCs are noisy, which is why a multiple of the key length
-can score even higher than the key length itself.</li>
+0.037 and 0.11, and random ones between 0.021 and 0.063. The ranges
+overlap, so at 20 letters you can’t tell the two apart. By 200 letters,
+English-like text stays between about 0.058 and 0.074, and random text
+between about 0.037 and 0.041. The longer the text, the more you can
+trust the IoC.</li>
+<li><strong>Columns are shorter than the whole text.</strong> Split a
+271-letter message into 15 columns and each one holds only 18 letters.
+Their IoCs are noisy, which is why a multiple of the key length can
+outscore the key length itself.</li>
 <li><strong>Unusual texts have unusual IoCs.</strong> A list of names, a
 text full of numbers spelled out, or a message that avoids the letter e
-can sit well away from 0.066. Use 0.060 to 0.075 as “English-like”, not
-exactly 0.066.</li>
+can sit well away from 0.066. Treat anything from 0.060 to 0.075 as
+“English-like”.</li>
 <li><strong>Strip spaces and punctuation first.</strong> Count only
-letters, and make capitals and small letters the same.</li>
+letters, and treat capitals and small letters as the same.</li>
 <li><strong>Two layers of cipher.</strong> A substitution followed by a
 transposition still has an English-like IoC, because neither step
-flattens the counts. If the IoC says “one alphabet” but nothing reads,
-suspect two steps.</li>
-<li><strong>Do not round too early.</strong> Keep at least four decimal
-places while you work. The differences that matter are in the third
-decimal place.</li>
+flattens the counts. If the IoC says “one alphabet” but nothing you try
+reads, suspect two steps.</li>
+<li><strong>Don’t round too early.</strong> Keep at least four decimal
+places while you work. The differences that matter are in the
+third.</li>
 </ul>
 </section>
 <section id="by-hand-or-by-computer" class="level2">
 <h2>By hand or by computer</h2>
 <p>The IoC is arithmetic on counts: a calculator’s job, and a computer’s
-when there are many of them. Do each job by hand two or three times, on
-short texts and on different days, so you know what it involves; then
+when there are lots of them. Do each job by hand two or three times, on
+short texts and on different days, so you know what it involves. Then
 hand the chore over and keep the judging (the chapter <em>Brain, pencil
 or computer?</em> explains why, and what each choice gains and costs<a
 href="#fn1" class="footnote-ref" id="fnref1"
@@ -643,10 +642,10 @@ href="https://apps.thorwhalen.com/cryptology/#/guides/00-python-for-codebreakers
 for codebreakers</a>, the primer.</li>
 </ul>
 </div>
-<p>If you are working with a pencil, skip this section. The IoC itself
-is Guide 01’s <code>ioc</code>. This guide adds the Vigenère cipher, so
-you can make and undo one, and the two key-length tests: the column test
-and Friedman’s estimate.</p>
+<p>Working with a pencil? Skip this section. The IoC itself is Guide
+01’s <code>ioc</code>. This guide adds the Vigenère cipher, so you can
+make one and undo it, and the two key-length tests: the column test and
+Friedman’s estimate.</p>
 <div class="sourceCode" id="cb2"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> itertools <span class="im">import</span> cycle</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> shift, to_number</span>
@@ -660,13 +659,13 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a hr
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Undo vigenere(text, key): shift back by each key letter.&quot;&quot;&quot;</span></span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    pairs <span class="op">=</span> <span class="bu">zip</span>(text, cycle(key))</span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;&quot;</span>.join(shift(ch, <span class="op">-</span>to_number(k)) <span class="cf">for</span> ch, k <span class="kw">in</span> pairs)</span></code></pre></div>
-<p><code>cycle(key)</code> is an endless belt: it hands out S, T, O, R,
-M, S, T, O, … for as long as anyone asks. That is safe because
+<p><code>cycle(key)</code> is an endless belt. It hands out S, T, O, R,
+M, S, T, O, … for as long as anyone asks. That’s safe, because
 <code>zip</code> stops as soon as the text runs out. So <code>zip</code>
 pairs each letter with the key letter above it, and <code>shift</code>
 moves the letter by that key letter’s number
-(<code>to_number("S")</code> is 18). Decrypting is the same, with the
-shift turned backwards.</p>
+(<code>to_number("S")</code> is 18). Decrypting is the same thing with
+the shift turned backwards.</p>
 <div class="sourceCode" id="cb3"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statistics <span class="im">import</span> mean</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cribs <span class="im">import</span> columns, ioc</span>
@@ -680,15 +679,15 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a hr
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (english <span class="op">-</span> flat) <span class="op">/</span> (ioc(text) <span class="op">-</span> flat)</span></code></pre></div>
 <p><code>mean</code> comes from the <code>statistics</code> module and
 gives the average: <code>mean([1, 2, 3, 4])</code> is 2.5.
-<code>average_ioc</code> is the column test of Step 2:
+<code>average_ioc</code> is the column test from Step 2.
 <code>columns(text, n)</code> cuts the text into <code>n</code> columns
 (every <code>n</code>-th letter), and <code>mean</code> averages their
 IoCs. <code>friedman</code> is Friedman’s formula. Its two kappas have
 default values, 0.066 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>26</mn></mrow><annotation encoding="application/x-tex">1/26</annotation></semantics></math>,
-so you can leave them out, or give others, such as
+so you can leave them out or give others, such as
 <code>english=0.067</code>.</p>
-<p>The whole worked example, by computer:</p>
+<p>Here’s the whole worked example, by computer:</p>
 <div class="sourceCode" id="cb4"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cribs</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -718,11 +717,11 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a hr
 13 0.04
 14 0.043
 15 0.08</code></pre>
-<p>The first line is Step 1 and Friedman’s estimate: an IoC of 0.0419,
-and a key length of about 8. The table is Step 3, row for row: 5, 10 and
-15 stand out, and the smallest of them, 5, is the key length. The
-program measures; you still choose.</p>
-<p><strong>Cryptography corner.</strong> With the key,
+<p>The first line is Step 1 plus Friedman’s estimate: an IoC of 0.0419
+and a key length of about 8. The table is Step 3, row for row. Lengths
+5, 10 and 15 stand out, and the smallest, 5, is the key length. The
+program measures. You still choose.</p>
+<p><strong>Cryptography corner.</strong> Once you have the key,
 <code>vigenere_decrypt</code> reads the message. Encrypt the same
 plaintext with a different key and the IoC drops again:</p>
 <div class="sourceCode" id="cb6"><pre
@@ -735,10 +734,10 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a hr
 <pre class="output"><code>THELIGHTHOUSEKEEPERHADNOTSPOKENTOANYONEFORTHREEWEEKSWHENTHEB
 0.07 0.043</code></pre>
 <p>The plaintext scores 0.070, as in Step 1. The new ciphertext, with a
-6-letter key, scores 0.043: flat again.</p>
+6-letter key, scores 0.043. Flat again.</p>
 <p><strong>Your turn:</strong> run the column test and Friedman’s
-estimate on <code>c</code>. Which lengths stand out now, and which
-length do you choose?</p>
+estimate on <code>c</code>. Which lengths stand out now, and which do
+you choose?</p>
 <p>Run all of this in the <a
 href="https://colab.research.google.com/github/thorwhalen/cryptology/blob/main/python/notebooks/book-04-index-of-coincidence.ipynb">Guide
 04 notebook</a>. The app’s lessons <a

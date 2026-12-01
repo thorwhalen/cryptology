@@ -16,7 +16,7 @@
    "id": "00-before-you-start",
    "number": 0,
    "title": "Before you start",
-   "subtitle": "How this book works, and how to pick the parts you need",
+   "subtitle": "What's in this book, and how to find the parts you want",
    "pdf": null,
    "sections": [
     {
@@ -834,7 +834,7 @@
     },
     {
      "term": "Modulo 26 ($\\bmod 26$)",
-     "definition": "wrapping round the alphabet, so that 26 counts as 0 again."
+     "definition": "wrapping around the alphabet, so that 26 counts as 0 again."
     },
     {
      "term": "Bombe",
@@ -1184,6 +1184,89 @@
     {
      "term": "Tell",
      "definition": "a pattern a cipher always or never produces, which helps you recognize it."
+    }
+   ]
+  },
+  {
+   "id": "99-ai-as-a-codebreaker",
+   "number": 99,
+   "title": "AI as a codebreaker",
+   "subtitle": "From a chatbot that guesses to an agent with tools, and why the right words matter",
+   "pdf": "pdf/99-ai-as-a-codebreaker.pdf",
+   "sections": [
+    {
+     "id": "just-paste-it-in",
+     "heading": "Just paste it in?"
+    },
+    {
+     "id": "what-a-chatbot-is",
+     "heading": "What a chatbot is"
+    },
+    {
+     "id": "a-ladder-of-help",
+     "heading": "A ladder of help"
+    },
+    {
+     "id": "our-experiment",
+     "heading": "Our experiment"
+    },
+    {
+     "id": "words-are-a-key",
+     "heading": "Words are a key"
+    },
+    {
+     "id": "tools-let-the-computer-count",
+     "heading": "Tools: let the computer count"
+    },
+    {
+     "id": "skills-instructions-from-someone-who-knows",
+     "heading": "Skills: instructions from someone who knows"
+    },
+    {
+     "id": "confidently-wrong",
+     "heading": "Confidently wrong"
+    },
+    {
+     "id": "using-ai-to-learn",
+     "heading": "Using AI to learn"
+    },
+    {
+     "id": "words-to-know",
+     "heading": "Words to know"
+    },
+    {
+     "id": "references",
+     "heading": "References"
+    }
+   ],
+   "words": [
+    {
+     "term": "Language model",
+     "definition": "a program that learned from a huge amount of text to predict the next piece of text."
+    },
+    {
+     "term": "Chatbot",
+     "definition": "a language model with a chat window on top."
+    },
+    {
+     "term": "Token",
+     "definition": "one of the chunks (a word or a piece of a word) a language model reads text in."
+    },
+    {
+     "term": "Prompt",
+     "definition": "what you type to the model."
+    },
+    {
+     "term": "Agent",
+     "definition": "a model that can act on its own: run tools, look at the results, and try again."
+    },
+    {
+     "term": "Skill",
+     "definition": "written instructions that tell an agent how to do a job well."
+    },
+    {
+     "term": "Hallucination",
+     "definition": "a confident answer that the model made up."
     }
    ]
   }

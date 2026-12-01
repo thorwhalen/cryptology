@@ -7,11 +7,13 @@ subtitle: "Polybius, Playfair and Hill: ciphers that work on pairs"
 
 ## The big idea
 
-Most simple ciphers change one letter at a time, so E always turns into the same thing, and counting letters gives the game away. **Polygraphic** ciphers ("poly" means many, "graph" means letter) change letters in groups, usually pairs. Now E turns into different letters depending on its partner: the E in HE and the E in ER are encrypted differently. Counting single letters stops working. But pairs of letters have their own fingerprint, because some pairs are far more common than others.
+In a Caesar or substitution cipher, E always turns into the same letter. Count the letters and the game's up. So what if you encrypted letters in pairs instead? That's what **polygraphic** ciphers do ("poly" means many, "graph" means letter). Now E changes depending on its partner, so the E in HE and the E in ER come out differently. Counting single letters stops working.
+
+Pairs, though, have a fingerprint of their own. Some pairs are far more common than others.
 
 ![The twelve commonest pairs of letters in English, from TH (3.56 percent of all pairs) and HE (3.07 percent) down to TI and ES (1.34 percent each), compared with 0.15 percent, the share each pair would have if all 676 pairs were equally likely.](figures/09-digraphs.png)
 
-TH is more than twenty times as common as an average pair. A cipher that works on pairs is really a substitution on pairs instead of letters, and that is where you attack it. Each of these ciphers also leaves its own set of **tells**: small rules it can never break, which you can check by counting.
+TH is more than twenty times as common as an average pair. So a pair cipher is really a substitution on pairs instead of letters, and that's where you attack it. Each of these ciphers also leaves its own **tells**, small rules it can never break, which you can check by counting.
 
 ## Which ciphers it breaks
 
@@ -29,17 +31,17 @@ TH is more than twenty times as common as an average pair. A cipher that works o
 
 ### The Polybius square: letters as coordinates
 
-Write the alphabet in a 5x5 square. There are 26 letters and only 25 spaces, so I and J share a square (J is the rarest letter, and you can usually guess it back from the context). Number the rows and columns 1 to 5. Now every letter has an address: row first, then column.
+Write the alphabet in a 5x5 square. That's 26 letters for only 25 spaces, so I and J share a square (J is the rarest letter, and you can usually guess it back from the context). Number the rows and columns 1 to 5. Now every letter has an address, row first, then column.
 
 ![A 5x5 square of letters A to Z (I and J together) with rows numbered 1 to 5 in red and columns 1 to 5 in blue; HELLO becomes 23 15 31 31 34.](figures/09-polybius.png)
 
-On its own, Polybius is just a substitution wearing a disguise: each letter always becomes the same pair of digits. Group the digits in pairs, give each pair a symbol, and count. The tells: only the digits 1 to 5, and an even number of them.
+On its own, Polybius is just a substitution in disguise. Each letter always becomes the same pair of digits. Group the digits in pairs, give each pair a symbol, and count. The tells are easy to see: only the digits 1 to 5, and an even number of them.
 
-The square becomes important because it **hides inside other ciphers**. The **ADFGVX** cipher, used by the German army in 1918, used a 6x6 square (26 letters plus 10 digits), with rows and columns labeled A, D, F, G, V and X instead of numbers. Those six letters were chosen because they sound very different in Morse code. Each letter became two of them, and then the whole string was scrambled by a columnar transposition. Tell: a ciphertext made of only the letters A, D, F, G, V and X. Other ciphers built on the square include bifid and the Nihilist cipher.
+The square matters because it **hides inside other ciphers**. The German army's **ADFGVX** cipher of 1918 used a 6x6 square (26 letters plus 10 digits), with rows and columns labeled A, D, F, G, V and X instead of numbers. Why those six? They sound very different in Morse code. Each letter became two of them, and then a columnar transposition scrambled the whole string. The tell is hard to miss: a ciphertext made of only the letters A, D, F, G, V and X. Bifid and the Nihilist cipher are built on the square too.
 
 ### Playfair: a square that encrypts pairs
 
-Playfair was invented in 1854 by Charles Wheatstone and named after his friend Lord Playfair, who promoted it. It was used by the British army in the Boer War and the First World War. It uses a 5x5 square too, but filled from a **keyword**. For the keyword LANTERN: write its letters without repeats (L, A, N, T, E, R), then the rest of the alphabet in order, skipping letters already used and merging J into I.
+Charles Wheatstone invented Playfair in 1854, but it's named after his friend Lord Playfair, who promoted it. (Wheatstone got the invention, Playfair got the name.) The British army used it in the Boer War and the First World War. It uses a 5x5 square too, but filled from a **keyword**. For the keyword LANTERN, write its letters without repeats (L, A, N, T, E, R), then the rest of the alphabet in order, skipping letters already used and merging J into I.
 
 ```
 L A N T E
@@ -55,7 +57,7 @@ V W X Y Z
 TH EB AL LO ON WI LX LR IS EA TN OX ON
 ```
 
-Look at WI LX LR: "will" has a double L, so an X goes between the Ls. In "noon", the double O gets an X.
+Look at WI LX LR. "Will" has a double L, so an X goes between the Ls. In "noon", the double O gets an X.
 
 **Encrypting each pair.** There are three rules, depending on where the two letters sit in the square.
 
@@ -65,14 +67,14 @@ Look at WI LX LR: "will" has a double L, so an X goes between the Ls. In "noon",
 2. **Same row.** Replace each letter with the one to its right (wrapping from the end of the row back to the start). AL becomes NA.
 3. **Same column.** Replace each letter with the one below it (wrapping from the bottom back to the top). LO becomes RV.
 
-The whole message encrypts to `AK AF NA RV QL XH NV RG KQ LN ET QV QL`. To decrypt, do the opposite: left instead of right, up instead of down, and rectangles stay the same. The receiver gets `THEBALLOONWILXLRISEATNOXON` and simply ignores the extra Xs.
+The whole message encrypts to `AK AF NA RV QL XH NV RG KQ LN ET QV QL`. To decrypt, run the rules backward. Move left instead of right and up instead of down. Rectangles work the same both ways. The receiver gets `THEBALLOONWILXLRISEATNOXON` and just ignores the extra Xs.
 
 ### Spotting Playfair
 
-The rules force some patterns, and they are the tells.
+The rules force some patterns, and those are the tells.
 
 - **Even length.** The message always ends up in whole pairs.
-- **No doubled pair.** Split the ciphertext into pairs from the start: no pair is ever two of the same letter (like `EE`), because the plaintext pairs never are, and the rules never turn two different letters into two equal ones.
+- **No doubled pair.** Split the ciphertext into pairs from the start. No pair is ever two of the same letter (like `EE`), because the plaintext pairs never are, and the rules never turn two different letters into two equal ones.
 - **At most 25 letters, usually no J.** J was merged into I.
 - **No letter encrypts to itself.** In a pair, the first ciphertext letter is never the first plaintext letter, and the same for the second.
 - **Reversed pairs.** If AB becomes XY, then BA becomes YX. In our message ON became QL, so NO would become LQ. English has common reversed pairs (ER and RE, ES and SE, ON and NO), so look for a ciphertext pair and its reverse that are both common.
@@ -80,13 +82,13 @@ The rules force some patterns, and they are the tells.
 
 ![The same 342-letter paragraph as English, as Playfair and as Hill. All three have an even length. Playfair has 0 doubled pairs, 0 Js and only 25 different letters. Hill has 6 doubled pairs, 11 Js, all 26 letters, and an index of coincidence of 0.041, against 0.057 for Playfair and 0.067 for English.](figures/09-tells.png)
 
-**Breaking Playfair.** With a crib (a word you expect in the message), you can work out which letters share rows and columns, and rebuild the square bit by bit. Without one, the strongest method is a computer search: the key is the square, a move swaps two letters (or two rows, or two columns), and the score is the English score of the decryption. That is exactly the method in Guide 08 (Scoring and hill climbing), and Playfair needs its simulated annealing version and about 100 letters or more.
+**Breaking Playfair.** With a crib (a word you expect in the message), you can work out which letters share rows and columns, and rebuild the square bit by bit. Without one, your best bet is a computer search. The key is the square, a move swaps two letters (or two rows, or two columns), and the score is how English the decryption looks. That's exactly the method of Guide 08 (Scoring and hill climbing). Playfair needs its simulated annealing version, and about 100 letters or more.
 
 > **In the app:** The family tree has pages for the [Polybius square](https://apps.thorwhalen.com/cryptology/#/tree/polybius) and [Playfair](https://apps.thorwhalen.com/cryptology/#/tree/playfair). [Counts](https://apps.thorwhalen.com/cryptology/#/workbench/counts) shows a text's length and every letter's count, so an odd length or a missing J stands out.
 
 ## The grown-up version: the Hill cipher
 
-The Hill cipher, invented by the mathematician Lester Hill in 1929, turns encryption into arithmetic. You need two ideas: multiplying a matrix by a pair of numbers, and clock arithmetic.
+The Hill cipher turns encryption into arithmetic. The mathematician Lester Hill invented it in 1929. To follow it you need two ideas: multiplying a matrix by a pair of numbers, and clock arithmetic.
 
 ### Letters as numbers
 
@@ -94,7 +96,7 @@ Number the letters from zero: A = 0, B = 1, C = 2, and so on up to Z = 25. Start
 
 ### Matrices: rows times columns
 
-A **matrix** is a box of numbers. The Hill key is a 2x2 matrix, four numbers in two rows and two columns. We write it with square brackets, and give the four numbers names:
+A **matrix** is a box of numbers. The Hill key is a 2x2 matrix, four numbers in two rows and two columns. We write it with square brackets and give the four numbers names:
 
 $$K = \begin{bmatrix} a & b \\ c & d \end{bmatrix} = \begin{bmatrix} 5 & 8 \\ 17 & 3 \end{bmatrix}$$
 
@@ -104,15 +106,15 @@ The pair of plaintext letters is written as a column of two numbers. To multiply
 
 $$\begin{bmatrix} 5 & 8 \\ 17 & 3 \end{bmatrix} \begin{bmatrix} 3 \\ 4 \end{bmatrix} = \begin{bmatrix} 5 \times 3 + 8 \times 4 \\ 17 \times 3 + 3 \times 4 \end{bmatrix} = \begin{bmatrix} 47 \\ 63 \end{bmatrix}$$
 
-But 47 and 63 are not letters. We need to bring them back between 0 and 25.
+But 47 and 63 aren't letters. We need to bring them back between 0 and 25.
 
 ### Clock arithmetic: mod 26
 
-Imagine a clock with 26 hours, one for each letter. Counting 47 hours around it, you go once all the way round (26) and then 21 more, landing on 21, which is V. Mathematicians write this as
+Imagine a clock with 26 hours, one for each letter. Count 47 hours around it and you go all the way round once (26), then 21 more, landing on 21, which is V. Mathematicians write this as
 
 $$47 \equiv 21 \pmod{26}$$
 
-and read it "47 is congruent to 21, mod 26". The symbol $\equiv$ means "lands on the same place on the clock", and "mod 26" says the clock has 26 hours. In practice: **divide by 26 and keep the remainder**. $63 = 2 \times 26 + 11$, so $63 \equiv 11 \pmod{26}$, which is L. Negative numbers go backward round the clock: $-1 \equiv 25$, because one step back from 0 is 25.
+and read it "47 is congruent to 21, mod 26". The symbol $\equiv$ means "lands on the same place on the clock", and "mod 26" says the clock has 26 hours. In practice, **divide by 26 and keep the remainder**. $63 = 2 \times 26 + 11$, so $63 \equiv 11 \pmod{26}$, which is L. Negative numbers go backward round the clock: $-1 \equiv 25$, because one step back from 0 is 25.
 
 ![A clock face with 26 positions numbered 0 to 25 and labeled A to Z; an arrow points to 21, the letter V, showing that 47 is once round the clock and 21 more.](figures/09-mod26-clock.png)
 
@@ -122,7 +124,7 @@ $$c_1 \equiv a p_1 + b p_2 \pmod{26}, \qquad c_2 \equiv c\, p_1 + d\, p_2 \pmod{
 
 ### Undoing it: inverses
 
-To decrypt, you need a second matrix that undoes the first. On the 26-hour clock, "dividing" means multiplying by an **inverse**: the inverse of 3 is 9, because $3 \times 9 = 27 \equiv 1$. Only numbers that share no factor with 26 (so not even, and not 13) have an inverse. Here is the full list, worth copying onto a card:
+To decrypt, you need a second matrix that undoes the first. On the 26-hour clock, "dividing" means multiplying by an **inverse**. The inverse of 3 is 9, because $3 \times 9 = 27 \equiv 1$. Only numbers that share no factor with 26 (so not even, and not 13) have an inverse. Here's the full list. It's worth copying onto a card:
 
 | number | 1 | 3 | 5 | 7 | 9 | 11 | 15 | 17 | 19 | 21 | 23 | 25 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -151,9 +153,9 @@ You intercept this message, which you believe is a Hill cipher:
 VL GZ WS UD NQ PB XV DH VF GZ YL MP VL ZL BP MP QV PB UP IK UT MS AP
 ```
 
-**Step 1. Check the tells.** 46 letters: even. Doubled pairs are allowed in Hill, and repeats are on pair boundaries: VL appears twice, as do GZ, PB and MP. With only 46 letters the single-letter counts say little (P comes up 7 times, but that is mostly because PB and MP each appear twice), so the even length and the repeated pairs are the best clues. Everything fits Hill.
+**Step 1. Check the tells.** 46 letters, so even. Doubled pairs are allowed in Hill, and the repeats sit on pair boundaries: VL appears twice, and so do GZ, PB and MP. With only 46 letters the single-letter counts don't say much (P comes up 7 times, but mostly because PB and MP each appear twice). So the even length and the repeated pairs are the best clues. Everything fits Hill.
 
-**Step 2. Guess a crib.** The message looks like a letter to an agent, and letters often begin with "dear". So guess that the first four letters DEAR became VLGZ. In numbers:
+**Step 2. Guess a crib.** The message looks like a letter to an agent, and letters often begin with "dear". So guess that the first four letters, DEAR, became VLGZ. In numbers:
 
 - D E is $(3, 4)$, and became V L, which is $(21, 11)$.
 - A R is $(0, 17)$, and became G Z, which is $(6, 25)$.
@@ -184,11 +186,11 @@ $$K^{-1} \equiv 3 \begin{bmatrix} 3 & -8 \\ -17 & 5 \end{bmatrix} = \begin{bmatr
 
 $$9 \times 22 + 2 \times 18 = 234 = 9 \times 26 + 0 \equiv 0 = \text{A}, \qquad 1 \times 22 + 15 \times 18 = 292 = 11 \times 26 + 6 \equiv 6 = \text{G}$$
 
-AG. The fourth pair UD, $(20, 3)$, gives $186 \equiv 4$ (E) and $65 \equiv 13$ (N): EN. Carrying on through the whole message gives `dear agent the papers are hidden inside the clock tower`. The crib was right.
+AG. The fourth pair UD, $(20, 3)$, gives $186 \equiv 4$ (E) and $65 \equiv 13$ (N): EN. Keep going through the whole message and you get `dear agent the papers are hidden inside the clock tower`. The crib was right.
 
 **What if the crib's place is unknown?** Slide it along the ciphertext, starting only at odd positions (1, 3, 5, ...) so it lines up with the pairs. Each position gives four equations. If they have no solution, or the key has no inverse, or the decryption is gibberish, move on.
 
-**The grown-up shortcut.** Put the two crib pairs side by side as the columns of a matrix $P$, and the two ciphertext pairs as the columns of a matrix $C$. Then $C \equiv K P$, so $K \equiv C P^{-1}$. That is the same calculation as Steps 3 to 5, done all at once, and it works for any crib whose matrix $P$ has an inverse.
+**The grown-up shortcut.** Put the two crib pairs side by side as the columns of a matrix $P$, and the two ciphertext pairs as the columns of a matrix $C$. Then $C \equiv K P$, so $K \equiv C P^{-1}$. That's the same calculation as Steps 3 to 5, done all at once, and it works for any crib whose matrix $P$ has an inverse.
 
 ## When to try it
 
@@ -205,12 +207,12 @@ AG. The fourth pair UD, $(20, 3)$, gives $186 \equiv 4$ (E) and $65 \equiv 13$ (
 - **The Xs.** After decrypting Playfair, remove the X between doubled letters and at the end. But some messages really contain X (as in "box"), so read carefully.
 - **I or J?** A Playfair or Polybius decryption shows I where the sender wrote J: "IUST" is "just".
 - **Check every step on the clock.** One slip in a remainder ruins the whole Hill key. After solving, re-encrypt the crib with your key to check it gives the ciphertext.
-- **Even determinants are impossible.** If your Hill key comes out with an even determinant (or 13), it cannot be a real key: the crib or its position is wrong.
+- **Even determinants are impossible.** If your Hill key comes out with an even determinant (or 13), it can't be a real key, so the crib or its position is wrong.
 - **Choose cribs with an A.** Since A = 0, a crib containing A makes some equations very simple, as in the worked example.
 
 ## By hand or by computer
 
-The tells of a pair cipher take minutes to check; breaking one without a crib is a job for a program. Do each job by hand two or three times, on short texts and on different days, so you know what it involves; then hand the chore over and keep the judging (the chapter *Brain, pencil or computer?* explains why, and what each choice gains and costs[^g09-why]). Times are rough, for a practiced reader and a ciphertext of about 300 letters.
+The tells of a pair cipher take minutes to check. Breaking one without a crib is a job for a program. Do each job by hand two or three times, on short texts and on different days, so you know what it involves. Then hand the chore over and keep the judging (the chapter *Brain, pencil or computer?* explains why, and what each choice gains and costs[^g09-why]). Times are rough, for a practiced reader and a ciphertext of about 300 letters.
 
 | Job | By hand | Learn with | Just do it |
 |---|---|---|---|
@@ -219,7 +221,7 @@ The tells of a pair cipher take minutes to check; breaking one without a crib is
 | Solve a 2 x 2 Hill cipher from a crib | 15 to 20 minutes, with care | Hill sheet[^g09-sheet-hill] | dCode[^g09-dcode-hill] |
 | Break a Playfair with no crib | hours, if at all | n/a | dCode[^g09-dcode-playfair], CrypTool 2[^g09-cryptool2] |
 
-Each job in this table is a line or two of Python: see With Python, below.
+Each job in this table is a line or two of Python. See With Python, below.
 
 [^g09-why]: [Brain, pencil or computer?](https://apps.thorwhalen.com/cryptology/#/guides/00-brain-pencil-or-computer), the chapter before Guide 1.
 [^g09-counts]: Counts, in the cryptology app: [apps.thorwhalen.com/cryptology/#/workbench/counts](https://apps.thorwhalen.com/cryptology/#/workbench/counts). Letter counts beside English's, the IoC, the length and its factors.
@@ -235,7 +237,7 @@ Each job in this table is a line or two of Python: see With Python, below.
 
 <!-- cribs-elsewhere: doubled_pairs, ioc, product, pow -->
 
-A 5x5 square is just 25 letters in a row. Letter number `i` sits in row `i // 5` and column `i % 5` (the whole part and the remainder of dividing by 5), so no grid is needed.
+A 5x5 square is just 25 letters in a row. Letter number `i` sits in row `i // 5` and column `i % 5` (the whole part and the remainder of dividing by 5), so you don't need a grid at all.
 
 <!-- cribs: square, polybius -->
 
@@ -247,21 +249,21 @@ A 5x5 square is just 25 letters in a row. Letter number `i` sits in row `i // 5`
 
 <!-- cribs: playfair_pair, playfair -->
 
-`playfair_pair` is the guide's three rules, in order: same row, move along the row; same column, move down the column; otherwise the rectangle, which swaps the two columns. With `step=-1` it moves left and up instead, so the same function decrypts. `playfair` feeds it the pairs: first letters from `text[::2]`, second letters from `text[1::2]`.
+`playfair_pair` is the guide's three rules, in order: same row, move along the row; same column, move down the column; otherwise the rectangle, which swaps the two columns. With `step=-1` it moves left and up instead, so the same function decrypts. `playfair` feeds it the pairs, taking first letters from `text[::2]` and second letters from `text[1::2]`.
 
 <!-- cribs: playfair_ready -->
 
-`playfair_ready` builds the prepared message one letter at a time: if the last pair is half full and holds the same letter, an X goes in first.
+`playfair_ready` builds the prepared message one letter at a time. If the last pair is half full and holds the same letter, an X goes in first.
 
 <!-- cribs: hill, hill_inverse -->
 
-`hill` turns the text into numbers and multiplies each pair by the key's two rows, as in "Matrices: rows times columns". `hill_inverse` is the undo matrix of Step 6: swap $a$ and $d$, flip the signs of $b$ and $c$, and multiply by the inverse of the determinant, which `pow(..., -1, 26)` finds (Guide 03).
+`hill` turns the text into numbers and multiplies each pair by the key's two rows, as in "Matrices: rows times columns". `hill_inverse` is the undo matrix of Step 6. It swaps $a$ and $d$, flips the signs of $b$ and $c$, and multiplies by the inverse of the determinant, which `pow(..., -1, 26)` finds (Guide 03).
 
 <!-- cribs: hill_crib -->
 
-`hill_crib` solves no equations at all. It tries all $26^4 = 456{,}976$ keys and keeps those that turn the crib into the ciphertext: brute force, a fine method whenever the computer can afford it.
+`hill_crib` solves no equations at all. It tries all $26^4 = 456{,}976$ keys and keeps those that turn the crib into the ciphertext. That's brute force, and it's a fine method whenever the computer can afford it.
 
-The LANTERN square and the balloon message:
+Here are the LANTERN square and the balloon message:
 
 ```python
 import cribs
@@ -291,7 +293,7 @@ print(cribs.hill(t, cribs.hill_inverse(key)))
 
 The length is even and the IoC is well below English's 0.067. The crib search takes a second or two (longer in a browser) and finds exactly one key, (5, 8, 17, 3). Its inverse is the matrix of Step 6, and the message reads.
 
-Steps 3 to 5 did better than brute force, and the computer can too. The top row $(a, b)$ makes only the first letter of each pair, so set $c$ and $d$ to 0 and compare first letters (`[::2]`). The bottom row works the same way with the second letters. That is 2 x 676 tries instead of 456,976:
+Steps 3 to 5 did better than brute force, and the computer can too. The top row $(a, b)$ makes only the first letter of each pair, so set $c$ and $d$ to 0 and compare first letters (`[::2]`). The bottom row works the same way with the second letters. That's 2 x 676 tries instead of 456,976:
 
 ```python
 import cribs
@@ -302,7 +304,7 @@ print([(c, d) for c, d in product(range(26), repeat=2)
        if cribs.hill("DEAR", (0, 0, c, d))[1::2] == "LZ"])
 ```
 
-Playfair without a crib is a job for the `climb` of Guide 08, but not as it stands: a climb that only swaps letters gets stuck on Playfair's bumpy landscape. It needs moves that also swap rows and columns, and a gentler cooling.
+Playfair without a crib is a job for Guide 08's `climb`, with changes. A climb that only swaps letters gets stuck on Playfair's bumpy landscape. It needs moves that also swap rows and columns, and a gentler cooling.
 
 **Cryptography corner.** Make a practice Hill message and check that it comes back:
 

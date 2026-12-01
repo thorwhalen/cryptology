@@ -9,7 +9,7 @@
     python guides/scripts/build_book.py --check-pdf pdf/04-index-of-coincidence.pdf  # no wrapped code lines in it
 
 The book is the nine guides (guides/NN-*.md) as chapters, between front matter (a cover from
-book/cover.jpg, a title page, a copyright page, the dedication in book/dedication.md, the contents, then the unnumbered chapters in FRONT_CHAPTERS: book/before-you-start.md and
+book/cover.jpg, a title page, a copyright page, the dedication in book/dedication.md, the contents, then the unnumbered chapters in FRONT_CHAPTERS (and, after the guides, BACK_CHAPTERS: book/ai-as-a-codebreaker.md): book/before-you-start.md and
 book/brain-pencil-or-computer.md) and back
 matter (every guide's "Words to know", merged A to Z, then where to go next and about the book).
 
@@ -126,10 +126,18 @@ FRONT_CHAPTERS = [
 ]
 
 
+# Unnumbered chapters after the guides, in order: (file in book/, id in the web edition).
+BACK_CHAPTERS = [
+    ("ai-as-a-codebreaker.md", "99-ai-as-a-codebreaker"),
+]
+
+
 def book_order() -> list[tuple[Path, str]]:
-    """Every chapter's markdown file and its web id, in book order (missing front chapters skipped)."""
-    front = [(BOOK / name, web_id) for name, web_id in FRONT_CHAPTERS if (BOOK / name).exists()]
-    return front + [(p, p.stem) for p in sorted(GUIDES.glob("[0-9][0-9]-*.md"))]
+    """Every chapter's markdown file and its web id, in book order (missing extra chapters skipped)."""
+    def present(chapters):
+        return [(BOOK / name, web_id) for name, web_id in chapters if (BOOK / name).exists()]
+    guide_files = [(p, p.stem) for p in sorted(GUIDES.glob("[0-9][0-9]-*.md"))]
+    return present(FRONT_CHAPTERS) + guide_files + present(BACK_CHAPTERS)
 
 
 def python_chapters() -> list[book_python.Chapter]:
@@ -149,16 +157,21 @@ def expanded_texts() -> dict[str, str]:
         sys.exit(f"The book's Python has {len(e.problems)} problem(s):\n" + "\n".join(e.problems))
 
 
-def front_chapters(texts: dict[str, str] | None = None) -> list[Guide]:
-    """The front matter's chapters, each with its web id (00-..., numbered 0, so never "Guide N")."""
+def front_chapters(texts: dict[str, str] | None = None, chapters=None) -> list[Guide]:
+    """The front matter's chapters (or ``chapters``), each with its web id, numbered 0, so never "Guide N"."""
     out = []
-    for name, web_id in FRONT_CHAPTERS:
+    for name, web_id in (FRONT_CHAPTERS if chapters is None else chapters):
         if not (BOOK / name).exists():
             continue
         g = read_guide(BOOK / name, (texts or {}).get(web_id))
         g.path = BOOK / f"{web_id}.md"
         out.append(g)
     return out
+
+
+def back_chapters(texts: dict[str, str] | None = None) -> list[Guide]:
+    """The chapters after the guides (99-..., numbered 0 like the front ones)."""
+    return front_chapters(texts, BACK_CHAPTERS)
 
 
 def guides(texts: dict[str, str] | None = None) -> list[Guide]:
@@ -415,6 +428,7 @@ def build_pdf(all_guides: list[Guide], texts: dict[str, str] | None = None) -> P
         (work / "titlepage.tex").write_text(title_page(cover), encoding="utf-8")
         parts = [re.sub(r"^# (.+)$", r"# \1 {.unnumbered}", as_chapter(f), count=1, flags=re.M) for f in front_chapters(texts)]
         parts += [as_chapter(g) for g in all_guides]
+        parts += [re.sub(r"^# (.+)$", r"# \1 {.unnumbered}", as_chapter(f), count=1, flags=re.M) for f in back_chapters(texts)]
         parts.append("\\backmatter\n" + back_matter(all_guides))
         source = work / "book.md"
         source.write_text(unnumbered("\n\n".join(parts)), encoding="utf-8")
@@ -477,7 +491,7 @@ def build_web(all_guides: list[Guide], texts: dict[str, str] | None = None) -> P
     cover_icon()
     cover_with_author().save(HTML_DIR / "cover.jpg", quality=88, optimize=True, progressive=True)
     entries = []
-    for g in [*front_chapters(texts), *all_guides]:
+    for g in [*front_chapters(texts), *all_guides, *back_chapters(texts)]:
         html = _run(
             ["pandoc", "-f", "markdown", "-t", "html5", "--mathml", "--section-divs", f"--lua-filter={FILTER}"],
             input=as_chapter(g),
