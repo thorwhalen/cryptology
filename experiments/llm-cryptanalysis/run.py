@@ -9,7 +9,8 @@ One script, three commands::
 A trial is one (model configuration, setup, cipher, repeat). ``run`` skips trials already
 in ``results.jsonl``, so it resumes after an interruption. Claude runs through the Claude
 Code CLI (``claude -p``) on a subscription, never an API key; Gemini and OpenAI run through
-their APIs, under a budget guard that refuses any call whose worst case would take the
+their APIs with ``aix`` (the fleet's facade over LiteLLM; tool runs use ``aix.run_with_tools``
+with a local Python interpreter, where ``cribs`` is importable), under a budget guard that refuses any call whose worst case would take the
 notional total past ``--budget`` (7 USD by default). No key is ever written anywhere.
 """
 
@@ -24,8 +25,6 @@ import subprocess
 import sys
 import threading
 import time
-import urllib.error
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from difflib import SequenceMatcher
@@ -266,14 +265,46 @@ MODELS = {
     "claude-haiku-4.5-medium": dict(provider="claude-cli", model="claude-haiku-4-5", effort="medium"),
     # Gemini API. The pro and Gemini 4 models refused this key (quota 0), so flash-class only.
     "gemma-4-26b": dict(provider="gemini", model="gemma-4-26b-a4b-it", price=(0.0, 0.0)),
+    # The same open weights on OpenRouter (list price read 2026-12-02), for Gemma's tool cells: this key's
+    # free tier caps Gemma at 16,000 input tokens a minute, and a long tool run sends more in one request.
+    "gemma-4-26b-openrouter": dict(provider="openrouter", model="google/gemma-4-26b-a4b-it", price=(0.09, 0.30)),
     "gemini-3.1-flash-lite": dict(provider="gemini", model="gemini-3.1-flash-lite", price=(0.25, 1.50)),
     "gemini-3-flash": dict(provider="gemini", model="gemini-3-flash-preview", price=(0.50, 3.00)),
     "gemini-3.8-flash": dict(provider="gemini", model="gemini-3.8-flash", price=(0.75, 3.75)),
-    # OpenAI API: ready, but the account had no credits on 2026-12-01 (see README).
-    "gpt-4o-mini": dict(provider="openai", model="gpt-4o-mini", price=(0.15, 0.60)),
+    # OpenAI API: an older small model and a newer mid-priced one (the gpt-6 family is newest).
+    "gpt-4o-mini": dict(provider="openai", model="gpt-4o-mini", price=(0.15, 0.60), max_output=16384),
+    # gpt-5.4-mini reasons only when asked: the API default is reasoning_effort "none", which made the
+    # first 22 rows (2026-12-02, relabelled -none). low (chat) and medium (tools) match the Claude rows.
+    **{
+        f"gpt-5.4-mini-{e}": dict(provider="openai", model="gpt-5.4-mini", price=(0.75, 4.50), effort=e)
+        for e in ("none", "low", "medium")
+    },
     "gpt-5.5": dict(provider="openai", model="gpt-5.5", price=(5.00, 30.00)),
 }
-MAX_OUTPUT_TOKENS = 32768  # API calls: the cap that bounds the worst case of each call
+MAX_OUTPUT_TOKENS = 32768  # API calls: the cap that bounds the worst case of each call (or a model's own max_output)
+MAX_TOOL_TURNS = 40  # as for Claude's tool runs
+CALL_RETRIES = 8  # per API call (LiteLLM's own backoff), on top of the per-trial retries
+TOOL_TRIAL_CAP_USD = 0.40  # an API tool run stops before its notional cost could pass this
+# Each program a model runs is stopped past these (aix.python_tool): up to six run at once.
+TOOL_TIMEOUT_S, TOOL_MEMORY_MB = 120, 1536
+_LIMIT_HIT = "Error: the program "  # how python_tool's result starts when it stopped a program
+
+# The book's view: one row per model, each setup served by one configuration. Chat cells use the
+# lower effort ("thinking a little") and tool cells medium, the effort the tool runs were given.
+_CHAT_TOOLS = lambda chat, tools: dict(bare=chat, vocab=chat, tools=tools, tools_cribs=tools)  # noqa: E731
+BOOK_ROWS = {
+    "Gemma 4 (small, open)": _CHAT_TOOLS("gemma-4-26b", "gemma-4-26b-openrouter"),
+    "Gemini 3.1 Flash-Lite": _CHAT_TOOLS("gemini-3.1-flash-lite", "gemini-3.1-flash-lite"),
+    "GPT-4o mini (2024)": _CHAT_TOOLS("gpt-4o-mini", "gpt-4o-mini"),
+    "Claude Haiku 4.5": _CHAT_TOOLS("claude-haiku-4.5-medium", "claude-haiku-4.5-medium"),
+    "GPT-5.4 mini, thinking a little": _CHAT_TOOLS("gpt-5.4-mini-low", "gpt-5.4-mini-medium"),
+    "Claude Haiku 5.5, thinking a little": _CHAT_TOOLS("claude-haiku-low", "claude-haiku-medium"),
+    "Claude Sonnet 5.5, thinking a little": _CHAT_TOOLS("claude-sonnet-low", "claude-sonnet-medium"),
+    "Claude Opus 5.5, thinking a little": _CHAT_TOOLS("claude-opus-low", "claude-opus-medium"),
+}
+BOOK_SETUPS = ("bare", "vocab", "tools", "tools_cribs")
+BOOK_CSV = "book.csv"  # model x setup x cipher, the cube the book's three tables fold
+
 
 # The grid: (model configuration, setup). Every pair runs on every cipher.
 CHAT_SETUPS = ("bare", "vocab")
@@ -285,8 +316,11 @@ GRID = [
     *[("claude-haiku-4.5-medium", s) for s in (*CHAT_SETUPS, *TOOL_SETUPS)],
     # gemini-3.8-flash was overloaded, then over quota, on 2026-12-01: one trial ran. Add it back to retry.
     *[(g, s) for g in ("gemma-4-26b", "gemini-3.1-flash-lite", "gemini-3-flash") for s in CHAT_SETUPS],
-    *[(g, "tools") for g in ("gemini-3.1-flash-lite",)],
-    *[(g, s) for g in ("gpt-4o-mini", "gpt-5.5") for s in CHAT_SETUPS],
+    *[(g, s) for g in ("gemma-4-26b", "gemini-3.1-flash-lite") for s in TOOL_SETUPS],
+    *[("gemma-4-26b-openrouter", s) for s in TOOL_SETUPS],
+    *[("gpt-4o-mini", s) for s in (*CHAT_SETUPS, *TOOL_SETUPS)],
+    *[(f"gpt-5.4-mini-{e}", s) for e in ("none", "low") for s in CHAT_SETUPS],
+    *[("gpt-5.4-mini-medium", s) for s in TOOL_SETUPS],
 ]
 
 # --------------------------------------------------------------------------------------
@@ -346,59 +380,60 @@ def call_claude(cfg, prompt, *, tools=False, system_extra=None, workdir, timeout
     )
 
 
-def _post_json(url, body, headers, timeout=900):
-    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", **headers})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.load(r)
+def _api_cost(cfg, usage):
+    pin, pout = cfg["price"]
+    return (usage.prompt_tokens * pin + usage.completion_tokens * pout) / 1e6
 
 
-def call_gemini(cfg, prompt, *, tools=False, **_):
-    """The Gemini REST API; ``tools=True`` turns on its built-in code execution."""
-    body = {
-        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": {"maxOutputTokens": MAX_OUTPUT_TOKENS},
-    }
-    if tools:
-        body["tools"] = [{"codeExecution": {}}]
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{cfg['model']}:generateContent"
+def call_api(cfg, prompt, *, tools=False, workdir, **_):
+    """Gemini and OpenAI through ``aix``. Chat: one ``aix.complete`` call. Tools: the model gets
+    one function, ``run_python(code)``, run locally by ``aix.python_tool`` in the trial's own
+    folder with this interpreter (so ``cribs`` is importable), no API keys in its environment, and
+    each program stopped past ``TOOL_TIMEOUT_S`` seconds or ``TOOL_MEMORY_MB`` of memory;
+    the loop stops at ``MAX_TOOL_TURNS`` or before its cost could pass ``TOOL_TRIAL_CAP_USD``.
+    (The Gemini rows logged on 2026-12-01 came from direct REST calls, Flash-Lite's ``tools``
+    row with the API's built-in code execution: see the README.)"""
+    import aix
+
+    model = f"{cfg['provider']}/{cfg['model']}"
+    cap = {"max_completion_tokens" if cfg["provider"] == "openai" else "max_tokens": cfg.get("max_output", MAX_OUTPUT_TOKENS)}
+    if cfg.get("effort"):
+        cap["reasoning_effort"] = cfg["effort"]
+    # Retry each call on an overload (503) or rate limit, so one busy moment does not end a 20-turn tool run.
+    cap["num_retries"] = CALL_RETRIES
     t0 = time.time()
-    data = _post_json(url, body, {"x-goog-api-key": os.environ["GEMINI_API_KEY"]})
-    parts = ((data.get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
-    text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
-    code = [p["executableCode"].get("code", "")[:600] for p in parts if "executableCode" in p]
-    u = data.get("usageMetadata") or {}
-    inp = int(u.get("promptTokenCount") or 0) + int(u.get("toolUsePromptTokenCount") or 0)
-    out = int(u.get("candidatesTokenCount") or 0) + int(u.get("thoughtsTokenCount") or 0)
+    if not tools:
+        c = aix.complete(prompt, model=model, **cap)
+        usage, text, turns, stop, calls, limit_hits = c.usage or aix.Usage(), c.text, 1, c.finish_reason, [], 0
+    else:
+        workdir.mkdir(parents=True, exist_ok=True)
+        run_python = aix.python_tool(cwd=workdir, timeout=TOOL_TIMEOUT_S, max_memory_mb=TOOL_MEMORY_MB)
+        one_call = _worst_case(cfg, prompt)
+
+        def keep_going(run):
+            return _api_cost(cfg, run.usage) + one_call + run.usage.prompt_tokens / max(run.turns, 1) * cfg["price"][0] / 1e6 < TOOL_TRIAL_CAP_USD
+
+        run = aix.run_with_tools(prompt, [run_python], model=model, max_turns=MAX_TOOL_TURNS, keep_going=keep_going, **cap)
+        usage, text, turns, stop = run.usage, run.text, run.turns, run.stop
+        calls = [str(call.arguments.get("code", call.arguments))[:600] for call in run.calls]
+        limit_hits = sum(_LIMIT_HIT in call.result for call in run.calls)
+        c = run
     return dict(
         response=text,
-        model_version=data.get("modelVersion", cfg["model"]),
-        input_tokens=inp,
-        output_tokens=out,
-        reasoning_tokens=int(u.get("thoughtsTokenCount") or 0),
-        stop=(data.get("candidates") or [{}])[0].get("finishReason"),
-        tool_calls=code,
+        model_version=c.model or cfg["model"],
+        input_tokens=usage.prompt_tokens,
+        output_tokens=usage.completion_tokens,
+        reasoning_tokens=usage.reasoning_tokens,
+        caller="aix.run_with_tools+python_tool" if tools else "aix.complete",
+        num_turns=turns,
+        stop=stop,
+        tool_calls=calls,
+        tool_limit_hits=limit_hits,  # programs stopped for time or memory: "tool code exceeded limits"
         seconds=round(time.time() - t0, 1),
     )
 
 
-def call_openai(cfg, prompt, **_):
-    body = {"model": cfg["model"], "messages": [{"role": "user", "content": prompt}], "max_completion_tokens": MAX_OUTPUT_TOKENS}
-    t0 = time.time()
-    data = _post_json("https://api.openai.com/v1/chat/completions", body, {"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"]})
-    u = data.get("usage") or {}
-    return dict(
-        response=data["choices"][0]["message"].get("content") or "",
-        model_version=data.get("model", cfg["model"]),
-        input_tokens=int(u.get("prompt_tokens") or 0),
-        output_tokens=int(u.get("completion_tokens") or 0),
-        reasoning_tokens=int((u.get("completion_tokens_details") or {}).get("reasoning_tokens") or 0),
-        stop=data["choices"][0].get("finish_reason"),
-        tool_calls=[],
-        seconds=round(time.time() - t0, 1),
-    )
-
-
-CALLERS = {"claude-cli": call_claude, "gemini": call_gemini, "openai": call_openai}
+CALLERS = {"claude-cli": call_claude, "gemini": call_api, "openai": call_api, "openrouter": call_api}
 
 # --------------------------------------------------------------------------------------
 # The run.
@@ -425,7 +460,7 @@ class Budget:
 
 def _worst_case(cfg, prompt):
     pin, pout = cfg["price"]
-    return (len(prompt) / 2 * pin + MAX_OUTPUT_TOKENS * pout) / 1e6  # 2 chars/token: generous
+    return (len(prompt) / 2 * pin + cfg.get("max_output", MAX_OUTPUT_TOKENS) * pout) / 1e6  # 2 chars/token: generous
 
 
 def _prompt(setup, cipher, prompts):
@@ -455,21 +490,21 @@ def run_trial(config, setup, cipher, repeat, *, prompts, budget, workdir, write)
     system_extra = SKILL_PATH.read_text() if setup == "tools_skill" else None
     worst = 0.0
     if cfg["provider"] != "claude-cli":
-        worst = _worst_case(cfg, prompt)
+        worst = TOOL_TRIAL_CAP_USD if tools else _worst_case(cfg, prompt)
         if not budget.reserve(worst):
             print(f"BUDGET: skip {config} {setup} {cipher['id']} (spent {budget.spent:.3f})", file=sys.stderr)
             return None
     out = None
-    for attempt in range(4):
+    for attempt in range(6):
         try:
             out = caller(cfg, prompt, tools=tools, system_extra=system_extra, workdir=workdir / f"{config}-{setup}-{cipher['id']}-{repeat}")
             break
-        except (OSError, RuntimeError, subprocess.TimeoutExpired) as e:  # HTTP errors and timeouts are OSErrors
-            detail = e.read().decode()[:200] if isinstance(e, urllib.error.HTTPError) else str(e)[:200]
+        except Exception as e:  # LiteLLM's API errors carry status_code; the CLI raises RuntimeError
+            detail = str(e)[:300]
             print(f"ERROR {config} {setup} {cipher['id']} try {attempt}: {detail}", file=sys.stderr)
-            if isinstance(e, urllib.error.HTTPError) and e.code in (400, 401, 403, 404) or "credits" in detail or "quota" in detail:
+            if getattr(e, "status_code", None) in (400, 401, 403, 404) or "credits" in detail or "quota" in detail:
                 break
-            time.sleep(20 * (attempt + 1))
+            time.sleep(30 * (attempt + 1))  # overloaded (503) and timeouts: wait and retry
     if out is None:
         budget.settle(worst, 0.0)
         return None
@@ -515,8 +550,13 @@ def run(*, only=None, repeats=1, first_repeat=0, budget_cap=7.0, workers=4, api_
     lock = threading.Lock()
 
     def write(row):
-        with lock, RESULTS_PATH.open("a") as f:
-            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        line = (json.dumps(row, ensure_ascii=False) + "\n").encode()
+        with lock:  # one O_APPEND write per row: safe beside another runner appending to the same file
+            fd = os.open(RESULTS_PATH, os.O_WRONLY | os.O_APPEND | os.O_CREAT)
+            try:
+                os.write(fd, line)
+            finally:
+                os.close(fd)
 
     todo = [
         (config, setup, c, rep)
@@ -529,7 +569,7 @@ def run(*, only=None, repeats=1, first_repeat=0, budget_cap=7.0, workers=4, api_
     by_provider = {}
     for t in todo:
         by_provider.setdefault(MODELS[t[0]]["provider"], []).append(t)
-    pools = {"claude-cli": workers, "gemini": api_workers, "openai": api_workers}
+    pools = {"claude-cli": workers, **{p: api_workers for p in CALLERS if p != "claude-cli"}}
     with ThreadPoolExecutor(sum(pools.values())) as outer:
         def drain(provider, tasks):
             with ThreadPoolExecutor(pools[provider]) as pool:
@@ -541,6 +581,57 @@ def run(*, only=None, repeats=1, first_repeat=0, budget_cap=7.0, workers=4, api_
 # --------------------------------------------------------------------------------------
 # Summary.
 # --------------------------------------------------------------------------------------
+
+
+def _book_views(cells, ciphers):
+    """Write ``book.csv`` (BOOK_ROWS x BOOK_SETUPS x cipher: trials, solves, letters recovered, broken)
+    and return the summary's section with its three folds: each pair of dimensions, counting the
+    broken cells over the third. A cell is *broken* when most of its trials solved it (2 of 3,
+    2 of 2, 1 of 1), so a cell with more trials needs no more luck than one with fewer."""
+    order = [c["id"] for c in ciphers]
+    cube = {}
+    for label, by_setup in BOOK_ROWS.items():
+        for setup in BOOK_SETUPS:
+            for c in order:
+                rs = cells.get((by_setup[setup], setup, c))
+                if rs:
+                    solves = sum(r["solved"] for r in rs)
+                    m = mean(r["letters_recovered"] for r in rs)
+                    cube[label, setup, c] = (len(rs), solves, m, solves * 2 > len(rs))
+    with (HERE / BOOK_CSV).open("w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["model", "setup", "config", "cipher", "trials", "solves", "letters_recovered", "broken"])
+        for (label, setup, c), (n, k, m, ok) in cube.items():
+            w.writerow([label, setup, BOOK_ROWS[label][setup], c, n, k, round(m, 3), int(ok)])
+
+    def fold(rows, cols, key, over):
+        out = ["| | " + " | ".join(cols) + " |", "|---|" + "---|" * len(cols)]
+        for r in rows:
+            vals = []
+            for col in cols:
+                hits = [cube[k][3] for o in over if (k := key(r, col, o)) in cube]
+                vals.append(f"{sum(hits)}/{len(hits)}" if hits else "")
+            out.append(f"| {r} | " + " | ".join(vals) + " |")
+        return out + [""]
+
+    models = list(BOOK_ROWS)
+    return [
+        "",
+        "## The book's three views",
+        "",
+        f"One configuration per model and setup (`BOOK_ROWS` in `run.py`; the cube is `{BOOK_CSV}`). A cipher counts as "
+        "broken when most of its trials solved it. Each cell counts broken over tried, folding away the third dimension.",
+        "",
+        "### Model x setup: ciphers broken",
+        "",
+        *fold(models, BOOK_SETUPS, lambda m, s, c: (m, s, c), order),
+        "### Cipher x setup: models that broke it",
+        "",
+        *fold(order, BOOK_SETUPS, lambda c, s, m: (m, s, c), models),
+        "### Model x cipher: setups that broke it",
+        "",
+        *fold(models, order, lambda m, c, s: (m, s, c), BOOK_SETUPS),
+    ]
 
 
 def summarize():
@@ -629,6 +720,7 @@ def summarize():
                 f"| {config} | {setup} | {len(rs)} | {mean(r['letters_recovered'] for r in rs):.2f} | "
                 f"{sum(r['solved'] for r in rs)} | {sum(bool(fake.search(r['response'])) for r in rs)} |"
             )
+    lines += _book_views(cells, ciphers)
     versions = sorted({(r["config"], r["model_version"]) for r in rows})
     lines += ["", "## Model versions", "", *[f"- {c}: `{v}`" for c, v in versions]]
     spend = sum(r["cost_usd"] for r in rows)

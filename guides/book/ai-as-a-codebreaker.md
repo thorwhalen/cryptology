@@ -48,24 +48,33 @@ How high does the ladder go? Professionals live on the top rung. In a 2026 study
 
 We wanted numbers for the ciphers in this book, with today's models, so we made some. We wrote eleven short messages of our own and encrypted each a different way. Caesar, ROT13, Atbash, a reversed message, a Caesar in blocks of five, a rail fence, a Vigenère, a substitution, a columnar transposition, and a Vigenère and a substitution in blocks of five. (Blocks of five means no spaces between words, which makes a cipher much harder.)
 
-Then we asked models from Anthropic (Claude) and Google (Gemini and Gemma) to break them, on each rung of the ladder. The table counts how many of the eleven each one broke.
+Then we asked eight AI models to break them, on each rung of the ladder. They came from three companies: Anthropic (Claude), Google (Gemini and Gemma) and OpenAI (GPT). Some are big and new. Some are small, or older. Here's how many of the eleven ciphers each one broke. The darker the square, the more it broke.
 
-| Model | Bare | With the right words | With tools | With tools and `cribs` |
-|---|---|---|---|---|
-| Gemma 4 (small, free) | 5 | 6 | not tried | not tried |
-| Gemini 3.1 Flash-Lite | 3 | 4 | 8 | not tried |
-| Claude Haiku 4.5 | 7 | 7 | 8 | 11 |
-| Claude Haiku 5.5, thinking a little | 5 | 7 | 10 | 11 |
-| Claude Sonnet 5.5, thinking a little | 10 | 11 | 11 | 11 |
-| Claude Opus 5.5, thinking a little | 10 | 11 | 11 | 11 |
+![A grid with eight rows, one per AI model, and four columns, one per rung: bare, with the right words, with tools, and with tools and cribs. Each square shows how many of the eleven ciphers that model broke on that rung, and the darker its blue, the more it broke. The rows get darker toward the right, and the bigger models (Claude Sonnet and Opus) are dark all the way across.](figures/ai-models-by-setup.png)
 
 (The tool runs were allowed to think a bit harder than "a little", so the first two columns are the fairest way to compare models.)
 
-Start with the first column, and you'll see that the bigger, newer models do far better bare. Sonnet and Opus broke ten of the eleven with nothing but "Decrypt this", and all eleven when we let them think harder. The small models broke the famous ciphers and stumbled on the rest.
+Start with the first column, and you'll see that the bigger, newer models do far better bare. Sonnet and Opus broke ten of the eleven with nothing but "Decrypt this", and all eleven when we let them think harder. The small models broke the famous ciphers and stumbled on the rest. The oldest model, GPT-4o mini from 2024, broke just one.
 
-Now read along the rows. Every step to the right helps, and Claude Haiku 4.5, a model from October 2025, shows it best. Bare, it broke seven of the eleven. Give it code to run and a codebreaking toolbox, and it broke all eleven. The four it couldn't break on its own (the plain Vigenère, the columnar, and the Vigenère and substitution in blocks) all fell.
+Now read along the rows. Almost every step to the right helps. Claude Haiku 5.5 broke seven bare, eight with the right words, ten with tools, and all eleven with the toolbox. GPT-5.4 mini went from five to all eleven. Claude Haiku 4.5, a model from October 2025, went from seven to ten. With the toolbox it broke all four it couldn't break bare (the plain Vigenère, the columnar, and the Vigenère and substitution in blocks). Oddly, it then lost the substitution with spaces, which it had broken bare every time. More help usually helps. Not always.
 
-A warning about luck. We tried each setup only once or twice per cipher, so a single success or failure might be a fluke, and these models change every few months anyway. Every prompt, every answer and the program that ran them are on the book's GitHub page, in [experiments/llm-cryptanalysis](https://github.com/thorwhalen/cryptology/tree/main/experiments/llm-cryptanalysis). You can check our work, or run it again with whatever model exists when you read this.
+### Which ciphers are hard?
+
+The same results can be added up the other way. Instead of asking how many ciphers each model broke, ask how many models broke each cipher. Eight models took part, so 8 is a cipher that every model broke.
+
+![A grid with eleven rows, one per cipher, from Caesar down to substitution in blocks, and the same four columns. Each square shows how many of the eight models broke that cipher on that rung. The top four rows (Caesar, ROT13, Atbash and reversed) are dark everywhere. The lower rows are pale on the left and turn dark on the right, except substitution in blocks, which stays pale until the last column.](figures/ai-ciphers-by-setup.png)
+
+The top four rows are dark everywhere. Caesar, ROT13, Atbash and a reversed message are so famous that nearly every model broke them bare. Further down, the squares on the left go pale. Bare, only one model in eight broke the columnar transposition, and only one broke the Vigenère in blocks. Taking away the spaces between words is what makes a cipher hard for an AI, just as it is for you. Then look right. With tools, most models broke most of them. The substitution in blocks held out longest. With plain Python, only two models broke it. With the `cribs` toolbox, most of them did.
+
+### Model by cipher
+
+There's a third way to add them up, too. For each model and each cipher, count the rungs (out of four) where the model broke it.
+
+![A grid with eight rows, one per model, and eleven columns, one per cipher. Each square shows on how many of the four rungs that model broke that cipher. Claude Sonnet and Opus are dark almost everywhere. GPT-4o mini is dark only on the first four ciphers and pale with zeros on all the rest.](figures/ai-models-by-cipher.png)
+
+A row that's dark all the way across is a model that hardly needed help, like Sonnet and Opus. A pale square is a cipher that beat that model on most rungs. Look at GPT-4o mini. Apart from the reversed message and ROT13, its row is pale, and after the four famous ciphers it's nothing but zeros. It didn't break a single one of the hard seven, on any rung, even with tools.
+
+A warning about luck. We tried each cipher three times on each rung (a few of Google's, fewer), and counted it as broken when most of the tries broke it. Where a square shows two numbers, like 7/8, some tries couldn't run, so it shows how many broke out of how many we tried. That's enough to trust the big differences, not the small ones, and these models change every few months anyway. Every prompt, every answer and the program that ran them are on the book's GitHub page, in [experiments/llm-cryptanalysis](https://github.com/thorwhalen/cryptology/tree/main/experiments/llm-cryptanalysis). You can check our work, or run it again with whatever model exists when you read this.
 
 ## Words are a key
 
@@ -73,11 +82,11 @@ Here's the hint we gave on the second rung, cut short:
 
 > It is a classical cipher. Families to consider: Caesar shift, Atbash, reversed text, monoalphabetic substitution, Vigenère, and transposition. Methods: frequency analysis; try all 26 shifts; the index of coincidence; for Vigenère, find the key length, then do frequency analysis column by column; for transposition, try rail counts and column widths.
 
-There's nothing secret in it. Every word comes from this book. But look what it did. Claude Sonnet, thinking a little, had been stuck on the columnar transposition. With the hint, it broke it, twice out of two. Claude Opus, stuck on the Vigenère in blocks, broke that too. And the small Gemma 4 went from nothing at all on the Vigenère and the substitution to the whole message.
+There's nothing secret in it. Every word comes from this book. But look what it did. Claude Sonnet, thinking a little, had been stuck on the columnar transposition, three tries out of three. With the hint, it broke it, three tries out of three. Claude Opus, stuck on the Vigenère in blocks, broke that too, every time. And the small Gemma 4 went from nothing at all on the substitution to the whole message.
 
 Other researchers found the same thing. In a big test called CipherBank, telling a model which cipher it faced and which steps to follow more than doubled one model's score, from about 26 out of 100 to about 58. The words that helped were words that describe a **method**. Telling a model "you are an expert codebreaker" didn't help, on average. Telling it to work it out step by step did, a lot, on letter puzzles.
 
-Did the words help every model? No. Gemini Flash-Lite got all the same words and still couldn't carry out the steps. Words point a model at the right method, but they can't give it the ability to do it.
+Did the words help every model? Not much, for some. Gemini Flash-Lite broke two more ciphers with them, far fewer than it broke with tools. GPT-5.4 mini, thinking only a little, did no better with them than without. Words point a model at the right method, but they can't give it the ability to do it.
 
 That's one reason this book bothers with names like "index of coincidence" and "crib". A name is a handle. With the right handles, you can steer an AI toward the right method. You can also understand what it tells you back, which matters just as much.
 
@@ -85,9 +94,11 @@ That's one reason this book bothers with names like "index of coincidence" and "
 
 A language model is bad at counting letters. A computer program is perfect at it. So why not let the model write a program and run it? That's the third rung, and it works. In one study, letting a model run code took it from 38% to 97% on a counting task (with an older model, in 2023).
 
-In our experiment, Gemini Flash-Lite went from three ciphers to eight once it could run code. Claude Haiku 4.5 went from seven to eight with plain Python, and to eleven with `cribs`, this book's toolbox. Why the difference?
+In our experiment, Gemini Flash-Lite went from two ciphers to eight once it could run code. Claude Haiku 4.5 went from seven to eight with plain Python, and to ten with `cribs`, this book's toolbox. Why the difference?
 
 With plain Python it had to invent its tools as it went, and sometimes it invented badly. On the columnar transposition it wrote its own solver and came back, very sure of itself, with `THE WITCHES ARE ABOUT TO TURN THE LIONS LOOSE`. The real message was about meeting by the third lamp post. With a toolbox made by someone who knows the job, it didn't need to invent anything.
+
+Tools only help a model that knows how to use them. GPT-4o mini, the oldest model we tried, broke two ciphers with Python, one more than it broke bare. Its trouble showed best on the easiest cipher of all, the reversed message. It wrote a correct little program to turn the text around, but it forgot to print the answer, so it saw nothing. It ran the same program again. And again. Forty times, until we stopped it. It never noticed what was wrong.
 
 ## Skills: instructions from someone who knows
 

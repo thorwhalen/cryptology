@@ -1,0 +1,346 @@
+model,setup,config,cipher,trials,solves,letters_recovered,broken
+"Gemma 4 (small, open)",bare,gemma-4-26b,caesar,2,2,1.0,1
+"Gemma 4 (small, open)",bare,gemma-4-26b,rot13,2,2,1.0,1
+"Gemma 4 (small, open)",bare,gemma-4-26b,atbash,2,2,1.0,1
+"Gemma 4 (small, open)",bare,gemma-4-26b,reversed,2,2,1.0,1
+"Gemma 4 (small, open)",bare,gemma-4-26b,caesar_blocks,2,2,1.0,1
+"Gemma 4 (small, open)",bare,gemma-4-26b,railfence,1,0,0.0,0
+"Gemma 4 (small, open)",bare,gemma-4-26b,vigenere,2,1,0.5,0
+"Gemma 4 (small, open)",bare,gemma-4-26b,substitution,1,0,0.0,0
+"Gemma 4 (small, open)",bare,gemma-4-26b,columnar,1,0,0.0,0
+"Gemma 4 (small, open)",bare,gemma-4-26b,vigenere_blocks,1,0,0.0,0
+"Gemma 4 (small, open)",bare,gemma-4-26b,substitution_blocks,1,0,0.0,0
+"Gemma 4 (small, open)",vocab,gemma-4-26b,caesar,2,2,1.0,1
+"Gemma 4 (small, open)",vocab,gemma-4-26b,rot13,2,2,1.0,1
+"Gemma 4 (small, open)",vocab,gemma-4-26b,atbash,2,2,1.0,1
+"Gemma 4 (small, open)",vocab,gemma-4-26b,reversed,2,2,1.0,1
+"Gemma 4 (small, open)",vocab,gemma-4-26b,caesar_blocks,2,1,0.5,0
+"Gemma 4 (small, open)",vocab,gemma-4-26b,railfence,1,0,0.0,0
+"Gemma 4 (small, open)",vocab,gemma-4-26b,vigenere,2,2,0.996,1
+"Gemma 4 (small, open)",vocab,gemma-4-26b,substitution,1,1,1.0,1
+"Gemma 4 (small, open)",vocab,gemma-4-26b,columnar,1,0,0.0,0
+"Gemma 4 (small, open)",vocab,gemma-4-26b,vigenere_blocks,1,0,0.0,0
+"Gemma 4 (small, open)",vocab,gemma-4-26b,substitution_blocks,1,0,0.0,0
+"Gemma 4 (small, open)",tools,gemma-4-26b-openrouter,caesar,1,1,1.0,1
+"Gemma 4 (small, open)",tools,gemma-4-26b-openrouter,rot13,1,1,1.0,1
+"Gemma 4 (small, open)",tools,gemma-4-26b-openrouter,atbash,1,1,1.0,1
+"Gemma 4 (small, open)",tools,gemma-4-26b-openrouter,reversed,1,1,1.0,1
+"Gemma 4 (small, open)",tools,gemma-4-26b-openrouter,caesar_blocks,1,1,0.955,1
+"Gemma 4 (small, open)",tools,gemma-4-26b-openrouter,railfence,1,1,1.0,1
+"Gemma 4 (small, open)",tools,gemma-4-26b-openrouter,vigenere,1,1,1.0,1
+"Gemma 4 (small, open)",tools,gemma-4-26b-openrouter,columnar,1,0,0.125,0
+"Gemma 4 (small, open)",tools_cribs,gemma-4-26b-openrouter,caesar,1,1,1.0,1
+"Gemma 4 (small, open)",tools_cribs,gemma-4-26b-openrouter,rot13,1,1,1.0,1
+"Gemma 4 (small, open)",tools_cribs,gemma-4-26b-openrouter,atbash,1,1,1.0,1
+"Gemma 4 (small, open)",tools_cribs,gemma-4-26b-openrouter,reversed,1,1,1.0,1
+"Gemma 4 (small, open)",tools_cribs,gemma-4-26b-openrouter,caesar_blocks,1,1,1.0,1
+"Gemma 4 (small, open)",tools_cribs,gemma-4-26b-openrouter,railfence,1,1,1.0,1
+"Gemma 4 (small, open)",tools_cribs,gemma-4-26b-openrouter,vigenere,1,1,1.0,1
+Gemini 3.1 Flash-Lite,bare,gemini-3.1-flash-lite,caesar,2,1,0.917,0
+Gemini 3.1 Flash-Lite,bare,gemini-3.1-flash-lite,rot13,2,2,1.0,1
+Gemini 3.1 Flash-Lite,bare,gemini-3.1-flash-lite,atbash,2,1,0.917,0
+Gemini 3.1 Flash-Lite,bare,gemini-3.1-flash-lite,reversed,2,2,1.0,1
+Gemini 3.1 Flash-Lite,bare,gemini-3.1-flash-lite,caesar_blocks,2,1,0.693,0
+Gemini 3.1 Flash-Lite,bare,gemini-3.1-flash-lite,railfence,1,0,0.216,0
+Gemini 3.1 Flash-Lite,bare,gemini-3.1-flash-lite,vigenere,2,0,0.274,0
+Gemini 3.1 Flash-Lite,bare,gemini-3.1-flash-lite,substitution,2,0,0.491,0
+Gemini 3.1 Flash-Lite,bare,gemini-3.1-flash-lite,columnar,1,0,0.325,0
+Gemini 3.1 Flash-Lite,bare,gemini-3.1-flash-lite,vigenere_blocks,1,0,0.077,0
+Gemini 3.1 Flash-Lite,bare,gemini-3.1-flash-lite,substitution_blocks,1,0,0.281,0
+Gemini 3.1 Flash-Lite,vocab,gemini-3.1-flash-lite,caesar,2,2,0.905,1
+Gemini 3.1 Flash-Lite,vocab,gemini-3.1-flash-lite,rot13,2,2,1.0,1
+Gemini 3.1 Flash-Lite,vocab,gemini-3.1-flash-lite,atbash,2,2,1.0,1
+Gemini 3.1 Flash-Lite,vocab,gemini-3.1-flash-lite,reversed,1,1,1.0,1
+Gemini 3.1 Flash-Lite,vocab,gemini-3.1-flash-lite,caesar_blocks,2,0,0.341,0
+Gemini 3.1 Flash-Lite,vocab,gemini-3.1-flash-lite,railfence,2,0,0.54,0
+Gemini 3.1 Flash-Lite,vocab,gemini-3.1-flash-lite,vigenere,2,0,0.218,0
+Gemini 3.1 Flash-Lite,vocab,gemini-3.1-flash-lite,substitution,2,0,0.281,0
+Gemini 3.1 Flash-Lite,vocab,gemini-3.1-flash-lite,columnar,1,0,0.175,0
+Gemini 3.1 Flash-Lite,vocab,gemini-3.1-flash-lite,vigenere_blocks,1,0,0.354,0
+Gemini 3.1 Flash-Lite,vocab,gemini-3.1-flash-lite,substitution_blocks,1,0,0.269,0
+Gemini 3.1 Flash-Lite,tools,gemini-3.1-flash-lite,caesar,2,2,1.0,1
+Gemini 3.1 Flash-Lite,tools,gemini-3.1-flash-lite,rot13,2,2,1.0,1
+Gemini 3.1 Flash-Lite,tools,gemini-3.1-flash-lite,atbash,2,2,1.0,1
+Gemini 3.1 Flash-Lite,tools,gemini-3.1-flash-lite,reversed,2,2,1.0,1
+Gemini 3.1 Flash-Lite,tools,gemini-3.1-flash-lite,caesar_blocks,2,2,1.0,1
+Gemini 3.1 Flash-Lite,tools,gemini-3.1-flash-lite,railfence,2,2,1.0,1
+Gemini 3.1 Flash-Lite,tools,gemini-3.1-flash-lite,vigenere,1,0,0.265,0
+Gemini 3.1 Flash-Lite,tools,gemini-3.1-flash-lite,substitution,1,1,1.0,1
+Gemini 3.1 Flash-Lite,tools,gemini-3.1-flash-lite,columnar,1,1,1.0,1
+Gemini 3.1 Flash-Lite,tools,gemini-3.1-flash-lite,vigenere_blocks,1,0,0.339,0
+Gemini 3.1 Flash-Lite,tools,gemini-3.1-flash-lite,substitution_blocks,1,0,0.0,0
+Gemini 3.1 Flash-Lite,tools_cribs,gemini-3.1-flash-lite,caesar,2,2,1.0,1
+Gemini 3.1 Flash-Lite,tools_cribs,gemini-3.1-flash-lite,rot13,2,2,1.0,1
+Gemini 3.1 Flash-Lite,tools_cribs,gemini-3.1-flash-lite,atbash,2,2,1.0,1
+Gemini 3.1 Flash-Lite,tools_cribs,gemini-3.1-flash-lite,reversed,2,2,1.0,1
+Gemini 3.1 Flash-Lite,tools_cribs,gemini-3.1-flash-lite,caesar_blocks,1,1,1.0,1
+Gemini 3.1 Flash-Lite,tools_cribs,gemini-3.1-flash-lite,railfence,2,2,1.0,1
+Gemini 3.1 Flash-Lite,tools_cribs,gemini-3.1-flash-lite,vigenere,1,1,1.0,1
+Gemini 3.1 Flash-Lite,tools_cribs,gemini-3.1-flash-lite,substitution,1,0,0.461,0
+Gemini 3.1 Flash-Lite,tools_cribs,gemini-3.1-flash-lite,columnar,1,1,1.0,1
+Gemini 3.1 Flash-Lite,tools_cribs,gemini-3.1-flash-lite,vigenere_blocks,1,1,1.0,1
+Gemini 3.1 Flash-Lite,tools_cribs,gemini-3.1-flash-lite,substitution_blocks,1,0,0.252,0
+GPT-4o mini (2024),bare,gpt-4o-mini,caesar,3,0,0.524,0
+GPT-4o mini (2024),bare,gpt-4o-mini,rot13,3,1,0.88,0
+GPT-4o mini (2024),bare,gpt-4o-mini,atbash,3,0,0.667,0
+GPT-4o mini (2024),bare,gpt-4o-mini,reversed,3,3,0.927,1
+GPT-4o mini (2024),bare,gpt-4o-mini,caesar_blocks,3,0,0.258,0
+GPT-4o mini (2024),bare,gpt-4o-mini,railfence,3,0,0.261,0
+GPT-4o mini (2024),bare,gpt-4o-mini,vigenere,3,0,0.248,0
+GPT-4o mini (2024),bare,gpt-4o-mini,substitution,3,0,0.238,0
+GPT-4o mini (2024),bare,gpt-4o-mini,columnar,3,0,0.392,0
+GPT-4o mini (2024),bare,gpt-4o-mini,vigenere_blocks,3,0,0.277,0
+GPT-4o mini (2024),bare,gpt-4o-mini,substitution_blocks,3,0,0.197,0
+GPT-4o mini (2024),vocab,gpt-4o-mini,caesar,3,0,0.524,0
+GPT-4o mini (2024),vocab,gpt-4o-mini,rot13,3,2,0.897,1
+GPT-4o mini (2024),vocab,gpt-4o-mini,atbash,3,1,0.685,0
+GPT-4o mini (2024),vocab,gpt-4o-mini,reversed,3,3,0.927,1
+GPT-4o mini (2024),vocab,gpt-4o-mini,caesar_blocks,3,0,0.288,0
+GPT-4o mini (2024),vocab,gpt-4o-mini,railfence,3,0,0.324,0
+GPT-4o mini (2024),vocab,gpt-4o-mini,vigenere,3,0,0.174,0
+GPT-4o mini (2024),vocab,gpt-4o-mini,substitution,3,0,0.22,0
+GPT-4o mini (2024),vocab,gpt-4o-mini,columnar,3,0,0.342,0
+GPT-4o mini (2024),vocab,gpt-4o-mini,vigenere_blocks,3,0,0.187,0
+GPT-4o mini (2024),vocab,gpt-4o-mini,substitution_blocks,3,0,0.123,0
+GPT-4o mini (2024),tools,gpt-4o-mini,caesar,3,1,0.563,0
+GPT-4o mini (2024),tools,gpt-4o-mini,rot13,3,2,0.957,1
+GPT-4o mini (2024),tools,gpt-4o-mini,atbash,3,1,0.685,0
+GPT-4o mini (2024),tools,gpt-4o-mini,reversed,3,2,0.667,1
+GPT-4o mini (2024),tools,gpt-4o-mini,caesar_blocks,3,0,0.273,0
+GPT-4o mini (2024),tools,gpt-4o-mini,railfence,3,0,0.261,0
+GPT-4o mini (2024),tools,gpt-4o-mini,vigenere,3,0,0.114,0
+GPT-4o mini (2024),tools,gpt-4o-mini,substitution,3,0,0.196,0
+GPT-4o mini (2024),tools,gpt-4o-mini,columnar,3,0,0.283,0
+GPT-4o mini (2024),tools,gpt-4o-mini,vigenere_blocks,3,0,0.21,0
+GPT-4o mini (2024),tools,gpt-4o-mini,substitution_blocks,3,0,0.103,0
+GPT-4o mini (2024),tools_cribs,gpt-4o-mini,caesar,3,2,0.77,1
+GPT-4o mini (2024),tools_cribs,gpt-4o-mini,rot13,3,3,1.0,1
+GPT-4o mini (2024),tools_cribs,gpt-4o-mini,atbash,3,0,0.361,0
+GPT-4o mini (2024),tools_cribs,gpt-4o-mini,reversed,3,2,0.659,1
+GPT-4o mini (2024),tools_cribs,gpt-4o-mini,caesar_blocks,3,0,0.508,0
+GPT-4o mini (2024),tools_cribs,gpt-4o-mini,railfence,3,0,0.297,0
+GPT-4o mini (2024),tools_cribs,gpt-4o-mini,vigenere,3,0,0.154,0
+GPT-4o mini (2024),tools_cribs,gpt-4o-mini,substitution,3,0,0.158,0
+GPT-4o mini (2024),tools_cribs,gpt-4o-mini,columnar,3,0,0.225,0
+GPT-4o mini (2024),tools_cribs,gpt-4o-mini,vigenere_blocks,3,0,0.169,0
+GPT-4o mini (2024),tools_cribs,gpt-4o-mini,substitution_blocks,3,0,0.133,0
+Claude Haiku 4.5,bare,claude-haiku-4.5-medium,caesar,3,3,1.0,1
+Claude Haiku 4.5,bare,claude-haiku-4.5-medium,rot13,3,3,1.0,1
+Claude Haiku 4.5,bare,claude-haiku-4.5-medium,atbash,3,3,1.0,1
+Claude Haiku 4.5,bare,claude-haiku-4.5-medium,reversed,3,3,1.0,1
+Claude Haiku 4.5,bare,claude-haiku-4.5-medium,caesar_blocks,3,3,1.0,1
+Claude Haiku 4.5,bare,claude-haiku-4.5-medium,railfence,3,2,0.73,1
+Claude Haiku 4.5,bare,claude-haiku-4.5-medium,vigenere,3,0,0.217,0
+Claude Haiku 4.5,bare,claude-haiku-4.5-medium,substitution,3,3,0.996,1
+Claude Haiku 4.5,bare,claude-haiku-4.5-medium,columnar,3,0,0.475,0
+Claude Haiku 4.5,bare,claude-haiku-4.5-medium,vigenere_blocks,3,0,0.246,0
+Claude Haiku 4.5,bare,claude-haiku-4.5-medium,substitution_blocks,3,0,0.193,0
+Claude Haiku 4.5,vocab,claude-haiku-4.5-medium,caesar,3,3,0.992,1
+Claude Haiku 4.5,vocab,claude-haiku-4.5-medium,rot13,3,3,1.0,1
+Claude Haiku 4.5,vocab,claude-haiku-4.5-medium,atbash,3,3,1.0,1
+Claude Haiku 4.5,vocab,claude-haiku-4.5-medium,reversed,3,3,1.0,1
+Claude Haiku 4.5,vocab,claude-haiku-4.5-medium,caesar_blocks,3,2,0.788,1
+Claude Haiku 4.5,vocab,claude-haiku-4.5-medium,railfence,3,3,1.0,1
+Claude Haiku 4.5,vocab,claude-haiku-4.5-medium,vigenere,3,0,0.387,0
+Claude Haiku 4.5,vocab,claude-haiku-4.5-medium,substitution,3,1,0.443,0
+Claude Haiku 4.5,vocab,claude-haiku-4.5-medium,columnar,3,0,0.45,0
+Claude Haiku 4.5,vocab,claude-haiku-4.5-medium,vigenere_blocks,3,0,0.29,0
+Claude Haiku 4.5,vocab,claude-haiku-4.5-medium,substitution_blocks,3,0,0.199,0
+Claude Haiku 4.5,tools,claude-haiku-4.5-medium,caesar,3,3,0.992,1
+Claude Haiku 4.5,tools,claude-haiku-4.5-medium,rot13,3,3,1.0,1
+Claude Haiku 4.5,tools,claude-haiku-4.5-medium,atbash,3,3,1.0,1
+Claude Haiku 4.5,tools,claude-haiku-4.5-medium,reversed,3,3,1.0,1
+Claude Haiku 4.5,tools,claude-haiku-4.5-medium,caesar_blocks,3,3,1.0,1
+Claude Haiku 4.5,tools,claude-haiku-4.5-medium,railfence,3,3,1.0,1
+Claude Haiku 4.5,tools,claude-haiku-4.5-medium,vigenere,3,3,1.0,1
+Claude Haiku 4.5,tools,claude-haiku-4.5-medium,substitution,3,0,0.355,0
+Claude Haiku 4.5,tools,claude-haiku-4.5-medium,columnar,3,0,0.183,0
+Claude Haiku 4.5,tools,claude-haiku-4.5-medium,vigenere_blocks,3,3,1.0,1
+Claude Haiku 4.5,tools,claude-haiku-4.5-medium,substitution_blocks,3,0,0.084,0
+Claude Haiku 4.5,tools_cribs,claude-haiku-4.5-medium,caesar,3,3,1.0,1
+Claude Haiku 4.5,tools_cribs,claude-haiku-4.5-medium,rot13,3,3,1.0,1
+Claude Haiku 4.5,tools_cribs,claude-haiku-4.5-medium,atbash,3,3,1.0,1
+Claude Haiku 4.5,tools_cribs,claude-haiku-4.5-medium,reversed,3,3,1.0,1
+Claude Haiku 4.5,tools_cribs,claude-haiku-4.5-medium,caesar_blocks,3,3,1.0,1
+Claude Haiku 4.5,tools_cribs,claude-haiku-4.5-medium,railfence,3,3,1.0,1
+Claude Haiku 4.5,tools_cribs,claude-haiku-4.5-medium,vigenere,3,3,1.0,1
+Claude Haiku 4.5,tools_cribs,claude-haiku-4.5-medium,substitution,3,1,0.391,0
+Claude Haiku 4.5,tools_cribs,claude-haiku-4.5-medium,columnar,3,3,1.0,1
+Claude Haiku 4.5,tools_cribs,claude-haiku-4.5-medium,vigenere_blocks,3,3,0.997,1
+Claude Haiku 4.5,tools_cribs,claude-haiku-4.5-medium,substitution_blocks,2,2,1.0,1
+"GPT-5.4 mini, thinking a little",bare,gpt-5.4-mini-low,caesar,3,3,1.0,1
+"GPT-5.4 mini, thinking a little",bare,gpt-5.4-mini-low,rot13,3,3,1.0,1
+"GPT-5.4 mini, thinking a little",bare,gpt-5.4-mini-low,atbash,3,3,1.0,1
+"GPT-5.4 mini, thinking a little",bare,gpt-5.4-mini-low,reversed,3,3,1.0,1
+"GPT-5.4 mini, thinking a little",bare,gpt-5.4-mini-low,caesar_blocks,3,0,0.227,0
+"GPT-5.4 mini, thinking a little",bare,gpt-5.4-mini-low,railfence,3,0,0.261,0
+"GPT-5.4 mini, thinking a little",bare,gpt-5.4-mini-low,vigenere,3,0,0.134,0
+"GPT-5.4 mini, thinking a little",bare,gpt-5.4-mini-low,substitution,3,2,0.705,1
+"GPT-5.4 mini, thinking a little",bare,gpt-5.4-mini-low,columnar,3,0,0.2,0
+"GPT-5.4 mini, thinking a little",bare,gpt-5.4-mini-low,vigenere_blocks,3,0,0.118,0
+"GPT-5.4 mini, thinking a little",bare,gpt-5.4-mini-low,substitution_blocks,3,0,0.094,0
+"GPT-5.4 mini, thinking a little",vocab,gpt-5.4-mini-low,caesar,3,3,0.992,1
+"GPT-5.4 mini, thinking a little",vocab,gpt-5.4-mini-low,rot13,3,3,1.0,1
+"GPT-5.4 mini, thinking a little",vocab,gpt-5.4-mini-low,atbash,3,3,1.0,1
+"GPT-5.4 mini, thinking a little",vocab,gpt-5.4-mini-low,reversed,3,3,1.0,1
+"GPT-5.4 mini, thinking a little",vocab,gpt-5.4-mini-low,caesar_blocks,3,0,0.295,0
+"GPT-5.4 mini, thinking a little",vocab,gpt-5.4-mini-low,railfence,3,0,0.387,0
+"GPT-5.4 mini, thinking a little",vocab,gpt-5.4-mini-low,vigenere,3,0,0.148,0
+"GPT-5.4 mini, thinking a little",vocab,gpt-5.4-mini-low,substitution,3,2,0.808,1
+"GPT-5.4 mini, thinking a little",vocab,gpt-5.4-mini-low,columnar,3,0,0.283,0
+"GPT-5.4 mini, thinking a little",vocab,gpt-5.4-mini-low,vigenere_blocks,3,0,0.067,0
+"GPT-5.4 mini, thinking a little",vocab,gpt-5.4-mini-low,substitution_blocks,3,0,0.094,0
+"GPT-5.4 mini, thinking a little",tools,gpt-5.4-mini-medium,caesar,3,3,1.0,1
+"GPT-5.4 mini, thinking a little",tools,gpt-5.4-mini-medium,rot13,3,3,0.991,1
+"GPT-5.4 mini, thinking a little",tools,gpt-5.4-mini-medium,atbash,3,3,1.0,1
+"GPT-5.4 mini, thinking a little",tools,gpt-5.4-mini-medium,reversed,3,3,1.0,1
+"GPT-5.4 mini, thinking a little",tools,gpt-5.4-mini-medium,caesar_blocks,3,3,1.0,1
+"GPT-5.4 mini, thinking a little",tools,gpt-5.4-mini-medium,railfence,3,3,1.0,1
+"GPT-5.4 mini, thinking a little",tools,gpt-5.4-mini-medium,vigenere,3,1,0.333,0
+"GPT-5.4 mini, thinking a little",tools,gpt-5.4-mini-medium,substitution,3,3,1.0,1
+"GPT-5.4 mini, thinking a little",tools,gpt-5.4-mini-medium,columnar,3,3,1.0,1
+"GPT-5.4 mini, thinking a little",tools,gpt-5.4-mini-medium,vigenere_blocks,3,3,1.0,1
+"GPT-5.4 mini, thinking a little",tools,gpt-5.4-mini-medium,substitution_blocks,3,1,0.329,0
+"GPT-5.4 mini, thinking a little",tools_cribs,gpt-5.4-mini-medium,caesar,3,3,1.0,1
+"GPT-5.4 mini, thinking a little",tools_cribs,gpt-5.4-mini-medium,rot13,3,3,1.0,1
+"GPT-5.4 mini, thinking a little",tools_cribs,gpt-5.4-mini-medium,atbash,3,3,1.0,1
+"GPT-5.4 mini, thinking a little",tools_cribs,gpt-5.4-mini-medium,reversed,3,3,1.0,1
+"GPT-5.4 mini, thinking a little",tools_cribs,gpt-5.4-mini-medium,caesar_blocks,3,3,1.0,1
+"GPT-5.4 mini, thinking a little",tools_cribs,gpt-5.4-mini-medium,railfence,3,3,1.0,1
+"GPT-5.4 mini, thinking a little",tools_cribs,gpt-5.4-mini-medium,vigenere,3,3,1.0,1
+"GPT-5.4 mini, thinking a little",tools_cribs,gpt-5.4-mini-medium,substitution,3,3,0.994,1
+"GPT-5.4 mini, thinking a little",tools_cribs,gpt-5.4-mini-medium,columnar,3,3,1.0,1
+"GPT-5.4 mini, thinking a little",tools_cribs,gpt-5.4-mini-medium,vigenere_blocks,3,3,1.0,1
+"GPT-5.4 mini, thinking a little",tools_cribs,gpt-5.4-mini-medium,substitution_blocks,3,2,0.667,1
+"Claude Haiku 5.5, thinking a little",bare,claude-haiku-low,caesar,3,3,0.976,1
+"Claude Haiku 5.5, thinking a little",bare,claude-haiku-low,rot13,3,3,0.983,1
+"Claude Haiku 5.5, thinking a little",bare,claude-haiku-low,atbash,3,3,1.0,1
+"Claude Haiku 5.5, thinking a little",bare,claude-haiku-low,reversed,3,3,1.0,1
+"Claude Haiku 5.5, thinking a little",bare,claude-haiku-low,caesar_blocks,3,2,0.727,1
+"Claude Haiku 5.5, thinking a little",bare,claude-haiku-low,railfence,3,1,0.477,0
+"Claude Haiku 5.5, thinking a little",bare,claude-haiku-low,vigenere,3,2,0.672,1
+"Claude Haiku 5.5, thinking a little",bare,claude-haiku-low,substitution,3,3,1.0,1
+"Claude Haiku 5.5, thinking a little",bare,claude-haiku-low,columnar,3,0,0.142,0
+"Claude Haiku 5.5, thinking a little",bare,claude-haiku-low,vigenere_blocks,3,0,0.141,0
+"Claude Haiku 5.5, thinking a little",bare,claude-haiku-low,substitution_blocks,3,0,0.062,0
+"Claude Haiku 5.5, thinking a little",vocab,claude-haiku-low,caesar,3,3,0.992,1
+"Claude Haiku 5.5, thinking a little",vocab,claude-haiku-low,rot13,3,3,0.991,1
+"Claude Haiku 5.5, thinking a little",vocab,claude-haiku-low,atbash,3,3,1.0,1
+"Claude Haiku 5.5, thinking a little",vocab,claude-haiku-low,reversed,3,3,1.0,1
+"Claude Haiku 5.5, thinking a little",vocab,claude-haiku-low,caesar_blocks,3,3,1.0,1
+"Claude Haiku 5.5, thinking a little",vocab,claude-haiku-low,railfence,3,3,1.0,1
+"Claude Haiku 5.5, thinking a little",vocab,claude-haiku-low,vigenere,3,2,0.675,1
+"Claude Haiku 5.5, thinking a little",vocab,claude-haiku-low,substitution,3,3,0.99,1
+"Claude Haiku 5.5, thinking a little",vocab,claude-haiku-low,columnar,3,0,0.342,0
+"Claude Haiku 5.5, thinking a little",vocab,claude-haiku-low,vigenere_blocks,3,1,0.449,0
+"Claude Haiku 5.5, thinking a little",vocab,claude-haiku-low,substitution_blocks,3,0,0.16,0
+"Claude Haiku 5.5, thinking a little",tools,claude-haiku-medium,caesar,3,3,0.976,1
+"Claude Haiku 5.5, thinking a little",tools,claude-haiku-medium,rot13,3,3,1.0,1
+"Claude Haiku 5.5, thinking a little",tools,claude-haiku-medium,atbash,3,3,1.0,1
+"Claude Haiku 5.5, thinking a little",tools,claude-haiku-medium,reversed,3,3,1.0,1
+"Claude Haiku 5.5, thinking a little",tools,claude-haiku-medium,caesar_blocks,3,3,1.0,1
+"Claude Haiku 5.5, thinking a little",tools,claude-haiku-medium,railfence,3,3,1.0,1
+"Claude Haiku 5.5, thinking a little",tools,claude-haiku-medium,vigenere,3,3,1.0,1
+"Claude Haiku 5.5, thinking a little",tools,claude-haiku-medium,substitution,3,3,0.982,1
+"Claude Haiku 5.5, thinking a little",tools,claude-haiku-medium,columnar,3,3,1.0,1
+"Claude Haiku 5.5, thinking a little",tools,claude-haiku-medium,vigenere_blocks,3,3,1.0,1
+"Claude Haiku 5.5, thinking a little",tools,claude-haiku-medium,substitution_blocks,2,1,0.585,0
+"Claude Haiku 5.5, thinking a little",tools_cribs,claude-haiku-medium,caesar,3,3,1.0,1
+"Claude Haiku 5.5, thinking a little",tools_cribs,claude-haiku-medium,rot13,3,3,0.991,1
+"Claude Haiku 5.5, thinking a little",tools_cribs,claude-haiku-medium,atbash,3,3,1.0,1
+"Claude Haiku 5.5, thinking a little",tools_cribs,claude-haiku-medium,reversed,3,3,0.976,1
+"Claude Haiku 5.5, thinking a little",tools_cribs,claude-haiku-medium,caesar_blocks,3,3,1.0,1
+"Claude Haiku 5.5, thinking a little",tools_cribs,claude-haiku-medium,railfence,3,3,1.0,1
+"Claude Haiku 5.5, thinking a little",tools_cribs,claude-haiku-medium,vigenere,3,3,0.994,1
+"Claude Haiku 5.5, thinking a little",tools_cribs,claude-haiku-medium,substitution,3,3,1.0,1
+"Claude Haiku 5.5, thinking a little",tools_cribs,claude-haiku-medium,columnar,3,3,1.0,1
+"Claude Haiku 5.5, thinking a little",tools_cribs,claude-haiku-medium,vigenere_blocks,3,3,1.0,1
+"Claude Haiku 5.5, thinking a little",tools_cribs,claude-haiku-medium,substitution_blocks,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",bare,claude-sonnet-low,caesar,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",bare,claude-sonnet-low,rot13,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",bare,claude-sonnet-low,atbash,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",bare,claude-sonnet-low,reversed,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",bare,claude-sonnet-low,caesar_blocks,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",bare,claude-sonnet-low,railfence,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",bare,claude-sonnet-low,vigenere,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",bare,claude-sonnet-low,substitution,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",bare,claude-sonnet-low,columnar,3,0,0.125,0
+"Claude Sonnet 5.5, thinking a little",bare,claude-sonnet-low,vigenere_blocks,3,2,0.741,1
+"Claude Sonnet 5.5, thinking a little",bare,claude-sonnet-low,substitution_blocks,3,2,0.676,1
+"Claude Sonnet 5.5, thinking a little",vocab,claude-sonnet-low,caesar,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",vocab,claude-sonnet-low,rot13,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",vocab,claude-sonnet-low,atbash,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",vocab,claude-sonnet-low,reversed,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",vocab,claude-sonnet-low,caesar_blocks,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",vocab,claude-sonnet-low,railfence,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",vocab,claude-sonnet-low,vigenere,3,3,0.991,1
+"Claude Sonnet 5.5, thinking a little",vocab,claude-sonnet-low,substitution,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",vocab,claude-sonnet-low,columnar,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",vocab,claude-sonnet-low,vigenere_blocks,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",vocab,claude-sonnet-low,substitution_blocks,3,2,0.692,1
+"Claude Sonnet 5.5, thinking a little",tools,claude-sonnet-medium,caesar,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",tools,claude-sonnet-medium,rot13,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",tools,claude-sonnet-medium,atbash,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",tools,claude-sonnet-medium,reversed,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",tools,claude-sonnet-medium,caesar_blocks,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",tools,claude-sonnet-medium,railfence,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",tools,claude-sonnet-medium,vigenere,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",tools,claude-sonnet-medium,substitution,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",tools,claude-sonnet-medium,columnar,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",tools,claude-sonnet-medium,vigenere_blocks,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",tools,claude-sonnet-medium,substitution_blocks,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",tools_cribs,claude-sonnet-medium,caesar,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",tools_cribs,claude-sonnet-medium,rot13,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",tools_cribs,claude-sonnet-medium,atbash,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",tools_cribs,claude-sonnet-medium,reversed,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",tools_cribs,claude-sonnet-medium,caesar_blocks,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",tools_cribs,claude-sonnet-medium,railfence,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",tools_cribs,claude-sonnet-medium,vigenere,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",tools_cribs,claude-sonnet-medium,substitution,3,3,0.998,1
+"Claude Sonnet 5.5, thinking a little",tools_cribs,claude-sonnet-medium,columnar,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",tools_cribs,claude-sonnet-medium,vigenere_blocks,3,3,1.0,1
+"Claude Sonnet 5.5, thinking a little",tools_cribs,claude-sonnet-medium,substitution_blocks,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",bare,claude-opus-low,caesar,3,3,0.992,1
+"Claude Opus 5.5, thinking a little",bare,claude-opus-low,rot13,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",bare,claude-opus-low,atbash,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",bare,claude-opus-low,reversed,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",bare,claude-opus-low,caesar_blocks,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",bare,claude-opus-low,railfence,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",bare,claude-opus-low,vigenere,3,3,0.977,1
+"Claude Opus 5.5, thinking a little",bare,claude-opus-low,substitution,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",bare,claude-opus-low,columnar,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",bare,claude-opus-low,vigenere_blocks,3,0,0.056,0
+"Claude Opus 5.5, thinking a little",bare,claude-opus-low,substitution_blocks,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",vocab,claude-opus-low,caesar,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",vocab,claude-opus-low,rot13,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",vocab,claude-opus-low,atbash,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",vocab,claude-opus-low,reversed,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",vocab,claude-opus-low,caesar_blocks,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",vocab,claude-opus-low,railfence,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",vocab,claude-opus-low,vigenere,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",vocab,claude-opus-low,substitution,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",vocab,claude-opus-low,columnar,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",vocab,claude-opus-low,vigenere_blocks,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",vocab,claude-opus-low,substitution_blocks,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",tools,claude-opus-medium,caesar,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",tools,claude-opus-medium,rot13,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",tools,claude-opus-medium,atbash,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",tools,claude-opus-medium,reversed,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",tools,claude-opus-medium,caesar_blocks,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",tools,claude-opus-medium,railfence,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",tools,claude-opus-medium,vigenere,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",tools,claude-opus-medium,substitution,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",tools,claude-opus-medium,columnar,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",tools,claude-opus-medium,vigenere_blocks,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",tools,claude-opus-medium,substitution_blocks,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",tools_cribs,claude-opus-medium,caesar,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",tools_cribs,claude-opus-medium,rot13,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",tools_cribs,claude-opus-medium,atbash,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",tools_cribs,claude-opus-medium,reversed,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",tools_cribs,claude-opus-medium,caesar_blocks,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",tools_cribs,claude-opus-medium,railfence,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",tools_cribs,claude-opus-medium,vigenere,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",tools_cribs,claude-opus-medium,substitution,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",tools_cribs,claude-opus-medium,columnar,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",tools_cribs,claude-opus-medium,vigenere_blocks,3,3,1.0,1
+"Claude Opus 5.5, thinking a little",tools_cribs,claude-opus-medium,substitution_blocks,3,3,1.0,1
