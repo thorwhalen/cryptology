@@ -2,6 +2,10 @@ The text and figures in this repository (the guides, the book, the lessons' pros
 practice texts) are licensed under the Creative Commons Attribution 4.0 International
 licence (CC BY 4.0).
 
+The same licence (CC BY 4.0) covers the results of the AI experiment in
+experiments/llm-cryptanalysis: results.jsonl, the other results-*.jsonl files, and the
+tables made from them (summary.csv, summary.md, book.csv).
+
 Summary: https://creativecommons.org/licenses/by/4.0/
 Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
 
