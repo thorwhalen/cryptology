@@ -25,6 +25,7 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from difflib import SequenceMatcher
@@ -293,7 +294,7 @@ _LIMIT_HIT = "Error: the program "  # how python_tool's result starts when it st
 # lower effort ("thinking a little") and tool cells medium, the effort the tool runs were given.
 _CHAT_TOOLS = lambda chat, tools: dict(bare=chat, vocab=chat, tools=tools, tools_cribs=tools)  # noqa: E731
 BOOK_ROWS = {
-    "Gemma 4 (small, open)": _CHAT_TOOLS("gemma-4-26b", "gemma-4-26b-openrouter"),
+    "Gemma 4 (small, open)": _CHAT_TOOLS("gemma-4-26b-openrouter", "gemma-4-26b-openrouter"),
     "Gemini 3.1 Flash-Lite": _CHAT_TOOLS("gemini-3.1-flash-lite", "gemini-3.1-flash-lite"),
     "GPT-4o mini (2024)": _CHAT_TOOLS("gpt-4o-mini", "gpt-4o-mini"),
     "Claude Haiku 4.5": _CHAT_TOOLS("claude-haiku-4.5-medium", "claude-haiku-4.5-medium"),
@@ -317,7 +318,8 @@ GRID = [
     # gemini-3.8-flash was overloaded, then over quota, on 2026-12-01: one trial ran. Add it back to retry.
     *[(g, s) for g in ("gemma-4-26b", "gemini-3.1-flash-lite", "gemini-3-flash") for s in CHAT_SETUPS],
     *[(g, s) for g in ("gemma-4-26b", "gemini-3.1-flash-lite") for s in TOOL_SETUPS],
-    *[("gemma-4-26b-openrouter", s) for s in TOOL_SETUPS],
+    # Gemma on Google was overloaded (503) through 2026-12-02/03: its book row moved to OpenRouter, same weights.
+    *[("gemma-4-26b-openrouter", s) for s in (*CHAT_SETUPS, *TOOL_SETUPS)],
     *[("gpt-4o-mini", s) for s in (*CHAT_SETUPS, *TOOL_SETUPS)],
     *[(f"gpt-5.4-mini-{e}", s) for e in ("none", "low") for s in CHAT_SETUPS],
     *[("gpt-5.4-mini-medium", s) for s in TOOL_SETUPS],
@@ -541,6 +543,27 @@ def run_trial(config, setup, cipher, repeat, *, prompts, budget, workdir, write)
     return row
 
 
+def _openrouter_unfunded():
+    """Why OpenRouter trials should not start, or None. A small call can succeed on a zero balance
+    (OpenRouter lets a little through, then answers 402 once requests overlap), so ask for the balance."""
+    req = urllib.request.Request(
+        "https://openrouter.ai/api/v1/credits",
+        headers={"Authorization": f"Bearer {os.environ.get('OPENROUTER_API_KEY', '')}"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            d = json.load(r)["data"]
+    except Exception as e:  # noqa: BLE001 - a failed check should not block the run
+        print(f"OpenRouter balance check failed ({e}); running anyway", file=sys.stderr)
+        return None
+    left = d["total_credits"] - d["total_usage"]
+    return None if left > 0 else f"the account has no credit left ({left:.2f} USD); add some at https://openrouter.ai/settings/credits"
+
+
+# provider -> a check run once before its trials start; it returns why to skip them, or None
+PREFLIGHT = {"openrouter": _openrouter_unfunded}
+
+
 def run(*, only=None, repeats=1, first_repeat=0, budget_cap=7.0, workers=4, api_workers=3, workdir=DEFAULT_WORKDIR):
     ciphers = json.loads(CIPHERS_PATH.read_text())
     prompts = json.loads(PROMPTS_PATH.read_text())
@@ -569,6 +592,9 @@ def run(*, only=None, repeats=1, first_repeat=0, budget_cap=7.0, workers=4, api_
     by_provider = {}
     for t in todo:
         by_provider.setdefault(MODELS[t[0]]["provider"], []).append(t)
+    for provider in list(by_provider):
+        if (why := PREFLIGHT.get(provider, lambda: None)()):
+            print(f"SKIP {len(by_provider.pop(provider))} {provider} trials: {why}", file=sys.stderr)
     pools = {"claude-cli": workers, **{p: api_workers for p in CALLERS if p != "claude-cli"}}
     with ThreadPoolExecutor(sum(pools.values())) as outer:
         def drain(provider, tasks):
